@@ -1,20 +1,19 @@
-package it.uniba.application_package;
+//package it.uniba.application_package;
 
 public class Partita {
     int turno;
-    
     boolean iniziata;
     boolean finita;
-
     int index_vincitore;
-    
-    Giocatore[] giocatori = new Giocatore[2];
+    Giocatore[] giocatori;
     Tavoliere tavolo;
     
     public static Partita gioca() {
         Partita p = new Partita();
+        p.giocatori[0]=new Giocatore(Screen.inserireNome(),Giocatore.P_bianca);
+        p.giocatori[1]=new Giocatore(Screen.inserireNome(),Giocatore.P_nera);
         p.iniziata= true;
-
+        //mostrare il tavoliere vuoto con le pedine in posizione iniziale, non è vuoto(),non è tavoliere()
         return p;
     }
 
@@ -23,7 +22,7 @@ public class Partita {
         turno=0;//turno della pedina nera,1 altrimenti
         iniziata=false;
         finita = false;
-        giocatori= Giocatore.get_players();
+        giocatori = new Giocatore[2];
         tavolo=new Tavoliere();
     }
 
@@ -93,4 +92,3 @@ public class Partita {
     }
 
 }
-

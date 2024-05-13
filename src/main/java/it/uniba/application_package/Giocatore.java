@@ -1,4 +1,4 @@
-package it.uniba.application_package;
+//package it.uniba.application_package;
 
 public class Giocatore {
     String nome;
@@ -23,7 +23,7 @@ public class Giocatore {
     }
     
     public Giocatore(String nome, char pedina){
-        this.nome = nome;
+        this.nome=new String(nome);
         this.pedina = pedina;
     }
 
@@ -32,4 +32,3 @@ public class Giocatore {
     }
 
 }
-

@@ -1,8 +1,8 @@
-package it.uniba.application_package;
+//package it.uniba.application_package;
 
 public class Tavoliere {
     char[][] tavolo = new char[7][7];
-
+    //TODO Tavoliere() 
     public void vuoto() {}
     public Giocatore identificaGiocatore(int i, int j) { return null; }
     public void posiziona(int i, int j, char pedina) {}
