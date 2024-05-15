@@ -58,7 +58,28 @@ public class Tavoliere {
         return tabella;
     }
 
-    //Aggiungere mostraTavoliere
+    public String[] mostraTavoliere(){
+        String[] tabella = new String[17];
+        int c_righe = 0,
+                real_righe = 0;
+        for (char[] riga : matrix) {
+            String line = new String();
+            int colonne = 0;
+            for (char carattere: riga) {
+                if (carattere == '#'){
+                    line += this.tavolo[real_righe][colonne];
+                    colonne++;
+                }else
+                    line += carattere;
+            }
+            if(colonne == 7)
+                real_righe++;
+            tabella[c_righe] = line;
+            c_righe++;
+        }
+        return tabella;
+    }
+    
 
     public Giocatore identificaGiocatore(int i, int j) { return null; }
     public void posiziona(int i, int j, char pedina) {}
