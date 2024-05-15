@@ -3,6 +3,7 @@
 public class Giocatore {
     String nome;
     char pedina;
+    int numeroPedine;
     
     static public final char P_bianca = '○'; //cerchio bianco
     static public final char P_nera = '●'; //cerchio nero
