@@ -1,25 +1,21 @@
 
-//package it.uniba.application_package;
-
 import java.util.Scanner;
 
 public class Screen {
 
-	public static  String inserireNome(){
-		String nome=new String();
-		Scanner stdin= new Scanner(System.in);
-		boolean inputValido=false;
-		while(!inputValido) {
+	public static String inserireNome(Scanner stdin) {
+
+		String nome = new String();
+		boolean inputValido = false;
+		while (!inputValido) {
 			try {
-				nome=stdin.next();
+				nome = stdin.next();
 				ScreenException.verificareNome(nome);
-				inputValido=true;
+				inputValido = true;
 			} catch (ScreenException e) {
 				System.out.println(e.getMessage());
 			}
 		}
-
-		stdin.close();
 		return nome;
 	}
 
@@ -27,22 +23,16 @@ public class Screen {
 		System.out.println(msg);
 	}
 
-	public static boolean chiediereConferma(String string) {
+	public static boolean chiediereConferma(String string,Scanner stdin) {
 		String esito=new String();
-		Scanner stdin= new Scanner(System.in);
 		boolean inputValido=false;
 		System.out.println("digitare 1 per confermare, 0 altrimenti");
 		while(!inputValido) {
-			try {
-				esito=stdin.next();
-				ScreenException.verificareIntero(esito);
-				inputValido=true;
-				stdin.close();
-			} catch (ScreenException e) {
-				System.out.println(e.getMessage());
-			}
+			esito=stdin.next();
+			ScreenException.verificareIntero(esito);
+			inputValido=true;
 		}
-		if(Integer.parseInt(esito)==1) 
+		if(Integer.parseInt(esito)==1)
 			return true;
 		else
 			return false;

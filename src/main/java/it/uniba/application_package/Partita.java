@@ -1,5 +1,7 @@
 //package it.uniba.application_package;
 
+import java.util.Scanner;
+
 public class Partita {
 	int turno;
 	boolean iniziata;
@@ -8,10 +10,10 @@ public class Partita {
 	Giocatore[] giocatori;
 	Tavoliere tavolo;
 
-	public static Partita gioca() {
+	public Partita gioca(Scanner stdin) {
 		Partita p = new Partita();
-		p.giocatori[0]=new Giocatore(Screen.inserireNome(),Giocatore.P_bianca);
-		p.giocatori[1]=new Giocatore(Screen.inserireNome(),Giocatore.P_nera);
+		p.giocatori[0]=new Giocatore(Screen.inserireNome(stdin),Giocatore.P_bianca);
+		p.giocatori[1]=new Giocatore(Screen.inserireNome(stdin),Giocatore.P_nera);
 		p.iniziata= true;
 		//mostrare il tavoliere vuoto con le pedine in posizione iniziale, non è vuoto(),non è tavoliere()
 		return p;
@@ -28,20 +30,23 @@ public class Partita {
 
 	//metodi richiedi da specifica
 	public void help() {}
-	public void abbandona() {
-		if(Screen.chiediereConferma("Sei sicuro di volere abbandonare?")){
-			this.set_finita();
-			if(turno == 1) {
-				this.index_vincitore = 0;   
-				Screen.inviareMessaggio("il giocatore "+this.giocatori[index_vincitore]+"ha vinto per abbandono con un totale di "+this.giocatori[1].numeroPedine+"a"+0);
+	public void abbandona(Scanner stdin) {
+		if(this.iniziata)
+			if(Screen.chiediereConferma("Sei sicuro di volere abbandonare?",stdin)){
+				this.set_finita();
+				if(turno == 1) {
+					this.index_vincitore = 0;   
+					Screen.inviareMessaggio("il giocatore "+this.giocatori[index_vincitore]+" ha vinto per abbandono con un totale di "+this.giocatori[1].numeroPedine+" a "+0);
+				}else {
+					this.index_vincitore = 1;
+					Screen.inviareMessaggio("il giocatore "+this.giocatori[index_vincitore]+" ha vinto per abbandono con un totale di "+this.giocatori[0].numeroPedine+" a "+0);
+				}
+				Screen.gioco_finito(this);
 			}else {
-				this.index_vincitore = 1;
-				Screen.inviareMessaggio("il giocatore "+this.giocatori[index_vincitore]+"ha vinto per abbandono con un totale di "+this.giocatori[0].numeroPedine+"a"+0);
+				//si predispone a ricevere nuovi tentativi o comandi 
 			}
-			Screen.gioco_finito(this);
-		}else {
-			//si predispone a ricevere nuovi tentativi o comandi 
-		}
+		else
+			Screen.inviareMessaggio("Partita non iniziata");
 	}
 
 	public void qualiMosse() {}
