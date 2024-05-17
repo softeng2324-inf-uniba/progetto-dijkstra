@@ -1,4 +1,7 @@
-//package it.uniba.application_package;
+package it.uniba.application_package;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Tavoliere {
 
@@ -40,8 +43,8 @@ public class Tavoliere {
         this.tavolo[6][0]= Giocatore.P_bianca;
     }
 
-    public static String[] vuoto(){
-        String[] tabella = new String[17];
+    public static List<String> vuoto(){
+        List<String> tabella = new ArrayList<String>();
         int c_righe = 0;
         for (char[] riga : matrix) {
             String line = new String();
@@ -51,35 +54,38 @@ public class Tavoliere {
                 else
                     line += carattere;
             }
-            tabella[c_righe] = line;
+            tabella.add(line);
             c_righe++;
         }
 
         return tabella;
     }
 
-    public String[] mostraTavoliere(){
-        String[] tabella = new String[17];
+    public List<String> mostraTavoliere() {
+        List<String> tabella = new ArrayList<>();
         int c_righe = 0,
-                real_righe = 0;
+            real_righe = 0;
+
         for (char[] riga : matrix) {
-            String line = new String();
+            String line = "";
             int colonne = 0;
-            for (char carattere: riga) {
-                if (carattere == '#'){
+            for (char carattere : riga) {
+                if (carattere == '#') {
                     line += this.tavolo[real_righe][colonne];
                     colonne++;
-                }else
+                } else {
                     line += carattere;
+                }
             }
-            if(colonne == 7)
+            if (colonne == 7) {
                 real_righe++;
-            tabella[c_righe] = line;
+            }
+            tabella.add(line);
             c_righe++;
         }
         return tabella;
     }
-    
+
 
     public Giocatore identificaGiocatore(int i, int j) { return null; }
     public void posiziona(int i, int j, char pedina) {}

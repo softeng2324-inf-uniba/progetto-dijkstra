@@ -1,17 +1,19 @@
-//package it.uniba.application_package;
+package it.uniba.application_package;
+
+import java.util.List;
 
 public class Partita {
-    int turno;
-    boolean iniziata;
-    boolean finita;
-    int index_vincitore;
-    Giocatore[] giocatori;
-    Tavoliere tavolo;
+    private int turno;
+    private boolean iniziata;
+    private boolean finita;
+    private int index_vincitore;
+    private Giocatore[] giocatori;
+    private Tavoliere tavolo;
     
     public static Partita gioca() {
         Partita p = new Partita();
-        p.giocatori[0]=new Giocatore(Screen.inserireNome(),Giocatore.P_bianca);
-        p.giocatori[1]=new Giocatore(Screen.inserireNome(),Giocatore.P_nera);
+        p.giocatori[0]=new Giocatore("P1",Giocatore.P_nera);
+        p.giocatori[1]=new Giocatore("P2",Giocatore.P_bianca);
         p.iniziata= true;
         //mostrare il tavoliere vuoto con le pedine in posizione iniziale, non è vuoto(),non è tavoliere()
         return p;
@@ -29,17 +31,16 @@ public class Partita {
     //metodi richiedi da specifica
     public void help() {}
     public void abbandona() {
-        if(Screen.chiedi_conferma("Sei sicuro di volere abbandonare?")){
-            this.set_finita();
-            if(turno == 1)
-                this.index_vincitore = 0;   
-            else
-                this.index_vincitore = 1;
-            Screen.gioco_finito(this);
-        }
+        if(turno == 1)
+            this.index_vincitore = 0;   
+        else
+            this.index_vincitore = 1;
     }
     public void qualiMosse() {}
-    public void tavoliere() {}
+    
+    public List<String> tavoliere() {
+        return this.tavolo.mostraTavoliere();
+    }
 
     //metodi privati 
     private void set_finita(){

@@ -1,4 +1,4 @@
-//package it.uniba.application_package;
+package it.uniba.application_package;
 
 public class Giocatore {
     String nome;
