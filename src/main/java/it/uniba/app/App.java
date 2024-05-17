@@ -1,99 +1,71 @@
 package it.uniba.app;
+import java.util.Scanner;
 
-/**
- * Main class of the application.
- */
+
 public final class App {
 
-    /**
-     * Get a greeting sentence.
-     *
-     * @return the "Hello World!" string.
-     */
-    public String getGreeting() {
-        return "Hello World!!!";
-    }
-    /** 
-     * Display available commands.
-     */
     private static void displayHelp() {
         System.out.println("Comandi disponibili");
-        System.out.println("(1) - Nuova Partita");
-        System.out.println("(2) - Visualizza il tavoliere vuoto con numerazione");
-        System.out.println("(3) - Visualizza il tavoliere con le pedine e la numerazione");
-        System.out.println("(4) - Anteprima delle mosse possibili di una pedina");
-        System.out.println("(5) - Abbandonare la partita");
-        System.out.println("(6) - Chiudi il gioco");
-        System.out.println("help - Mostra questa guida");
-    
+        System.out.println("| /Gioca |  - Nuova Partita");
+        System.out.println("| /Vuoto |  - Visualizza il tavoliere vuoto con numerazione");
+        System.out.println("| /Tavoliere |  - Visualizza il tavoliere con le pedine e la numerazione");
+        System.out.println("| /Qualimosse |  - Anteprima delle mosse possibili di una pedina");
+        System.out.println("| /Abbandona |  - Abbandonare la partita");
+        System.out.println("| /Esci |  - Chiudi il gioco");
+        System.out.println("| /Help |  - Mostra questa guida");
+        System.out.print("Inserire un comando tra quelli mostrati: ");    
     }
 
-    /**
-     * Entrypoint of the application.
-     *
-     * @param args command line arguments
-     */
+    private static String exit(Scanner stdin) {
+		System.out.println("Sei sicuro di voler chiudere il gioco?: [si/no]");
+		String choice = Screen.inserireNome(stdin);
+		while (!choice.toLowerCase().equals("si") && !choice.toLowerCase().equals("no")) {			
+			System.out.print("Risposta sbagliata. Digita nuovamente la risposta. ");
+			System.out.println("Sei sicuro di voler chiudere il gioco?: [si/no]");
+			choice = Screen.inserireNome(stdin);
+		}
+		return choice;
+	}
+   
     public static void main(final String[] args) {
-        if (args.length > 0) {
-            switch (args[0].toLowerCase()) {
-                case "1":
-                    startNewGame();
+        Scanner stdin = new Scanner(System.in);
+		String choice = new String();
+		System.out.println("Digita '/help' per vedere i comandi disponibili.");
+		choice = Screen.inserireNome(stdin);
+        
+        boolean menu = false;
+        while(!menu){
+            switch (choice.toLowerCase()) {
+                case "/gioca":
+				    // startNewGame();
                     break;
-                case "2":
-                    showEmptyBoard();
+                case "/vuoto":
+				    //showEmptyBoard();
                     break;
-                case "3":
-                    showBoardWithPieces();
+                case "/tavoliere":
+				    //showBoardWithPieces();
                     break;
-                case "4":
-                    displayPossibleMoves();
+                case "/qualimosse":
+				    //displayPossibleMoves();
                     break;
-                case "5":
-                    abandonGame();
+                case "/abbandona":
+				    //abandonGame();
                     break;
-                case "6":
-                    closeGame();
+                case "/esci":
+				    String scelta = exit(stdin);
+				    if(scelta.toLowerCase().equals("si")) {
+				    	return;
+				    } else {
+				    	System.out.println("Digita '/help' per vedere i comandi disponibili.");
+				    }
+				    break;
+                case "/help":
+				    displayHelp();
                     break;
-                case "help":
-                    displayHelp();
-                    break;
-                default:
-                    System.out.println(new App().getGreeting());
-                    System.out.println("Comando non riconosciuto. Digita 'help' per vedere i comandi disponibili.");
-            }
-        } else {
-            System.out.println(new App().getGreeting());
-            System.out.println("Per vedere i comandi disponibili, digita 'help'.");
+            } 
+            choice = Screen.inserireNome(stdin); // Leggi una nuova scelta
         }
+        stdin.close();
     }
 
-    private static void startNewGame() {
-        System.out.println("Iniziare una nuova partita...");
-        // Implementazione
-    }
-
-    private static void showEmptyBoard() {
-        System.out.println("Visualizzare il tavoliere vuoto con numerazione...");
-        // Implementazione
-    }
-
-    private static void showBoardWithPieces() {
-        System.out.println("Visualizzare il tavoliere con le pedine e la numerazione...");
-        // Implementazione
-    }
-
-    private static void displayPossibleMoves() {
-        System.out.println("Anteprime delle mosse possibili di una pedina...");
-        // Implementazione
-    }
-
-    private static void abandonGame() {
-        System.out.println("Abbandonare la partita...");
-        // Implementazione
-    }
-
-    private static void closeGame() {
-        System.out.println("Chiusura del gioco...");
-        System.exit(0); 
-    }
 }
