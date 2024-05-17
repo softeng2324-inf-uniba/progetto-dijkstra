@@ -5,8 +5,6 @@ import java.util.List;
 
 import it.uniba.application_package.*;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public final class App {
     private static List<String> displayHelp() {
@@ -24,7 +22,10 @@ public final class App {
     }
 
     private static boolean exit(Screen c) {
-		boolean choice = c.chiedi_conferma("Sei sicuro di voler chiudere il gioco?");
+        List<String> message = new ArrayList<String>();
+        message.add("In questo modo chiuderai definitivamente il gioco,");
+        message.add("perdendo anche lo stato della partita corrente.");
+		boolean choice = c.chiedi_conferma(message);
         return choice;
     }
    
@@ -32,61 +33,91 @@ public final class App {
         try {
             Partita game = null;
             Screen console = new Screen();
+            String choice = "";
+
             List<String> richiesta_default = List.of("\nInserire un comando:");
-            
             List<String> to_print = List.of("Digita '/help' per vedere i comandi disponibili.");
-            String choice = console.Input(to_print);
-            boolean on_exit = false;
-            boolean aspetta_invio = true;
+            
+            boolean 
+            on_exit = false,
+            on_start = true,
+            aspetta_invio = false,
+            wrong_input = false;
             
             while(!on_exit){
-                switch (choice.toLowerCase()) {
-                    case "/gioca":
-                        game = Partita.gioca();
-                        //devo fare altre cose
-                        //...forse
-                        break;
-                    case "/vuoto"://OKAY
-                        Screen.clear();
-                        to_print = Tavoliere.vuoto();
-                        break;
-                    case "/tavoliere"://
-                        Screen.clear();
-                        if (game != null) {
-                            to_print = game.tavoliere();
-                        }
-                        break;
-                    case "/qualimosse":
-                        //displayPossibleMoves();
-                        break;
-                    case "/abbandona":
-                        //abandonGame();
-                        break;
-                    case "/help":
-                        to_print = App.displayHelp();
-                        to_print.addAll(richiesta_default);
-                        break;
-                    case "/esci":
-                        if(exit(console))
-                            on_exit=true;
-                        break;
-                    default:
-                        Screen.printLines(List.of("\n Input non valido"));
-                        aspetta_invio = true;
+                if (!on_start){
+                    
+                    //SWITCH DI SELEZIONE SU INPUT
+                    switch (choice.toLowerCase()) {
+                        case "/gioca":
+                            game = Partita.gioca();
+                            to_print = List.of("Partita avviata, con successo.\n Comincia il nero.");
+                            aspetta_invio = true;
+                            break;
+                        case "/vuoto"://OKAY
+                            to_print = Tavoliere.vuoto();
+                            break;
+                        case "/tavoliere"://
+                            if (game != null) {
+                                to_print = game.tavoliere();
+                            }else
+                                to_print = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                aspetta_invio = true;
+                            break;
+                        case "/qualimosse":
+                            //displayPossibleMoves();
+                            break;
+                        case "/abbandona":
+                            //abandonGame();
+                            break;
+                        case "/help":
+                            to_print = App.displayHelp();
+                            break;
+                        case "/esci":
+                            if(exit(console))
+                                on_exit=true;
+                            break;
+                        default:
+                            wrong_input = true;
+                            aspetta_invio = true;
+                    }
+                    //FINE SWITCH
+
+                }else{
+                    on_start = false;
+                    Screen.clear();
                 }
-                if (!on_exit) {
+
+                //GESTIONE INTERFACCIA
+                //non toccare
+                if (!on_exit) {                    
                     if (aspetta_invio) {
-                        console.richiedi_invio();
+                        if (wrong_input) {
+                            to_print = List.of("\n Input non valido");
+                            wrong_input = false;
+                        }
+                        console.richiedi_invio(to_print);
                         Screen.clear();
                         aspetta_invio = false;
+                        to_print = displayHelp();
                     }
-                    
+
                     Screen.printLines(to_print);
-                    choice = console.Input(richiesta_default);
+                    try{
+                        choice = console.Input(richiesta_default);
+                    }catch (IOException ex) {
+                        choice = "";
+                    }
+
+                    Screen.clear();
                 }
+                //
             }
+
+        //GESTIONE ERRORE CAUSA IDE
+        //Su netbeans non è possibile testare questo programma!
         } catch (IOException ex) {
-            Logger.getLogger(App.class.getName()).log(Level.SEVERE, null, ex);
+            System.out.println(ex.getMessage());
         }
     }
 
