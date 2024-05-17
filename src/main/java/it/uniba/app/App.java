@@ -1,71 +1,124 @@
 package it.uniba.app;
-import java.util.Scanner;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import it.uniba.application_package.*;
+import java.io.IOException;
 
 public final class App {
+    private static List<String> displayHelp() {
+        ArrayList<String> menu = new ArrayList<String>();
+        menu.add("Comandi disponibili");
+        menu.add("| /Gioca |  - Nuova Partita");
+        menu.add("| /Vuoto |  - Visualizza il tavoliere vuoto con numerazione");
+        menu.add("| /Tavoliere |  - Visualizza il tavoliere con le pedine e la numerazione");
+        menu.add("| /Qualimosse |  - Anteprima delle mosse possibili di una pedina");
+        menu.add("| /Abbandona |  - Abbandonare la partita");
+        menu.add("| /Esci |  - Chiudi il gioco");
+        menu.add("| /Help |  - Mostra questa guida");
 
-    private static void displayHelp() {
-        System.out.println("Comandi disponibili");
-        System.out.println("| /Gioca |  - Nuova Partita");
-        System.out.println("| /Vuoto |  - Visualizza il tavoliere vuoto con numerazione");
-        System.out.println("| /Tavoliere |  - Visualizza il tavoliere con le pedine e la numerazione");
-        System.out.println("| /Qualimosse |  - Anteprima delle mosse possibili di una pedina");
-        System.out.println("| /Abbandona |  - Abbandonare la partita");
-        System.out.println("| /Esci |  - Chiudi il gioco");
-        System.out.println("| /Help |  - Mostra questa guida");
-        System.out.print("Inserire un comando tra quelli mostrati: ");    
+        return menu;
     }
 
-    private static String exit(Scanner stdin) {
-		System.out.println("Sei sicuro di voler chiudere il gioco?: [si/no]");
-		String choice = Screen.inserireNome(stdin);
-		while (!choice.toLowerCase().equals("si") && !choice.toLowerCase().equals("no")) {			
-			System.out.print("Risposta sbagliata. Digita nuovamente la risposta. ");
-			System.out.println("Sei sicuro di voler chiudere il gioco?: [si/no]");
-			choice = Screen.inserireNome(stdin);
-		}
-		return choice;
-	}
+    private static boolean exit(Screen c) {
+        List<String> message = new ArrayList<String>();
+        message.add("In questo modo chiuderai definitivamente il gioco,");
+        message.add("perdendo anche lo stato della partita corrente.");
+		boolean choice = c.chiedi_conferma(message);
+        return choice;
+    }
    
     public static void main(final String[] args) {
-        Scanner stdin = new Scanner(System.in);
-		String choice = new String();
-		System.out.println("Digita '/help' per vedere i comandi disponibili.");
-		choice = Screen.inserireNome(stdin);
-        
-        boolean menu = false;
-        while(!menu){
-            switch (choice.toLowerCase()) {
-                case "/gioca":
-				    // startNewGame();
-                    break;
-                case "/vuoto":
-				    //showEmptyBoard();
-                    break;
-                case "/tavoliere":
-				    //showBoardWithPieces();
-                    break;
-                case "/qualimosse":
-				    //displayPossibleMoves();
-                    break;
-                case "/abbandona":
-				    //abandonGame();
-                    break;
-                case "/esci":
-				    String scelta = exit(stdin);
-				    if(scelta.toLowerCase().equals("si")) {
-				    	return;
-				    } else {
-				    	System.out.println("Digita '/help' per vedere i comandi disponibili.");
-				    }
-				    break;
-                case "/help":
-				    displayHelp();
-                    break;
-            } 
-            choice = Screen.inserireNome(stdin); // Leggi una nuova scelta
+        try {
+            Partita game = null;
+            Screen console = new Screen();
+            String choice = "";
+
+            List<String> richiesta_default = List.of("\nInserire un comando:");
+            List<String> to_print = List.of("Digita '/help' per vedere i comandi disponibili.");
+            
+            boolean 
+            on_exit = false,
+            on_start = true,
+            aspetta_invio = false,
+            wrong_input = false;
+            
+            while(!on_exit){
+                if (!on_start){
+                    
+                    //SWITCH DI SELEZIONE SU INPUT
+                    switch (choice.toLowerCase()) {
+                        case "/gioca":
+                            game = Partita.gioca();
+                            to_print = List.of("Partita avviata, con successo.\n Comincia il nero.");
+                            aspetta_invio = true;
+                            break;
+                        case "/vuoto"://OKAY
+                            to_print = Tavoliere.vuoto();
+                            break;
+                        case "/tavoliere"://
+                            if (game != null) {
+                                to_print = game.tavoliere();
+                            }else
+                                to_print = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                aspetta_invio = true;
+                            break;
+                        case "/qualimosse":
+                            //displayPossibleMoves();
+                            break;
+                        case "/abbandona":
+                            //abandonGame();
+                            break;
+                        case "/help":
+                            to_print = App.displayHelp();
+                            break;
+                        case "/esci":
+                            if(exit(console))
+                                on_exit=true;
+                            break;
+                        default:
+                            wrong_input = true;
+                            aspetta_invio = true;
+                    }
+                    //FINE SWITCH
+
+                }else{
+                    on_start = false;
+                    Screen.clear();
+                }
+
+                //GESTIONE INTERFACCIA
+                //non toccare
+                if (!on_exit) {                    
+                    if (aspetta_invio) {
+                        if (wrong_input) {
+                            to_print = List.of("\n Input non valido");
+                            wrong_input = false;
+                        }
+                        console.richiedi_invio(to_print);
+                        Screen.clear();
+                        aspetta_invio = false;
+                        to_print = displayHelp();
+                    }
+
+                    Screen.printLines(to_print);
+                    try{
+                        choice = console.Input(richiesta_default);
+                    }catch (IOException ex) {
+                        choice = "";
+                    }
+
+                    Screen.clear();
+                }
+                //
+            }
+
+        //GESTIONE ERRORE CAUSA IDE
+        //Su netbeans non è possibile testare questo programma!
+        } catch (IOException ex) {
+            System.out.println(ex.getMessage());
         }
-        stdin.close();
     }
 
 }
