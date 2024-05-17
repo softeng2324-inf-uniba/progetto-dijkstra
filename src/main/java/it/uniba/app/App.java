@@ -1,4 +1,5 @@
 package it.uniba.app;
+import java.util.Scanner;
 
 
 public final class App {
@@ -18,7 +19,7 @@ public final class App {
     private static String exit(Scanner stdin) {
 		System.out.println("Sei sicuro di voler chiudere il gioco?: [si/no]");
 		String choice = Screen.inserireNome(stdin);
-		while (!choic.toLowerCase().equals("si") && !choic.toLowerCase().equals("no")) {			
+		while (!choice.toLowerCase().equals("si") && !choice.toLowerCase().equals("no")) {			
 			System.out.print("Risposta sbagliata. Digita nuovamente la risposta. ");
 			System.out.println("Sei sicuro di voler chiudere il gioco?: [si/no]");
 			choice = Screen.inserireNome(stdin);
@@ -34,7 +35,7 @@ public final class App {
         
         boolean menu = false;
         while(!menu){
-            switch (choice,toLowerCase()) {
+            switch (choice.toLowerCase()) {
                 case "/gioca":
 				    // startNewGame();
                     break;
