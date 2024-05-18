@@ -14,7 +14,7 @@ public class Partita {
         Partita p = new Partita();
         p.giocatori[0] = new Giocatore("P1", Giocatore.P_nera);
         p.giocatori[1] = new Giocatore("P2", Giocatore.P_bianca);
-        p.iniziata = true;
+      
         // mostrare il tavoliere vuoto con le pedine in posizione iniziale, non è
         // vuoto(),non è tavoliere()
         return p;
@@ -35,7 +35,6 @@ public class Partita {
     // costruttori
     public Partita() {
         turno = 0;// turno della pedina nera,1 altrimenti
-        iniziata = false;
         finita = false;
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();

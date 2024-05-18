@@ -78,7 +78,7 @@ public class Tavoliere {
                 real_righe++;
             }
             tabella.add(line);
-            c_righe++;
+           
         }
         return tabella;
     }
