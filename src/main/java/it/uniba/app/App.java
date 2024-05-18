@@ -21,14 +21,15 @@ public final class App {
         return menu;
     }
 
+   
     private static boolean exit(Screen c) {
         List<String> message = new ArrayList<String>();
         message.add("In questo modo chiuderai definitivamente il gioco,");
         message.add("perdendo anche lo stato della partita corrente.");
-		boolean choice = c.chiedi_conferma(message);
+        boolean choice = c.chiedi_conferma(message);
         return choice;
     }
-   
+
     public static void main(final String[] args) {
         try {
             Partita game = null;
@@ -37,60 +38,67 @@ public final class App {
 
             List<String> richiesta_default = List.of("\nInserire un comando:");
             List<String> to_print = List.of("Digita '/help' per vedere i comandi disponibili.");
-            
-            boolean 
-            on_exit = false,
-            on_start = true,
-            aspetta_invio = false,
-            wrong_input = false;
-            
-            while(!on_exit){
-                if (!on_start){
-                    
-                    //SWITCH DI SELEZIONE SU INPUT
+
+            boolean on_exit = false,
+                    on_start = true,
+                    aspetta_invio = false,
+                    wrong_input = false;
+
+            while (!on_exit) {
+                if (!on_start) {
+
+                    // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
                             game = Partita.gioca();
                             to_print = List.of("Partita avviata, con successo.\n Comincia il nero.");
                             aspetta_invio = true;
                             break;
-                        case "/vuoto"://OKAY
+                        case "/vuoto":// OKAY
                             to_print = Tavoliere.vuoto();
                             break;
                         case "/tavoliere"://
                             if (game != null) {
                                 to_print = game.tavoliere();
-                            }else
+                            } else
                                 to_print = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
-                                aspetta_invio = true;
+                            aspetta_invio = true;
                             break;
                         case "/qualimosse":
-                            //displayPossibleMoves();
+                            // displayPossibleMoves();
                             break;
                         case "/abbandona":
-                            //abandonGame();
+                        if (!(game == null)) {
+                            if(console.chiedi_conferma(List.of("Abbandonando perderesti a tavolino"))){
+                                to_print=game.abbandona();
+                                game = null;
+                            }
+                         }else{
+                           to_print = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                         }
+                         aspetta_invio=true;
                             break;
                         case "/help":
                             to_print = App.displayHelp();
                             break;
                         case "/esci":
-                            if(exit(console))
-                                on_exit=true;
+                            if (exit(console))
+                                on_exit = true;
                             break;
                         default:
                             wrong_input = true;
                             aspetta_invio = true;
                     }
-                    //FINE SWITCH
+                    // FINE SWITCH
 
-                }else{
+                } else {
                     on_start = false;
                     Screen.clear();
                 }
 
-                //GESTIONE INTERFACCIA
-                //non toccare
-                if (!on_exit) {                    
+                // GESTIONE INTERFACCIA
+                // non toccare
+                if (!on_exit) {
                     if (aspetta_invio) {
                         if (wrong_input) {
                             to_print = List.of("\n Input non valido");
@@ -103,9 +111,9 @@ public final class App {
                     }
 
                     Screen.printLines(to_print);
-                    try{
+                    try {
                         choice = console.Input(richiesta_default);
-                    }catch (IOException ex) {
+                    } catch (IOException ex) {
                         choice = "";
                     }
 
@@ -114,9 +122,11 @@ public final class App {
                 //
             }
 
-        //GESTIONE ERRORE CAUSA IDE
-        //Su netbeans non è possibile testare questo programma!
-        } catch (IOException ex) {
+            // GESTIONE ERRORE CAUSA IDE
+            // Su netbeans non è possibile testare questo programma!
+        } catch (
+
+        IOException ex) {
             System.out.println(ex.getMessage());
         }
     }
