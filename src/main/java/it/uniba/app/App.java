@@ -10,13 +10,13 @@ public final class App {
     private static List<String> displayHelp() {
         ArrayList<String> menu = new ArrayList<String>();
         menu.add("Comandi disponibili");
-        menu.add("| /Gioca |  - Nuova Partita");
-        menu.add("| /Vuoto |  - Visualizza il tavoliere vuoto con numerazione");
-        menu.add("| /Tavoliere |  - Visualizza il tavoliere con le pedine e la numerazione");
-        menu.add("| /Qualimosse |  - Anteprima delle mosse possibili di una pedina");
-        menu.add("| /Abbandona |  - Abbandonare la partita");
-        menu.add("| /Esci |  - Chiudi il gioco");
-        menu.add("| /Help |  - Mostra questa guida");
+        menu.add("| /gioca |  - Nuova Partita");
+        menu.add("| /vuoto |  - Visualizza il tavoliere vuoto con numerazione");
+        menu.add("| /tavoliere |  - Visualizza il tavoliere con le pedine e la numerazione");
+        menu.add("| /qualimosse |  - Anteprima delle mosse possibili di una pedina");
+        menu.add("| /abbandona |  - Abbandonare la partita");
+        menu.add("| /esci |  - Chiudi il gioco");
+        menu.add("| /help |  - Mostra questa guida");
 
         return menu;
     }
