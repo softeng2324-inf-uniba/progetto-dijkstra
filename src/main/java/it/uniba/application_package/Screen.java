@@ -71,7 +71,7 @@ public final class Screen {
 	}
 
 	public String Input(List<String> messaggio) throws IOException{
-		boolean ok = true;
+		
 		String input = "";
 		Screen.printLines(messaggio);
 		input = this.aspetta_Input("");

@@ -45,7 +45,6 @@ public class Tavoliere {
 
     public static List<String> vuoto(){
         List<String> tabella = new ArrayList<String>();
-        int c_righe = 0;
         for (char[] riga : matrix) {
             String line = new String();
             for (char carattere: riga) {
@@ -55,7 +54,7 @@ public class Tavoliere {
                     line += carattere;
             }
             tabella.add(line);
-            c_righe++;
+           
         }
 
         return tabella;
@@ -63,9 +62,7 @@ public class Tavoliere {
 
     public List<String> mostraTavoliere() {
         List<String> tabella = new ArrayList<>();
-        int c_righe = 0,
-            real_righe = 0;
-
+        int real_righe = 0;
         for (char[] riga : matrix) {
             String line = "";
             int colonne = 0;
