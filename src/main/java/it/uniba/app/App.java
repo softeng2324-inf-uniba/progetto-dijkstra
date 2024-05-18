@@ -51,8 +51,9 @@ public final class App {
                     switch (choice.toLowerCase()) {
                         case "/gioca":
                             game = Partita.gioca();
-                            to_print = List.of("Partita avviata, con successo.\n Comincia il nero.");
-                            aspetta_invio = true;
+                            to_print = new ArrayList<String>();
+                            to_print.add("Partita avviata, con successo.\n Comincia il nero.\n");
+                            to_print.addAll(game.tavoliere());
                             break;
                         case "/vuoto":// OKAY
                             to_print = Tavoliere.vuoto();
