@@ -66,7 +66,11 @@ public final class App {
                             aspetta_invio = true;
                             break;
                         case "/qualimosse":
-                            // displayPossibleMoves();
+                            if (game != null) {
+                                to_print = game.qualiMosse();
+                            } else
+                                to_print = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                            aspetta_invio = true;
                             break;
                         case "/abbandona":
                         if (!(game == null)) {
