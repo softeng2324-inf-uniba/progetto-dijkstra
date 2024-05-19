@@ -60,7 +60,10 @@ public class Partita {
         return output;
     }
 
-    public void qualiMosse() {
+    public List<String> qualiMosse() {
+        Giocatore g = get_giocatore(turno);
+        List<String> output = tavolo.qualiMosse(g.pedina);
+        return output;
     }
 
     public List<String> tavoliere() {
