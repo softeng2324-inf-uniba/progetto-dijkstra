@@ -8,24 +8,25 @@ In questa relazione tecnica verranno presentati i dettagli relativi al progetto 
 
 Il modello di dominio descrive le entità e le relazioni all'interno del sistema. Ecco una rappresentazione visuale:
 
-![modello](./img/dominio.png) 
+![modello](./img/dominio1.png) 
 
 Comprende le seguenti Entità:
 
-* Tavoliere: rappresenta il tabellone di gioco su cui sono posizionate le caselle.
-* Casella: rappresenta una cella del tavoliere su cui possono essere posizionate le pedine.
-* Pedina: rappresenta una pedina del gioco, controllata da un giocatore.
+* Tavoliere: rappresenta il tabellone di gioco.
+* Pedina: rappresenta una pedina del gioco, è parte di tavoliere.
 * Giocatore: rappresenta un partecipante al gioco, controlla una pedina per turno.
 * Mossa: rappresenta una mossa che una pedina può effettuare durante il gioco.
 * Duplicazione: rappresenta una tipologia di mossa in cui una pedina si duplica su una casella  adiacente.
 * Salto: rappresenta una tipologia di mossa in cui una pedina salta su una casella adiacente.
 
 Le relazioni all’interno del modello sono le seguenti:
-* Ogni giocatore controlla due pedine
-* Ogni pedina effettua due o n mosse, che può essere di tipo duplicazione o salto.
+* Il giocatore controlla la pedina.
+* Il giocatore può decidere di abbandonare o uscire dalla partita.
+* Due giocatori giocano una partita.
+* La pedina è parte di giocatore e viene controllata da giocatore.
+* Il tavoliere è composto da 0 o più pedine 
 * Una mossa può essere di due tipologie, duplicazione o salto.
-* Ogni pedina è posizionata su una casella del tavoliere.
-* Il tavoliere è composto da un insieme di casella.
+* La partita è composta da tavoliere 
 
 # **Requisiti Specifici**
 
