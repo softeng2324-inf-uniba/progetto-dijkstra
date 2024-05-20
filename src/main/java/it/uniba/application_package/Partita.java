@@ -1,124 +1,152 @@
 package it.uniba.application_package;
+
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Classe per gestire la partita.
+ */
 public class Partita {
     private int turno;
     private boolean finita;
-    private int index_vincitore;
-    private int index_perdente;
+    private int indexVincitore;
+    private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
-
+    /**
+     * Inizializza una nuova partita.
+     * @return un oggetto Partita con i giocatori e il tavoliere inizializzati
+     */
     public static Partita gioca() {
         Partita p = new Partita();
-        p.giocatori[0] = new Giocatore("P1", Giocatore.P_nera);
-        p.giocatori[1] = new Giocatore("P2", Giocatore.P_bianca);
-      
+        p.giocatori[0] = new Giocatore("P1", Giocatore.P_NERA);
+        p.giocatori[1] = new Giocatore("P2", Giocatore.P_BIANCA);
         // mostrare il tavoliere vuoto con le pedine in posizione iniziale, non è
         // vuoto(),non è tavoliere()
         return p;
     }
-
-    public Giocatore get_giocatore(int indice) {
+    /**
+     * Ritorna il giocatore con un determinato indice.
+     * @param indice l'indice del giocatore da restituire
+     * @return il giocatore corrispondente all'indice
+     */
+    public Giocatore getGiocatore(final int indice) {
         return this.giocatori[indice];
     }
-
-    public int get_index_vincitore() {
-        return this.index_vincitore;
+    /**
+     * Ritorna l'indice del vincitore.
+     * @return l'indice del vincitore
+     */
+    public int getIndexVincitore() {
+        return this.indexVincitore;
     }
-
-    public int get_index_perdente() {
-        return this.index_perdente;
+    /**
+     * Ritorna l'indice del perdente.
+     * @return l'indice del perdente
+     */
+    public int getIndexPerdente() {
+        return this.indexPerdente;
     }
-
-    // costruttori
+    /**
+     * Costruttore per inizializzare una partita.
+     */
     public Partita() {
-        turno = 0;// turno della pedina nera,1 altrimenti
+        turno = 0; // turno della pedina nera,1 altrimenti
         finita = false;
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();
     }
-
-    // metodi richiedi da specifica
-    public void help() {
-    }
-
+    /**
+     * Decreta il vincitore in base a quale giocatore decide di abbandonare.
+     * @return una lista di stringhe con il messaggio di vincita
+     */
     public List<String> abbandona() {
         List<String> output = new ArrayList<>();
         if (turno == 1) {
-            this.index_vincitore = 0;
-            this.index_perdente = 1;
+            this.indexVincitore = 0;
+            this.indexPerdente = 1;
 
         } else {
-            this.index_vincitore = 1;
-            this.index_perdente = 0;
+            this.indexVincitore = 1;
+            this.indexPerdente = 0;
         }
 
-        output.add("ha vinto " + giocatori[index_vincitore] + " con numero pedine "
-                + giocatori[index_perdente].getnumPedine() + " a zero");
+        output.add("ha vinto " + giocatori[indexVincitore] + " con numero pedine "
+                + giocatori[indexPerdente].getnumPedine() + " a zero");
         return output;
     }
-
+    /**
+     * Determina quali mosse un giocatore può fare con una determinata pedina.
+     * @return una lista di stringhe con le mosse possibili
+     */
     public List<String> qualiMosse() {
-        Giocatore g = get_giocatore(turno);
-        List<String> output = tavolo.qualiMosse(g.pedina);
+        Giocatore g = getGiocatore(turno);
+        List<String> output = tavolo.qualiMosse(g.getPedina());
         return output;
     }
-
+    /**
+     * Ritorna la rappresentazione del tavoliere.
+     * @return una lista di stringhe che rappresenta il tavoliere
+     */
     public List<String> tavoliere() {
         return this.tavolo.mostraTavoliere();
     }
-
-    // metodi privati
-    /* da implemetare
-    private void set_finita() {
-        this.finita = true;
-    }
-    */
-
-    private boolean is_finita() {
+    /**
+     * Verifica se la partita è finita.
+     * @return true se la partita è finita, false altrimenti
+     */
+    private boolean isFinita() {
         return this.finita;
     }
-
-    private int get_nPedineGiocatore(Giocatore g) {
+    /**
+     * Ritorna il numero di pedine di un giocatore.
+     * @param g il giocatore di cui contare le pedine
+     * @return il numero di pedine del giocatore
+     */
+    private int getNumPedineGiocatore(final Giocatore g) {
         int pedine = 0;
         // da implementare
         return pedine;
     }
+    /**
+     * Determina il vincitore della partita.
+     * @return l'indice del vincitore
+     * @throws Exception se c'è un pareggio
+     */
+    private int getVincitore() throws Exception {
+        int iVincitore;
 
-    private int get_vincitore() throws Exception {
-        int i_vincitore;
+        int pedineG1 = getNumPedineGiocatore(this.giocatori[0]);
+        int pedineG2 = getNumPedineGiocatore(this.giocatori[1]);
 
-        int pedine_g1 = get_nPedineGiocatore(this.giocatori[0]),
-                pedine_g2 = get_nPedineGiocatore(this.giocatori[1]);
-
-        if (pedine_g1 > pedine_g2)
-            i_vincitore = 0;
-        else if (pedine_g1 < pedine_g2)
-            i_vincitore = 1;
-        else
+        if (pedineG1 > pedineG2) {
+            iVincitore = 0;
+        } else if (pedineG1 < pedineG2) {
+            iVincitore = 1;
+        } else {
             throw new Exception("pareggio");
-        // da implementare pareggio exception;
-
-        this.index_vincitore = i_vincitore;
-        return i_vincitore;
+            // da implementare pareggio exception;
+        }
+        this.indexVincitore = iVincitore;
+        return iVincitore;
     }
 
-    // metodi di stampa informazioni
-    public String get_status_finale(Giocatore vincitore) {
+    /**
+     * Ritorna lo stato finale della partita.
+     * @param vincitore il giocatore vincitore
+     * @return una stringa con il report dello stato finale
+     */
+    public String getStatusFinale(final Giocatore vincitore) {
         String report = "";
-        if (is_finita()) {
+        if (isFinita()) {
             try {
-                int v = get_vincitore();
-                String nome = giocatori[v].get_nome();
+                int v = getVincitore();
+                String nome = giocatori[v].getNome();
                 report = "Il giocatore " + nome + " ha vinto";
             } catch (Exception e) {
                 report = "La partita è finita in pareggio";
             }
         }
-
         return report;
     }
-
 }
