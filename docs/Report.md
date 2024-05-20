@@ -8,7 +8,7 @@ In questa relazione tecnica verranno presentati i dettagli relativi al progetto 
 
 Il modello di dominio descrive le entità e le relazioni all'interno del sistema. Ecco una rappresentazione visuale:
 
-![modello](./img/dominio.png =400x) 
+![modello](./img/dominio.png) 
 
 Comprende le seguenti Entità:
 
@@ -73,30 +73,30 @@ I comandi disponibili:
 
 Appena si avvia il gioco, il sistema ti chiedere di digitare il comando /help per vedere i comandi
 
-![inizio](./img/inizio.jpeg =500x)
+![inizio](./img/inizio.jpeg)
 * /help: Mostra l’help con l’elenco dei comandi disponibili
 
-![help](./img/help.jpeg =600x)
+![help](./img/help.jpeg)
 * /gioca: inizia una nuova partita
 
-![gioca](./img/gioca.jpeg =500x) 
+![gioca](./img/gioca.jpeg) 
 * /vuoto: mostra il tavoliere vuoto con la numerazione delle tabelle
 
-![vuoto](./img/vuoto.jpeg =500x)
+![vuoto](./img/vuoto.jpeg)
 * /tavoliere: mostra il tavoliere con le pedine e la numerazione, come precondizione deve essere avviata una partita con /gioca
 
-![tavoliere](./img/tavoliere.jpeg =500x)
+![tavoliere](./img/tavoliere.jpeg)
 * /qualimosse: Visualizza le mosse possibili di una pedina
 
-![qualimosse](./img/qualimosse.jpg =350x)
+![qualimosse](./img/qualimosse.jpg)
 * /abbandona: Abbandona la partita in corso
 
-![abbandona](./img/abbandona.jpeg =500x)
+![abbandona](./img/abbandona.jpeg)
 
 Se l’utente digita “s” si abbandona la partita, se digita “n”, si ritorna nella partita.
 * /esci: Chiude il gioco
 
-![esci](./img/esci.jpeg =500x)
+![esci](./img/esci.jpeg)
 
 Se l’utente digita “s” il gioco si chiude, se digita “n”, si ritorna nel gioco.
 
@@ -107,7 +107,7 @@ In questa sezione verrà esaminata l’analisi retrospettiva dello sviluppo del 
 Nell’Sprint 0 è stata condotta un’analisi retrospettiva utilizzando il modello “Arrabbiato, Triste, Felice”. Di seguito è riportato un riepilogo: 
 
 
-![retrospettiva](./img/retrospettiva.png =800x)
+![retrospettiva](./img/retrospettiva.png)
 
 
  
