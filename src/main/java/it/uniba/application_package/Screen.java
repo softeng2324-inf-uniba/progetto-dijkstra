@@ -3,92 +3,118 @@ package it.uniba.application_package;
 import java.io.Console;
 import java.io.IOException;
 import java.util.List;
-
+/**
+ * Classe per gestire l'interfaccia console.
+ */
 public final class Screen {
-	private final Console con;
-
-	public static void clear(){
-            System.out.println("\033[2J\033[1;1H");
+private final Console con;
+    /**
+     * Cancella lo schermo della console.
+     */
+    public static void clear() {
+        System.out.println("\033[2J\033[1;1H");
+    }
+    /**
+    * Stampa una lista di messaggi sulla console.
+    * @param messaggio la lista di messaggi da stampare
+    */
+    public static void printLines(final List<String> messaggio) {
+        for (String line : messaggio) {
+            System.out.println(line);
         }
-        
-	public static void printLines(List<String> messaggio){
-		for(String line : messaggio) {
-			System.out.println(line);
-		}
-	}
-
-	public Screen() throws IOException {
-            con = System.console(); 
-            if(con == null)  
-                throw new IOException("Nessuna console disponibile");
+    }
+    /**
+     * Costruttore della classe Screen.
+     * @throws IOException se non è disponibile nessuna console
+     */
+    public Screen() throws IOException {
+        con = System.console();
+        if (con == null) {
+            throw new IOException("Nessuna console disponibile");
         }
-        
-        private String aspetta_Input(String stringa_pre_input){
-		String input = "";
-		con.flush();
-		input = con.readLine(stringa_pre_input);
-		return input;
-	}
-
-	public void richiedi_invio(List<String> message){
-		Screen.printLines(message);
-		con.printf("\nPremi Invio per continuare.");
-		con.readPassword();
-	}
-	
-	public boolean chiedi_conferma(List<String> message) {
-            boolean input_valido = false,
-		conferma = false;
-		String input = "";
+    }
+    /**
+     * Aspetta l'input dell'utente con un messaggio predefinito.
+     * @param stringaPreInput il messaggio da mostrare prima dell'input
+     * @return l'input dell'utente
+     */
+    private String aspettaInput(final String stringaPreInput) {
+        String input = "";
+        con.flush();
+        input = con.readLine(stringaPreInput);
+        return input;
+    }
+    /**
+     * Richiede all'utente di premere Invio per continuare.
+     * @param message la lista di messaggi da mostrare prima di richiedere l'invio
+     */
+    public void richiediInvio(final List<String> message) {
+        Screen.printLines(message);
+        con.printf("\nPremi Invio per continuare.");
+        con.readPassword();
+    }
+    /**
+     * Chiede conferma all'utente con un messaggio.
+     * @param message la lista di messaggi da mostrare per la conferma
+     * @return true se l'utente conferma, false altrimenti
+     */
+    public boolean chiediConferma(final List<String> message) {
+        boolean inputValido = false;
+        boolean conferma = false;
+        String input = "";
         char carattere;
-        while(!input_valido){
-			clear();
-			printLines(message);
-			input = aspetta_Input("\nSei sicuro di volere continuare? (s/n)\n");
-            try{
-                if (!input.isEmpty()) { 
+        while (!inputValido) {
+            clear();
+            printLines(message);
+            input = aspettaInput("\nSei sicuro di volere continuare? (s/n)\n");
+            try {
+                if (!input.isEmpty()) {
                     input = input.toLowerCase();
                     carattere = input.charAt(0);
                     switch (carattere) {
                         case 's':
                             conferma = true;
-                            input_valido = true;
+                            inputValido = true;
                             break;
                         case 'n':
                             conferma = false;
-                            input_valido = true;
+                            inputValido = true;
                             break;
                         default:
                             throw new IOException();
                     }
                 }
-            }catch (IOException e){
-                aspetta_Input("\n Input non riconosciuto, inserire solo 's' o 'n'. ");
+            } catch (IOException e) {
+                aspettaInput("\n Input non riconosciuto, inserire solo 's' o 'n'. ");
             }
         }
-		clear();
+        clear();
         return conferma;
-	}
-
-	public String Input(List<String> messaggio) throws IOException{
-		
-		String input = "";
-		Screen.printLines(messaggio);
-		input = this.aspetta_Input("");
-		
-		try {
-			input.length();
-			input.toLowerCase();
-		} catch (Exception e) {
-			throw new IOException("Don't fuck with my program");	
-		}
-		
-		return input;
-	}
-
-	public static void gioco_finito(Partita partita) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'gioco_finito'");
-	}
-        
+    }
+    /**
+     * Legge l'input dell'utente con un messaggio.
+     * @param messaggio la lista di messaggi da mostrare prima di richiedere l'input
+     * @return l'input dell'utente
+     * @throws IOException se c'è un problema con la lettura dell'input
+     */
+    public String input(final List<String> messaggio) throws IOException {
+        String input = "";
+        Screen.printLines(messaggio);
+        input = this.aspettaInput("");
+        // Converti l'input in minuscolo e assegnalo alla stessa variabile
+        input = input.toLowerCase();
+        try {
+            input.length();
+        } catch (Exception e) {
+            throw new IOException("Don't fuck with my program");
+        }
+        return input;
+    }
+    /**
+     * Metodo placeholder per gestire la fine del gioco.
+     * @param partita la partita corrente
+     */
+    public static void giocoFinito(final Partita partita) {
+        throw new UnsupportedOperationException("Unimplemented method 'giocoFinito'");
+    }
 }
