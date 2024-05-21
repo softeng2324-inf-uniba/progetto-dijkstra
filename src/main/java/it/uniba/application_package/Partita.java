@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * << Entity >>
- * Classe che gestisce il core della partita
+ * Classe che gestisce la partita
  */
 public class Partita {
     private int turno;
@@ -14,10 +14,8 @@ public class Partita {
     private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
-
     /**
      * Inizializza una nuova partita.
-     * 
      * @return un oggetto Partita con i giocatori e il tavoliere inizializzati
      */
     public static Partita gioca() {
@@ -28,35 +26,28 @@ public class Partita {
         // vuoto(),non è tavoliere()
         return p;
     }
-
     /**
      * Ritorna il giocatore con un determinato indice.
-     * 
      * @param indice l'indice del giocatore da restituire
      * @return il giocatore corrispondente all'indice
      */
     public Giocatore getGiocatore(final int indice) {
         return this.giocatori[indice];
     }
-
     /**
      * Ritorna l'indice del vincitore.
-     * 
      * @return l'indice del vincitore
      */
     public int getIndexVincitore() {
         return this.indexVincitore;
     }
-
     /**
      * Ritorna l'indice del perdente.
-     * 
      * @return l'indice del perdente
      */
     public int getIndexPerdente() {
         return this.indexPerdente;
     }
-
     /**
      * Costruttore per inizializzare una partita.
      */
@@ -66,10 +57,8 @@ public class Partita {
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();
     }
-
     /**
      * Decreta il vincitore in base a quale giocatore decide di abbandonare.
-     * 
      * @return una lista di stringhe con il messaggio di vincita
      */
     public List<String> abbandona() {
@@ -87,10 +76,8 @@ public class Partita {
                 + giocatori[indexPerdente].getnumPedine() + " a zero");
         return output;
     }
-
     /**
      * Determina quali mosse un giocatore può fare con una determinata pedina.
-     * 
      * @return una lista di stringhe con le mosse possibili
      */
     public List<String> qualiMosse() {
@@ -98,28 +85,22 @@ public class Partita {
         List<String> output = tavolo.qualiMosse(g.getPedina());
         return output;
     }
-
     /**
      * Ritorna la rappresentazione del tavoliere.
-     * 
      * @return una lista di stringhe che rappresenta il tavoliere
      */
     public List<String> tavoliere() {
         return this.tavolo.mostraTavoliere();
     }
-
     /**
      * Verifica se la partita è finita.
-     * 
      * @return true se la partita è finita, false altrimenti
      */
     private boolean isFinita() {
         return this.finita;
     }
-
     /**
      * Ritorna il numero di pedine di un giocatore.
-     * 
      * @param g il giocatore di cui contare le pedine
      * @return il numero di pedine del giocatore
      */
@@ -128,10 +109,8 @@ public class Partita {
         // da implementare
         return pedine;
     }
-
     /**
      * Determina il vincitore della partita.
-     * 
      * @return l'indice del vincitore
      * @throws Exception se c'è un pareggio
      */
@@ -155,7 +134,6 @@ public class Partita {
 
     /**
      * Ritorna lo stato finale della partita.
-     * 
      * @param vincitore il giocatore vincitore
      * @return una stringa con il report dello stato finale
      */

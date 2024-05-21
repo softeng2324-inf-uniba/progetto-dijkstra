@@ -10,7 +10,7 @@ import it.uniba.application_package.Tavoliere;
 
 /**
  * Classe App per la gestione del menu.
- * << Control >>
+ * << Control >> 
  * gestisce il core del gioco
  */
 public final class App {
@@ -20,7 +20,6 @@ public final class App {
 
     /**
      * Mostra l'elenco dei comandi disponibili.
-     * 
      * @return lista di comandi di aiuto.
      */
     private static List<String> displayHelp() {
@@ -38,7 +37,6 @@ public final class App {
 
     /**
      * Chiede conferma per uscire dal gioco.
-     * 
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
      * @return true se l'utente conferma, false altrimenti.
      */
@@ -52,7 +50,6 @@ public final class App {
 
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
-     * 
      * @param args gli argomenti della riga di comando.
      */
     public static void main(final String[] args) {
@@ -155,7 +152,6 @@ public final class App {
                     Screen.clear();
                 }
             }
-
             // GESTIONE ERRORE CAUSA IDE
             // Su netbeans non è possibile testare questo programma!
         } catch (

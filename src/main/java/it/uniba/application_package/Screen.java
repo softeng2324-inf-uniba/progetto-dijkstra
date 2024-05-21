@@ -3,35 +3,29 @@ package it.uniba.application_package;
 import java.io.Console;
 import java.io.IOException;
 import java.util.List;
-
 /**
  * << Boundary >>
  * Classe per gestire l'interfaccia console.
  */
 public final class Screen {
-    private final Console con;
-
+private final Console con;
     /**
      * Cancella lo schermo della console.
      */
     public static void clear() {
         System.out.println("\033[2J\033[1;1H");
     }
-
     /**
-     * Stampa una lista di messaggi sulla console.
-     * 
-     * @param messaggio la lista di messaggi da stampare
-     */
+    * Stampa una lista di messaggi sulla console.
+    * @param messaggio la lista di messaggi da stampare
+    */
     public static void printLines(final List<String> messaggio) {
         for (String line : messaggio) {
             System.out.println(line);
         }
     }
-
     /**
      * Costruttore della classe Screen.
-     * 
      * @throws IOException se non è disponibile nessuna console
      */
     public Screen() throws IOException {
@@ -40,10 +34,8 @@ public final class Screen {
             throw new IOException("Nessuna console disponibile");
         }
     }
-
     /**
      * Aspetta l'input dell'utente con un messaggio predefinito.
-     * 
      * @param stringaPreInput il messaggio da mostrare prima dell'input
      * @return l'input dell'utente
      */
@@ -53,10 +45,8 @@ public final class Screen {
         input = con.readLine(stringaPreInput);
         return input;
     }
-
     /**
      * Richiede all'utente di premere Invio per continuare.
-     * 
      * @param message la lista di messaggi da mostrare prima di richiedere l'invio
      */
     public void richiediInvio(final List<String> message) {
@@ -64,10 +54,8 @@ public final class Screen {
         con.printf("\nPremi Invio per continuare.");
         con.readPassword();
     }
-
     /**
      * Chiede conferma all'utente con un messaggio.
-     * 
      * @param message la lista di messaggi da mostrare per la conferma
      * @return true se l'utente conferma, false altrimenti
      */
@@ -104,10 +92,8 @@ public final class Screen {
         clear();
         return conferma;
     }
-
     /**
      * Legge l'input dell'utente con un messaggio.
-     * 
      * @param messaggio la lista di messaggi da mostrare prima di richiedere l'input
      * @return l'input dell'utente
      * @throws IOException se c'è un problema con la lettura dell'input
@@ -125,10 +111,8 @@ public final class Screen {
         }
         return input;
     }
-
     /**
      * Metodo placeholder per gestire la fine del gioco.
-     * 
      * @param partita la partita corrente
      */
     public static void giocoFinito(final Partita partita) {

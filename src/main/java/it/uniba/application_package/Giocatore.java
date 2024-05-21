@@ -9,17 +9,16 @@ public class Giocatore {
     private char pedina;
     private int numeroPedine;
     /**
-     * Rappresenta il simbolo della pedina bianca nel gioco.
-     */
+    * Rappresenta il simbolo della pedina bianca nel gioco.
+    */
     public static final char P_BIANCA = '●';
     /**
-     * Rappresenta il simbolo della pedina bianca nel gioco.
-     */
+    * Rappresenta il simbolo della pedina bianca nel gioco.
+    */
     public static final char P_NERA = '○';
 
     /**
      * Inizializza i giocatori.
-     * 
      * @return un array di oggetti Giocatore
      */
     public static Giocatore[] getPlayers() {
@@ -31,16 +30,14 @@ public class Giocatore {
 
     /**
      * Restituisce il numero delle pedine.
-     * 
      * @return il numero delle pedine del giocatore
      */
     public int getnumPedine() {
         return this.numeroPedine;
     }
 
-    /**
+     /**
      * Restituisce una pedina.
-     * 
      * @return il carattere che rappresenta la pedina del giocatore
      */
     public char getPedina() {
@@ -49,8 +46,7 @@ public class Giocatore {
 
     /**
      * Verifica se la pedina appartiene a un giocatore.
-     * 
-     * @param g      l'oggetto Giocatore da controllare
+     * @param g l'oggetto Giocatore da controllare
      * @param pedina il carattere della pedina da verificare
      * @return true se la pedina appartiene al giocatore, false altrimenti
      */
@@ -60,8 +56,7 @@ public class Giocatore {
 
     /**
      * Imposta le informazioni base per i giocatori.
-     * 
-     * @param nomeNuovo   il nome del nuovo giocatore
+     * @param nomeNuovo il nome del nuovo giocatore
      * @param pedinaNuova il carattere della nuova pedina del giocatore
      */
     public Giocatore(final String nomeNuovo, final char pedinaNuova) {
@@ -72,7 +67,6 @@ public class Giocatore {
 
     /**
      * Restituisce il nome del giocatore.
-     * 
      * @return il nome del giocatore
      */
     public String getNome() {
@@ -81,10 +75,9 @@ public class Giocatore {
 
     /**
      * Restituisce una stringa con il nome del giocatore.
-     * 
      * @return una stringa che rappresenta il giocatore
      */
     public String toString() {
-        return nome;
+        return  nome;
     }
 }
