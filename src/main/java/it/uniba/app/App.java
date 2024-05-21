@@ -9,9 +9,9 @@ import it.uniba.application_package.Screen;
 import it.uniba.application_package.Tavoliere;
 
 /**
+ * << Control >>.
  * Classe App per la gestione del menu.
- * << Control >> 
- * gestisce il core del gioco
+ * gestisce il core del gioco.
  */
 public final class App {
     // Costruttore privato per impedire l'istanza
