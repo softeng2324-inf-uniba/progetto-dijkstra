@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
+ * << Entity >>
  * Classe per rappresentare il tavoliere del gioco.
  */
 public class Tavoliere {
@@ -17,6 +18,7 @@ public class Tavoliere {
 
         /**
          * Costruttore per inizializzare le coordinate.
+         * 
          * @param coordY La coordinata Y.
          * @param coordX La coordinata X.
          */
@@ -26,9 +28,10 @@ public class Tavoliere {
         }
 
         /**
-        * Metodo per ottenere una rappresentazione testuale delle coordinate.
-        * @return Le coordinate nel formato "(x, y)".
-        */
+         * Metodo per ottenere una rappresentazione testuale delle coordinate.
+         * 
+         * @return Le coordinate nel formato "(x, y)".
+         */
         @Override
         public String toString() {
             return "(" + x + ", " + y + ")";
@@ -36,59 +39,59 @@ public class Tavoliere {
     }
 
     /**
-    * Costante per il reset del colore ANSI.
-    */
+     * Costante per il reset del colore ANSI.
+     */
     public static final String ANSI_RESET = "\u001B[0m";
     /**
-    * Costante per il colore rosso ANSI.
-    */
+     * Costante per il colore rosso ANSI.
+     */
     public static final String ANSI_RED = "\u001B[41m";
     /**
-    * Costante per il colore giallo ANSI.
-    */
+     * Costante per il colore giallo ANSI.
+     */
     public static final String ANSI_YELLOW = "\u001B[43m";
     /**
-    * Costante per il colore viola ANSI.
-    */
+     * Costante per il colore viola ANSI.
+     */
     public static final String ANSI_PURPLE = "\u001B[45m";
 
     private static final int MAX_RIGHE = 7;
     private static final int MAX_COLONNE = 7;
 
     static final char[][] MATRIX = {
-            {' ', ' ', ' ', ' ', 'A', ' ', ' ', ' ', 'B', ' ', ' ', ' ', 'C', ' ', ' ', ' ', 'D', ' ', ' ', ' ', 'E',
+            { ' ', ' ', ' ', ' ', 'A', ' ', ' ', ' ', 'B', ' ', ' ', ' ', 'C', ' ', ' ', ' ', 'D', ' ', ' ', ' ', 'E',
                     ' ', ' ', ' ', 'F', ' ', ' ', ' ', 'G', ' ', ' ' },
-            {' ', ' ', '╔', '═', '═', '═', '╦', '═', '═', '═', '╦', '═', '═', '═', '╦', '═', '═', '═', '╦', '═', '═',
+            { ' ', ' ', '╔', '═', '═', '═', '╦', '═', '═', '═', '╦', '═', '═', '═', '╦', '═', '═', '═', '╦', '═', '═',
                     '═', '╦', '═', '═', '═', '╦', '═', '═', '═', '╗', ' ', ' ' },
-            {'1', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '1', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '1' },
-            {' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
+            { ' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
                     '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╣', ' ', ' ' },
-            {'2', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '2', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '2' },
-            {' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
+            { ' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
                     '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╣', ' ', ' ' },
-            {'3', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '3', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '3' },
-            {' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
+            { ' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
                     '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╣', ' ', ' ' },
-            {'4', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '4', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '4' },
-            {' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
+            { ' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
                     '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╣', ' ', ' ' },
-            {'5', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '5', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '5' },
-            {' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
+            { ' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
                     '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╣', ' ', ' ' },
-            {'6', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '6', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '6' },
-            {' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
+            { ' ', ' ', '╠', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╬', '═', '═',
                     '═', '╬', '═', '═', '═', '╬', '═', '═', '═', '╣', ' ', ' ' },
-            {'7', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
+            { '7', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '#',
                     ' ', '║', ' ', '#', ' ', '║', ' ', '#', ' ', '║', ' ', '7' },
-            {' ', ' ', '╚', '═', '═', '═', '╩', '═', '═', '═', '╩', '═', '═', '═', '╩', '═', '═', '═', '╩', '═', '═',
+            { ' ', ' ', '╚', '═', '═', '═', '╩', '═', '═', '═', '╩', '═', '═', '═', '╩', '═', '═', '═', '╩', '═', '═',
                     '═', '╩', '═', '═', '═', '╩', '═', '═', '═', '╝', ' ', ' ' },
-            {' ', ' ', ' ', ' ', 'A', ' ', ' ', ' ', 'B', ' ', ' ', ' ', 'C', ' ', ' ', ' ', 'D', ' ', ' ', ' ', 'E',
+            { ' ', ' ', ' ', ' ', 'A', ' ', ' ', ' ', 'B', ' ', ' ', ' ', 'C', ' ', ' ', ' ', 'D', ' ', ' ', ' ', 'E',
                     ' ', ' ', ' ', 'F', ' ', ' ', ' ', 'G', ' ', ' ' },
     };
 
@@ -120,6 +123,7 @@ public class Tavoliere {
 
     /**
      * Metodo per ottenere una rappresentazione vuota del tavoliere.
+     * 
      * @return Una lista di stringhe rappresentanti il tavoliere vuoto.
      */
     public static List<String> vuoto() {
@@ -143,6 +147,7 @@ public class Tavoliere {
     /**
      * Metodo per ottenere una rappresentazione del tavoliere con le posizioni
      * attuali delle pedine.
+     * 
      * @return Una lista di stringhe rappresentanti il tavoliere con le pedine.
      */
     public List<String> mostraTavoliere() {
@@ -171,6 +176,7 @@ public class Tavoliere {
     /**
      * Metodo per ottenere le coordinate di tutte le pedine di un certo tipo sul
      * tavoliere.
+     * 
      * @param pedina Il tipo di pedina da cercare.
      * @return Una lista di oggetti Coordinate che rappresentano le posizioni delle
      *         pedine.
@@ -189,6 +195,7 @@ public class Tavoliere {
 
     /**
      * Metodo per posizionare una pedina in una certa posizione sul tavoliere.
+     * 
      * @param i      La coordinata della riga.
      * @param j      La coordinata della colonna.
      * @param pedina Il tipo di pedina da posizionare.
@@ -198,6 +205,7 @@ public class Tavoliere {
 
     /**
      * Metodo per ottenere le possibili mosse di una certa pedina.
+     * 
      * @param pedina Il tipo di pedina di cui cercare le mosse.
      * @return Una lista di stringhe rappresentanti le mosse possibili.
      */
@@ -232,6 +240,7 @@ public class Tavoliere {
     /**
      * Metodo per ottenere una matrice di stringhe rappresentanti i colori delle
      * caselle intorno a una pedina.
+     * 
      * @param cList Una lista di Coordinate rappresentanti le posizioni delle
      *              pedine.
      * @return Una matrice di stringhe rappresentanti i colori delle caselle intorno
@@ -249,6 +258,7 @@ public class Tavoliere {
 
     /**
      * Metodo per unire due matrici di stringhe.
+     * 
      * @param dst     La matrice di destinazione in cui unire i valori.
      * @param toMerge La matrice da unire.
      */
@@ -270,6 +280,7 @@ public class Tavoliere {
 
     /**
      * Metodo per disegnare un quadrato intorno a una pedina.
+     * 
      * @param c        Le coordinate della pedina.
      * @param distance La distanza del quadrato dalla pedina.
      * @param colore   Il colore del quadrato.
@@ -315,6 +326,7 @@ public class Tavoliere {
 
     /**
      * Metodo per verificare se una certa posizione sul tavoliere è possibile.
+     * 
      * @param riga    La coordinata della riga.
      * @param colonna La coordinata della colonna.
      * @return True se la posizione è possibile, False altrimenti.

@@ -10,12 +10,17 @@ import it.uniba.application_package.Tavoliere;
 
 /**
  * Classe App per la gestione del menu.
+ * << Control >>
+ * gestisce il core del gioco
  */
 public final class App {
     // Costruttore privato per impedire l'istanza
-    private App() { }
+    private App() {
+    }
+
     /**
      * Mostra l'elenco dei comandi disponibili.
+     * 
      * @return lista di comandi di aiuto.
      */
     private static List<String> displayHelp() {
@@ -30,8 +35,10 @@ public final class App {
         menu.add("| /help |  - Mostra questa guida");
         return menu;
     }
+
     /**
      * Chiede conferma per uscire dal gioco.
+     * 
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
      * @return true se l'utente conferma, false altrimenti.
      */
@@ -42,8 +49,10 @@ public final class App {
         boolean choice = c.chiediConferma(message);
         return choice;
     }
+
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
+     * 
      * @param args gli argomenti della riga di comando.
      */
     public static void main(final String[] args) {
