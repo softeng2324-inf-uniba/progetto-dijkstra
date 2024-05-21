@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * << Entity >>
- * Classe che gestisce la partita
+ * Classe che gestisce il core della partita
  */
 public class Partita {
     private int turno;
