@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
+ * << Entity >>
  * Classe per rappresentare il tavoliere del gioco.
  */
 public class Tavoliere {

@@ -9,11 +9,15 @@ import it.uniba.application_package.Screen;
 import it.uniba.application_package.Tavoliere;
 
 /**
+ * << Control >>.
  * Classe App per la gestione del menu.
+ * gestisce il core del gioco.
  */
 public final class App {
     // Costruttore privato per impedire l'istanza
-    private App() { }
+    private App() {
+    }
+
     /**
      * Mostra l'elenco dei comandi disponibili.
      * @return lista di comandi di aiuto.
@@ -30,6 +34,7 @@ public final class App {
         menu.add("| /help |  - Mostra questa guida");
         return menu;
     }
+
     /**
      * Chiede conferma per uscire dal gioco.
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
@@ -42,6 +47,7 @@ public final class App {
         boolean choice = c.chiediConferma(message);
         return choice;
     }
+
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
      * @param args gli argomenti della riga di comando.
@@ -146,7 +152,6 @@ public final class App {
                     Screen.clear();
                 }
             }
-
             // GESTIONE ERRORE CAUSA IDE
             // Su netbeans non è possibile testare questo programma!
         } catch (

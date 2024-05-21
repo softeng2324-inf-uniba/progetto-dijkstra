@@ -1,6 +1,7 @@
 package it.uniba.application_package;
 
 /**
+ * << Entity >>
  * Classe che gestisce i parametri del giocatore.
  */
 public class Giocatore {
