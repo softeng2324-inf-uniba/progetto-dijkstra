@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * << Entity >>
- * Classe che gestisce la partita
+ * << Entity >>.
+ * Classe che gestisce la partita.
  */
 public class Partita {
     private int turno;
