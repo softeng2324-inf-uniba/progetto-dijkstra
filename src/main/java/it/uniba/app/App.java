@@ -94,8 +94,7 @@ public final class App {
                             break;
                             case "/tempo":
                             if(game != null) {
-                                
-                                toPrint= t.mostraTempo();
+                                toPrint = t.mostraTempo();
                             }else{
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
