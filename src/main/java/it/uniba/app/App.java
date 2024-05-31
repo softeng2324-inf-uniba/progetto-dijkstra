@@ -75,7 +75,7 @@ public final class App {
                     // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
-                            t=new Tempo();
+                            t = new Tempo();
                             game = Partita.gioca();
                             toPrint = new ArrayList<String>();
                             toPrint.add("Partita avviata, con successo.\n Comincia il nero.\n");
@@ -93,9 +93,9 @@ public final class App {
                             aspettaInvio = true;
                             break;
                             case "/tempo":
-                            if(game != null) {
+                            if (game != null) {
                                 toPrint = t.mostraTempo();
-                            }else{
+                            } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
                             aspettaInvio = true;
