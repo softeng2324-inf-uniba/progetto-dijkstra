@@ -80,7 +80,6 @@ public class Giocatore {
     public String toString() {
         return  nome;
     }
-    
 
     /**
      * Esegue una mossa sul tavoliere.
@@ -91,7 +90,8 @@ public class Giocatore {
      * @return true se la mossa è stata eseguita con successo, false altrimenti.
      */
 
-     public boolean eseguiMossa(Tavoliere tavolo, TipoMossa tipoMossa, Tavoliere.Coordinate coordIniziali, Tavoliere.Coordinate coordFinali) {
+     public boolean eseguiMossa(final Tavoliere tavolo, final TipoMossa tipoMossa, final Tavoliere.Coordinate coordIniziali, 
+     final Tavoliere.Coordinate coordFinali) {
         switch (tipoMossa) {
             case DUPLICAZIONE:
                 return tavolo.duplicaPedina(coordIniziali, coordFinali, this.pedina);
@@ -100,9 +100,5 @@ public class Giocatore {
             default:
                 return false;
         }
-    }
-
-
-
-    
+    }    
 }

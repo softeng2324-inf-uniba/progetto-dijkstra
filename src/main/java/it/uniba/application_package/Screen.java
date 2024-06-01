@@ -3,6 +3,8 @@ package it.uniba.application_package;
 import java.io.Console;
 import java.io.IOException;
 import java.util.List;
+
+import it.uniba.application_package.Tavoliere.Coordinate;
 /**
  * << Boundary >>
  * Classe per gestire l'interfaccia console.
@@ -120,16 +122,24 @@ private final Console con;
     }
 
     class Movimento {
-        public Tavoliere.Coordinate coordIniziali;
-        public Tavoliere.Coordinate coordFinali;
-        public TipoMossa tipoMossa;
+        private Tavoliere.Coordinate coordIniziali;
+        private Tavoliere.Coordinate coordFinali;
+        private TipoMossa tipoMossa;
 
-        public Movimento(TipoMossa tipoMossa,Tavoliere.Coordinate coordIniziali,Tavoliere.Coordinate coordFinali){
-            this.tipoMossa=tipoMossa;
-            this.coordIniziali=coordIniziali;
-            this.coordFinali=coordFinali;
+        public Movimento(final TipoMossa tipoMossa, final Tavoliere.Coordinate coordIniziali, 
+        final Tavoliere.Coordinate coordFinali) {
+            this.tipoMossa = tipoMossa;
+            this.coordIniziali = coordIniziali;
+            this.coordFinali = coordFinali;
         }
-        
+        public Coordinate getcoordInziali(){
+            return coordIniziali;  
+        }
+        public Coordinate getcoordFinali(){
+            return coordFinali;  
+        }
+        public TipoMossa getTipoMossa(){
+            return tipoMossa;  
+        }        
     }
 }
-

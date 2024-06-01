@@ -329,17 +329,16 @@ public class Tavoliere {
             }
         }
         return false;
-    }
-                
+    }             
                     /**
-                     * Metodo per duplicare una pedina sul tavoliere
-                     * @param coordIniziali Le coordinate iniziali della pedina
-                     * @param coordFinali Le coordinate finali della pedina
-                     * @param pedina Il tipo di pedina da duplicare
-                     * @return True se la duplicazione è avvenuta, False altrimenti
+                     * Metodo per duplicare una pedina sul tavoliere.
+                     * @param coordIniziali Le coordinate iniziali della pedina.
+                     * @param coordFinali Le coordinate finali della pedina.
+                     * @param pedina Il tipo di pedina da duplicare.
+                     * @return True se la duplicazione è avvenuta, False altrimenti.
                      */
 
-                     public boolean duplicaPedina(Coordinate coordIniziali, Coordinate coordFinali, char pedina) {
+                     public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina) {
                         if (isMossaValida(coordIniziali, coordFinali, pedina, 1)) {
                             tavolo[coordFinali.y][coordFinali.x] = pedina;
                             return true;
@@ -354,7 +353,7 @@ public class Tavoliere {
      * @param pedina Il tipo di pedina da saltare.
      * @return true se il salto è stato effettuato con successo, false altrimenti.
      */
-    public boolean saltaPedina(Coordinate coordIniziali, Coordinate coordFinali, char pedina) {
+    public boolean saltaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina) {
         if (isMossaValida(coordIniziali, coordFinali, pedina, 2)) {
             tavolo[coordFinali.y][coordFinali.x] = pedina;
             tavolo[coordIniziali.y][coordIniziali.x] = ' ';
@@ -371,7 +370,7 @@ public class Tavoliere {
      * @param distanza La distanza della mossa (1 per duplicazione, 2 per salto).
      * @return true se la mossa è valida, false altrimenti.
      */
-    private boolean isMossaValida(Coordinate coordIniziali, Coordinate coordFinali, char pedina, int distanza) {
+    private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina, final int distanza) {
         int dx = Math.abs(coordIniziali.x - coordFinali.x);
         int dy = Math.abs(coordIniziali.y - coordFinali.y);
 
