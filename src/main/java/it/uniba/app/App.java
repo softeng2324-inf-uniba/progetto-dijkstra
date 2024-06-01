@@ -32,6 +32,7 @@ public final class App {
         menu.add("| /abbandona |  - Abbandonare la partita");
         menu.add("| /esci |  - Chiudi il gioco");
         menu.add("| /help |  - Mostra questa guida");
+        menu.add("| /tempo |  - Mostra il tempo trascorso");
         return menu;
     }
 
@@ -54,6 +55,7 @@ public final class App {
      */
     public static void main(final String[] args) {
         try {
+            //Tempo t = null;
             Partita game = null;
             Screen console = new Screen();
             String choice = "";
@@ -83,6 +85,14 @@ public final class App {
                         case "/tavoliere"://
                             if (game != null) {
                                 toPrint = game.tavoliere();
+                            } else {
+                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                            }
+                            aspettaInvio = true;
+                            break;
+                            case "/tempo":
+                            if (game != null) {
+                                toPrint = game.mostraTempo();
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
