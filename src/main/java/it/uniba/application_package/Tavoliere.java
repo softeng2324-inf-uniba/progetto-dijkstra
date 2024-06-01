@@ -346,9 +346,8 @@ public class Tavoliere {
                      * @return True se la duplicazione è avvenuta, False altrimenti.
                      */
 
-                    public boolean duplicaPedina(final Coordinate coordIniziali,
-                    final Coordinate coordFinali, final char pedina) {
-                        if (isMossaValida(coordIniziali, coordFinali, pedina, 1)) {
+                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina) {
+                        if (isMossaValida(coordIniziali, coordFinali, 1)) {
                             tavolo[coordFinali.y][coordFinali.x] = pedina;
                             return true;
                         }
@@ -365,15 +364,12 @@ public class Tavoliere {
      * @param distanza La distanza della mossa (1 per duplicazione, 2 per salto).
      * @return true se la mossa è valida, false altrimenti.
      */
-    private boolean isMossaValida(final Coordinate coordIniziali,
-    final Coordinate coordFinali, final char pedina, final int distanza) {
-        int dx = Math.abs(coordIniziali.x - coordFinali.x);
-        int dy = Math.abs(coordIniziali.y - coordFinali.y);
+    private boolean isMossaValida (final Coordinate coordIniziali,
+    final Coordinate coordFinali, final int distanza) {
+        int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
+        int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
 
-        if (dx <= distanza && dy <= distanza && tavolo[coordFinali.y][coordFinali.x] == ' ') {
-            return true;
-        }
-        return false;
+        return dx <= distanza && dy <= distanza && dx + dy > 0 && tavolo[coordFinali.getY()][coordFinali.getX()] == ' ';
     }
 
     /**
