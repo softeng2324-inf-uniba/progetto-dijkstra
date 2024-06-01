@@ -121,25 +121,73 @@ private final Console con;
         throw new UnsupportedOperationException("Unimplemented method 'giocoFinito'");
     }
 
-    class Movimento {
-        private Tavoliere.Coordinate coordIniziali;
-        private Tavoliere.Coordinate coordFinali;
-        private TipoMossa tipoMossa;
+//Nuovo metodo per convertire l'input delle coordinate in oggetti Coordinate
+private Tavoliere.Coordinate parseCoordinate(String input) throws IllegalArgumentException {
+    if (input.length() != 2) {
+        throw new IllegalArgumentException("Input coordinate non valido");
+    }
+    char col = input.charAt(0);
+    char row = input.charAt(1);
 
-        Movimento(final TipoMossa tipoMosse, final Tavoliere.Coordinate cdIniziale,
-        final Tavoliere.Coordinate cdFinale) {
-            this.tipoMossa = tipoMosse;
-            this.coordIniziali = cdIniziale;
-            this.coordFinali = cdFinale;
-        }
-        public Coordinate getcoordInziali() {
-            return coordIniziali;
-        }
-        public Coordinate getcoordFinali() {
-            return coordFinali;
-        }
-        public TipoMossa getTipoMossa() {
-            return tipoMossa;
+    int x = col - 'a';
+    int y = row - '1';
+
+    if (x < 0 || x >= 7 || y < 0 || y >= 7) {
+        throw new IllegalArgumentException("Coordinate fuori dai limiti");
+    }
+
+    return new Tavoliere().new Coordinate(y, x);  // Usa il costruttore della classe Tavoliere
+}
+
+// Modifica del metodo richiediInvio per interpretare l'input della mossa
+public void richiediMossa(Partita partita) {
+    boolean mossaValida = false;
+    while (!mossaValida) {
+        try {
+            String input = aspettaInput("Inserire un comando: ");
+            String[] parts = input.split("-");
+            if (parts.length == 2) {
+                Tavoliere.Coordinate coordIniziali = parseCoordinate(parts[0]);
+                Tavoliere.Coordinate coordFinali = parseCoordinate(parts[1]);
+                mossaValida = partita.eseguiMossa(coordIniziali, coordFinali, TipoMossa.DUPLICAZIONE);
+                if (!mossaValida) {
+                    System.out.println("Mossa non valida. Riprova.");
+                } else {
+                    List<String> statoTavoliere = partita.tavoliere();
+                    Screen.printLines(statoTavoliere);
+                }
+            } else {
+                System.out.println("Formato input non valido. Usa il formato a1-a2.");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Input non valido. Riprova.");
         }
     }
+}
+
+class Movimento {
+    private Tavoliere.Coordinate coordIniziali;
+    private Tavoliere.Coordinate coordFinali;
+    private TipoMossa tipoMossa;
+
+    Movimento(final TipoMossa tipoMosse, final Tavoliere.Coordinate cdIniziale,
+            final Tavoliere.Coordinate cdFinale) {
+        this.tipoMossa = tipoMosse;
+        this.coordIniziali = cdIniziale;
+        this.coordFinali = cdFinale;
+    }
+
+    public Coordinate getcoordInziali() {
+        return coordIniziali;
+    }
+
+    public Coordinate getcoordFinali() {
+        return coordFinali;
+    }
+
+    public TipoMossa getTipoMossa() {
+        return tipoMossa;
+    }
+}
+
 }

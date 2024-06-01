@@ -7,6 +7,7 @@ import java.util.List;
 import it.uniba.application_package.Partita;
 import it.uniba.application_package.Screen;
 import it.uniba.application_package.Tavoliere;
+import it.uniba.application_package.TipoMossa;
 
 /**
  * << Control >>.
@@ -118,8 +119,35 @@ public final class App {
                             }
                             break;
                         default:
-                            wrongInput = true;
-                            aspettaInvio = true;
+                            if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
+                                // Gestione delle mosse inserite tramite notazione algebrica
+                                String[] parts = choice.split("-");
+                                Tavoliere.Coordinate coordIniziali = Tavoliere.parseCoordinate(parts[0]);
+                                Tavoliere.Coordinate coordFinali = Tavoliere.parseCoordinate(parts[1]);
+                                // Determina il tipo di mossa (duplicazione o salto)
+                                TipoMossa tipoMossa;
+                                int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
+                                int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
+                                if (dx <= 1 && dy <= 1) {
+                                    tipoMossa = TipoMossa.DUPLICAZIONE;
+                                } else if (dx <= 2 && dy <= 2) {
+                                    tipoMossa = TipoMossa.SALTO;
+                                } else {
+                                    toPrint = List.of("Mossa non valida. Le mosse devono essere adiacenti o a un massimo di due spazi di distanza.");
+                                    aspettaInvio = true;
+                                    break;
+                                }
+                                boolean mossaValida = game.eseguiMossa(coordIniziali, coordFinali, tipoMossa);
+                                if (mossaValida) {
+                                    toPrint = game.tavoliere();
+                                } else {
+                                    toPrint = List.of("Mossa non valida. Riprova.");
+                                }
+                            } else {
+                                wrongInput = true;
+                                aspettaInvio = true;
+                            }
+                            break;
                     }
                     // FINE SWITCH
 
@@ -154,11 +182,8 @@ public final class App {
             }
             // GESTIONE ERRORE CAUSA IDE
             // Su netbeans non è possibile testare questo programma!
-        } catch (
-
-        IOException ex) {
+        } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
     }
-
 }

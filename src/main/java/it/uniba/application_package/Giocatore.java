@@ -96,7 +96,7 @@ public class Giocatore {
             case DUPLICAZIONE:
                 return tavolo.duplicaPedina(coordIniziali, coordFinali, this.pedina);
             case SALTO:
-                return tavolo.saltaPedina(coordIniziali, coordFinali, this.pedina);
+                //aggiungere caso salto
             default:
                 return false;
         }

@@ -150,4 +150,20 @@ public class Partita {
         }
         return report;
     }
+
+    /**
+     * Esegue una mossa di duplicazione sul tavoliere.
+     * @param coordIniziali Le coordinate iniziali della pedina.
+     * @param coordFinali Le coordinate finali della pedina.
+     * @param tipoMossa Il tipo di mossa da eseguire (DUPLICAZIONE).
+     * @return true se la mossa è stata eseguita con successo, false altrimenti.
+     */
+    public boolean eseguiMossa(Tavoliere.Coordinate coordIniziali, Tavoliere.Coordinate coordFinali, TipoMossa tipoMossa) {
+        Giocatore giocatoreCorrente = getGiocatore(turno);
+        boolean esito = giocatoreCorrente.eseguiMossa(tavolo, tipoMossa, coordIniziali, coordFinali);
+        if (esito) {
+            turno = (turno + 1) % 2;  // Passa al turno successivo
+        }
+        return esito;
+    }
 }

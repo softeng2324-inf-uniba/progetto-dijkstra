@@ -26,6 +26,14 @@ public class Tavoliere {
             this.y = coordY;
         }
 
+        public int getX() {
+            return x;
+        }
+
+        public int getY() {
+            return y;
+        }
+
         /**
         * Metodo per ottenere una rappresentazione testuale delle coordinate.
         * @return Le coordinate nel formato "(x, y)".
@@ -347,21 +355,7 @@ public class Tavoliere {
                         return false;
                     }
 
-    /**
-     * Metodo per saltare una pedina sul tavoliere.
-     * @param coordIniziali Le coordinate iniziali della pedina.
-     * @param coordFinali Le coordinate finali della pedina.
-     * @param pedina Il tipo di pedina da saltare.
-     * @return true se il salto è stato effettuato con successo, false altrimenti.
-     */
-    public boolean saltaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina) {
-        if (isMossaValida(coordIniziali, coordFinali, pedina, 2)) {
-            tavolo[coordFinali.y][coordFinali.x] = pedina;
-            tavolo[coordIniziali.y][coordIniziali.x] = ' ';
-            return true;
-        }
-        return false;
-    }
+    //Aggiunta del metodo per far saltare una pedina
 
     /**
      * Metodoo per verificare se una mossa è valida.
@@ -380,5 +374,28 @@ public class Tavoliere {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Metodo per convertire l'input delle coordinate in oggetti Coordinate.
+     * @param input l'input in formato stringa (es. "a1").
+     * @return le coordinate corrispondenti.
+     * @throws IllegalArgumentException se l'input non è valido.
+     */
+    public static Coordinate parseCoordinate(String input) throws IllegalArgumentException {
+        if (input.length() != 2) {
+            throw new IllegalArgumentException("Input coordinate non valido");
+        }
+        char col = input.charAt(0);
+        char row = input.charAt(1);
+
+        int x = col - 'a';
+        int y = row - '1';
+
+        if (x < 0 || x >= MAX_COLONNE || y < 0 || y >= MAX_RIGHE) {
+            throw new IllegalArgumentException("Coordinate fuori dai limiti");
+        }
+
+        return new Tavoliere().new Coordinate(y, x);  // Usa il costruttore della classe Tavoliere
     }
 }
