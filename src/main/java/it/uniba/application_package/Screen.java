@@ -120,13 +120,16 @@ private final Console con;
     }
 
     class Movimento {
+        public Tavoliere.Coordinate coordIniziali;
+        public Tavoliere.Coordinate coordFinali;
+        public TipoMossa tipoMossa;
+
+        public Movimento(TipoMossa tipoMossa,Tavoliere.Coordinate coordIniziali,Tavoliere.Coordinate coordFinali){
+            this.tipoMossa=tipoMossa;
+            this.coordIniziali=coordIniziali;
+            this.coordFinali=coordFinali;
+        }
         
     }
-
-
-
-
-
-
-
 }
+
