@@ -118,4 +118,15 @@ private final Console con;
     public static void giocoFinito(final Partita partita) {
         throw new UnsupportedOperationException("Unimplemented method 'giocoFinito'");
     }
+
+    class Movimento {
+        
+    }
+
+
+
+
+
+
+
 }
