@@ -8,6 +8,7 @@ import java.util.List;
  * Classe che gestisce la partita.
  */
 public class Partita {
+    private Tempo timer;
     private int turno;
     private boolean finita;
     private int indexVincitore;
@@ -20,11 +21,22 @@ public class Partita {
      */
     public static Partita gioca() {
         Partita p = new Partita();
+        p.timer = new Tempo();
         p.giocatori[0] = new Giocatore("P1", Giocatore.P_NERA);
         p.giocatori[1] = new Giocatore("P2", Giocatore.P_BIANCA);
         // mostrare il tavoliere vuoto con le pedine in posizione iniziale, non è
         // vuoto(),non è tavoliere()
         return p;
+    }
+    /**
+     * Mostra il tempo trascorso dall'inizio della partita.
+     * @return
+     */
+    public List<String> mostraTempo() {
+        List<String> l = new ArrayList<>();
+        l = this.timer.mostraTempo();
+        return l;
+
     }
     /**
      * Ritorna il giocatore con un determinato indice.
