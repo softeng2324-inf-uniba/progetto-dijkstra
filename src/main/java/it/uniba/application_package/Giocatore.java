@@ -36,7 +36,7 @@ public class Giocatore {
         return this.numeroPedine;
     }
 
-     /**
+    /**
      * Restituisce una pedina.
      * @return il carattere che rappresenta la pedina del giocatore
      */
@@ -90,8 +90,8 @@ public class Giocatore {
      * @return true se la mossa è stata eseguita con successo, false altrimenti.
      */
 
-     public boolean eseguiMossa(final Tavoliere tavolo, final TipoMossa tipoMossa, final Tavoliere.Coordinate coordIniziali, 
-     final Tavoliere.Coordinate coordFinali) {
+    public boolean eseguiMossa(final Tavoliere tavolo, final TipoMossa tipoMossa,
+    final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali) {
         switch (tipoMossa) {
             case DUPLICAZIONE:
                 return tavolo.duplicaPedina(coordIniziali, coordFinali, this.pedina);
@@ -100,5 +100,5 @@ public class Giocatore {
             default:
                 return false;
         }
-    }    
+    }
 }

@@ -329,7 +329,7 @@ public class Tavoliere {
             }
         }
         return false;
-    }             
+    }
                     /**
                      * Metodo per duplicare una pedina sul tavoliere.
                      * @param coordIniziali Le coordinate iniziali della pedina.
@@ -338,7 +338,8 @@ public class Tavoliere {
                      * @return True se la duplicazione è avvenuta, False altrimenti.
                      */
 
-                     public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina) {
+                    public boolean duplicaPedina(final Coordinate coordIniziali,
+                    final Coordinate coordFinali, final char pedina) {
                         if (isMossaValida(coordIniziali, coordFinali, pedina, 1)) {
                             tavolo[coordFinali.y][coordFinali.x] = pedina;
                             return true;
@@ -346,7 +347,7 @@ public class Tavoliere {
                         return false;
                     }
 
-     /**
+    /**
      * Metodo per saltare una pedina sul tavoliere.
      * @param coordIniziali Le coordinate iniziali della pedina.
      * @param coordFinali Le coordinate finali della pedina.
@@ -362,7 +363,7 @@ public class Tavoliere {
         return false;
     }
 
-     /**
+    /**
      * Metodoo per verificare se una mossa è valida.
      * @param coordIniziali Le coordinate iniziali della pedina.
      * @param coordFinali Le coordinate finali della pedina.
@@ -370,7 +371,8 @@ public class Tavoliere {
      * @param distanza La distanza della mossa (1 per duplicazione, 2 per salto).
      * @return true se la mossa è valida, false altrimenti.
      */
-    private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina, final int distanza) {
+    private boolean isMossaValida(final Coordinate coordIniziali,
+    final Coordinate coordFinali, final char pedina, final int distanza) {
         int dx = Math.abs(coordIniziali.x - coordFinali.x);
         int dy = Math.abs(coordIniziali.y - coordFinali.y);
 

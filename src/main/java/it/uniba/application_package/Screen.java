@@ -126,20 +126,20 @@ private final Console con;
         private Tavoliere.Coordinate coordFinali;
         private TipoMossa tipoMossa;
 
-        public Movimento(final TipoMossa tipoMossa, final Tavoliere.Coordinate coordIniziali, 
-        final Tavoliere.Coordinate coordFinali) {
-            this.tipoMossa = tipoMossa;
-            this.coordIniziali = coordIniziali;
-            this.coordFinali = coordFinali;
+        Movimento(final TipoMossa tipoMosse, final Tavoliere.Coordinate cdIniziale,
+        final Tavoliere.Coordinate cdFinale) {
+            this.tipoMossa = tipoMosse;
+            this.coordIniziali = cdIniziale;
+            this.coordFinali = cdFinale;
         }
-        public Coordinate getcoordInziali(){
-            return coordIniziali;  
+        public Coordinate getcoordInziali() {
+            return coordIniziali;
         }
-        public Coordinate getcoordFinali(){
-            return coordFinali;  
+        public Coordinate getcoordFinali() {
+            return coordFinali;
         }
-        public TipoMossa getTipoMossa(){
-            return tipoMossa;  
-        }        
+        public TipoMossa getTipoMossa() {
+            return tipoMossa;
+        }
     }
 }
