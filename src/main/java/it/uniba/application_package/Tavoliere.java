@@ -346,8 +346,8 @@ public class Tavoliere {
                      * @return True se la duplicazione è avvenuta, False altrimenti.
                      */
 
-                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina) {
-                        if (isMossaValida(coordIniziali, coordFinali, 1)) {
+                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina,Giocatore giocatore) {
+                        if (isMossaValida(coordIniziali, coordFinali, 1) && giocatore.getPedina() == tavolo[coordIniziali.x][coordIniziali.y]) {
                             tavolo[coordFinali.y][coordFinali.x] = pedina;
                             return true;
                         }
@@ -357,7 +357,7 @@ public class Tavoliere {
     //Aggiunta del metodo per far saltare una pedina
 
     /**
-     * Metodoo per verificare se una mossa è valida.
+     * Metodo per verificare se una mossa è valida.
      * @param coordIniziali Le coordinate iniziali della pedina.
      * @param coordFinali Le coordinate finali della pedina.
      * @param pedina Il tipo di pedina da muovere.
