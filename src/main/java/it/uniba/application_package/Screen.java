@@ -149,7 +149,7 @@ public void richiediMossa(Partita partita) {
             if (parts.length == 2) {
                 Tavoliere.Coordinate coordIniziali = parseCoordinate(parts[0]);
                 Tavoliere.Coordinate coordFinali = parseCoordinate(parts[1]);
-                mossaValida = partita.eseguiMossa(coordIniziali, coordFinali, TipoMossa.DUPLICAZIONE);
+                mossaValida = partita.eseguiMossaDuplicazione(coordIniziali, coordFinali, TipoMossa.DUPLICAZIONE);
                 if (!mossaValida) {
                     System.out.println("Mossa non valida. Riprova.");
                 } else {

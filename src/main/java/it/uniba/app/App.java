@@ -137,7 +137,7 @@ public final class App {
                                     aspettaInvio = true;
                                     break;
                                 }
-                                boolean mossaValida = game.eseguiMossa(coordIniziali, coordFinali, tipoMossa);
+                                boolean mossaValida = game.eseguiMossaDuplicazione(coordIniziali, coordFinali, tipoMossa);
                                 if (mossaValida) {
                                     toPrint = game.tavoliere();
                                 } else {
