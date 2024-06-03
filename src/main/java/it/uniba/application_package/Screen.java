@@ -150,7 +150,7 @@ private Tavoliere.Coordinate parseCoordinate(final String input) throws IllegalA
  * Questo metodo richiede una mossa dall'utente, elabora l'input ed esegue la mossa nel gioco.
  * Il metodo richiede ripetutamente l'input dell'utente fino a quando non viene fornita una mossa valida.
  * Il formato di input previsto è "a1-a2" dove a1 e a2 sono coordinate sulla scacchiera.
- * Se la mossa è valida, la scacchiera viene aggiornata e visualizzata. In caso contrario, l'utente viene invitato a riprovare.
+ * Se la mossa è valida, la scacchiera viene aggiornata e visualizzata. In caso contrario, l'utente deve riprovare.
  *
  * @param partita l'istanza corrente del gioco su cui eseguire la mossa
  */
