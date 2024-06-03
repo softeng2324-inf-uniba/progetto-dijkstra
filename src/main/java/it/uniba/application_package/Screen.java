@@ -11,6 +11,7 @@ import it.uniba.application_package.Tavoliere.Coordinate;
  */
 public final class Screen {
 private final Console con;
+private static final int TAVOLIERE_LIMITE=7;
     /**
      * Cancella lo schermo della console.
      */
@@ -121,8 +122,14 @@ private final Console con;
         throw new UnsupportedOperationException("Unimplemented method 'giocoFinito'");
     }
 
-//Nuovo metodo per convertire l'input delle coordinate in oggetti Coordinate
-private Tavoliere.Coordinate parseCoordinate(String input) throws IllegalArgumentException {
+/**
+ * Converte l'input delle coordinate in un oggetto Coordinate.
+ *
+ * @param input la stringa di input rappresentante le coordinate, deve essere di lunghezza 2.
+ * @return un oggetto Coordinate corrispondente all'input.
+ * @throws IllegalArgumentException se l'input non è valido o le coordinate sono fuori dai limiti.
+ */
+private Tavoliere.Coordinate parseCoordinate(final String input) throws IllegalArgumentException {
     if (input.length() != 2) {
         throw new IllegalArgumentException("Input coordinate non valido");
     }
@@ -132,7 +139,7 @@ private Tavoliere.Coordinate parseCoordinate(String input) throws IllegalArgumen
     int x = col - 'a';
     int y = row - '1';
 
-    if (x < 0 || x >= 7 || y < 0 || y >= 7) {
+    if (x < 0 || x >= TAVOLIERE_LIMITE || y < 0 || y >= TAVOLIERE_LIMITE) {
         throw new IllegalArgumentException("Coordinate fuori dai limiti");
     }
 
@@ -140,7 +147,7 @@ private Tavoliere.Coordinate parseCoordinate(String input) throws IllegalArgumen
 }
 
 // Modifica del metodo richiediInvio per interpretare l'input della mossa
-public void richiediMossa(Partita partita) {
+public void richiediMossa(final Partita partita) {
     boolean mossaValida = false;
     while (!mossaValida) {
         try {

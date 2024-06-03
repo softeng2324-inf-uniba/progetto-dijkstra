@@ -91,7 +91,7 @@ public class Giocatore {
      */
 
     public boolean eseguiMossa(final Tavoliere tavolo, final TipoMossa tipoMossa,
-    final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali, Giocatore giocatore) {
+    final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali, final Giocatore giocatore) {
         switch (tipoMossa) {
             case DUPLICAZIONE:
                 return tavolo.duplicaPedina(coordIniziali, coordFinali, this.pedina, giocatore);

@@ -26,13 +26,21 @@ public class Tavoliere {
             this.y = coordY;
         }
 
-        public int getX() {
-            return x;
-        }
+    /**
+     * Restituisce la coordinata X.
+     * @return la coordinata X.
+     */
+    public int getX() {
+        return x;
+    }
 
-        public int getY() {
-            return y;
-        }
+    /**
+     * Restituisce la coordinata Y.
+     * @return la coordinata Y.
+     */
+    public int getY() {
+        return y;
+    }
 
         /**
         * Metodo per ottenere una rappresentazione testuale delle coordinate.
@@ -346,8 +354,10 @@ public class Tavoliere {
                      * @return True se la duplicazione è avvenuta, False altrimenti.
                      */
 
-                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina,Giocatore giocatore) {
-                        if (isMossaValida(coordIniziali, coordFinali, 1) && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x] ) {
+                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali,
+                    final char pedina,final Giocatore giocatore) {
+                        if (isMossaValida(coordIniziali, coordFinali, 1)
+                        && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
                             tavolo[coordFinali.y][coordFinali.x] = pedina;
                             return true;
                         }
@@ -372,7 +382,8 @@ private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate c
     int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
 
     // La mossa è valida se è all'interno della distanza consentita e la posizione finale è vuota
-    return dx <= distanza && dy <= distanza && !(dx == 0 && dy == 0) && tavolo[coordFinali.getY()][coordFinali.getX()] == ' ';
+    return dx <= distanza && dy <= distanza && !(dx == 0 && dy == 0)
+    && tavolo[coordFinali.getY()][coordFinali.getX()] == ' ';
 }
 
     /**
@@ -381,7 +392,7 @@ private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate c
      * @return le coordinate corrispondenti.
      * @throws IllegalArgumentException se l'input non è valido.
      */
-    public static Coordinate parseCoordinate(String input) throws IllegalArgumentException {
+    public static Coordinate parseCoordinate(final String input) throws IllegalArgumentException {
         if (input.length() != 2) {
             throw new IllegalArgumentException("Input coordinate non valido");
         }
@@ -402,7 +413,7 @@ private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate c
          * @param coordinate Le coordinate da verificare.
          * @return True se le coordinate sono valide, False altrimenti.
         */
-    public boolean sonoCoordinateValide(Coordinate coordinate) {
+    public boolean sonoCoordinateValide(final Coordinate coordinate) {
         int x = coordinate.getX();
         int y = coordinate.getY();
         return x >= 0 && x < MAX_COLONNE && y >= 0 && y < MAX_RIGHE;

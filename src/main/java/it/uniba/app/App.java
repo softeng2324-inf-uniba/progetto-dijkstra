@@ -133,11 +133,12 @@ public final class App {
                                 } else if (dx <= 2 && dy <= 2) {
                                     tipoMossa = TipoMossa.SALTO;
                                 } else {
-                                    toPrint = List.of("Mossa non valida. Le mosse devono essere adiacenti o a un massimo di due spazi di distanza.");
+                                    toPrint = List.of("Mossa non valida.Le mosse devono essere adiacenti.");
                                     aspettaInvio = true;
                                     break;
                                 }
-                                boolean mossaValida = game.eseguiMossaDuplicazione(coordIniziali, coordFinali, tipoMossa);
+                                boolean mossaValida = game.eseguiMossaDuplicazione(coordIniziali,
+                                coordFinali, tipoMossa);
                                 if (mossaValida) {
                                     toPrint = game.tavoliere();
                                 } else {

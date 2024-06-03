@@ -131,7 +131,7 @@ public class Partita {
         return iVincitore;
     }
 
-     /**
+    /**
      * Ritorna lo stato finale della partita.
      * @return una stringa con il report dello stato finale
      */
@@ -151,14 +151,14 @@ public class Partita {
         return report;
     }
 
-   /**
+/**
  * Esegue una mossa di duplicazione sul tavoliere.
  * @param coordIniziali Le coordinate iniziali della pedina.
  * @param coordFinali Le coordinate finali della pedina.
  * @param tipoMossa Il tipo di mossa da eseguire (DUPLICAZIONE).
  * @return true se la mossa è stata eseguita con successo, false altrimenti.
  */
-public boolean eseguiMossaDuplicazione(Tavoliere.Coordinate coordIniziali, Tavoliere.Coordinate coordFinali, TipoMossa tipoMossa) {
+public boolean eseguiMossaDuplicazione(final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali, final TipoMossa tipoMossa) {
     // Verificare che le coordinate siano valide
     if (!tavolo.sonoCoordinateValide(coordIniziali) || !tavolo.sonoCoordinateValide(coordFinali)) {
         System.out.println("Le coordinate non sono valide.");
@@ -168,7 +168,8 @@ public boolean eseguiMossaDuplicazione(Tavoliere.Coordinate coordIniziali, Tavol
     Giocatore giocatoreCorrente = getGiocatore(turno);
 
     try {
-        boolean esito = giocatoreCorrente.eseguiMossa(tavolo, tipoMossa, coordIniziali, coordFinali, giocatoreCorrente);
+        boolean esito = giocatoreCorrente.eseguiMossa(tavolo, tipoMossa, coordIniziali,
+        coordFinali, giocatoreCorrente);
         if (esito) {
             turno = (turno + 1) % 2;  // Passa al turno successivo
             return true;
@@ -180,6 +181,6 @@ public boolean eseguiMossaDuplicazione(Tavoliere.Coordinate coordIniziali, Tavol
         System.out.println("Errore durante l'esecuzione della mossa: " + e.getMessage());
         return false;
     }
- }
+}
 
 }
