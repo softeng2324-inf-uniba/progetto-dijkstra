@@ -355,7 +355,7 @@ public class Tavoliere {
                      */
 
                     public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali,
-                    final char pedina,final Giocatore giocatore) {
+                    final char pedina, final Giocatore giocatore) {
                         if (isMossaValida(coordIniziali, coordFinali, 1)
                         && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
                             tavolo[coordFinali.y][coordFinali.x] = pedina;

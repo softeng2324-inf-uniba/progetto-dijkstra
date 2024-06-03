@@ -158,7 +158,8 @@ public class Partita {
  * @param tipoMossa Il tipo di mossa da eseguire (DUPLICAZIONE).
  * @return true se la mossa è stata eseguita con successo, false altrimenti.
  */
-public boolean eseguiMossaDuplicazione(final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali, final TipoMossa tipoMossa) {
+public boolean eseguiMossaDuplicazione(final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali,
+final TipoMossa tipoMossa) {
     // Verificare che le coordinate siano valide
     if (!tavolo.sonoCoordinateValide(coordIniziali) || !tavolo.sonoCoordinateValide(coordFinali)) {
         System.out.println("Le coordinate non sono valide.");

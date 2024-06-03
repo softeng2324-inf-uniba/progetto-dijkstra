@@ -11,7 +11,7 @@ import it.uniba.application_package.Tavoliere.Coordinate;
  */
 public final class Screen {
 private final Console con;
-private static final int TAVOLIERE_LIMITE=7;
+private static final int TAVOLIERE_LIMITE = 7;
     /**
      * Cancella lo schermo della console.
      */
@@ -146,7 +146,14 @@ private Tavoliere.Coordinate parseCoordinate(final String input) throws IllegalA
     return new Tavoliere().new Coordinate(y, x);  // Usa il costruttore della classe Tavoliere
 }
 
-// Modifica del metodo richiediInvio per interpretare l'input della mossa
+/**
+ * Questo metodo richiede una mossa dall'utente, elabora l'input ed esegue la mossa nel gioco.
+ * Il metodo richiede ripetutamente l'input dell'utente fino a quando non viene fornita una mossa valida.
+ * Il formato di input previsto è "a1-a2" dove a1 e a2 sono coordinate sulla scacchiera.
+ * Se la mossa è valida, la scacchiera viene aggiornata e visualizzata. In caso contrario, l'utente viene invitato a riprovare.
+ *
+ * @param partita l'istanza corrente del gioco su cui eseguire la mossa
+ */
 public void richiediMossa(final Partita partita) {
     boolean mossaValida = false;
     while (!mossaValida) {
