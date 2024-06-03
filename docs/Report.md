@@ -1,10 +1,20 @@
 # **Report Tecnico**
 
-# **Introduzione**
+## Indice 
+- [1. Introduzione](#1-introduzione)
+- [2. Modello di Dominio](#2-modello-di-dominio)
+- [3. Requisiti specifici](#3-requisiti-specifici)
+     - [3.1 Requisiti Funzionali](#31-requisiti-funzionali)
+     - [3.2 Requisiti non Funzionali](#32-requisiti-non-funzionali)
+- [7. Manuale utente](#7-manuale-utente)
+- [9. Analisi retrospettiva](#9-analisi-retrospettiva)
+    - [9.1. Sprint 0](#91-sprint-0)
+# 1. Introduzione
+
 
 In questa relazione tecnica verranno presentati i dettagli relativi al progetto Ataxx, focalizzandosi sul modello di dominio, i requisiti specifici, il manuale utente e un'analisi retrospettiva.
 
-# **Modello di Dominio**
+# 2. Modello Di Dominio
 
 Il modello di dominio descrive le entità e le relazioni all'interno del sistema. Ecco una rappresentazione visuale:
 
@@ -28,36 +38,42 @@ Le relazioni all’interno del modello sono le seguenti:
 * Una mossa può essere di due tipologie, duplicazione o salto.
 * La partita è composta da tavoliere 
 
-# **Requisiti Specifici**
+# 3. Requisiti specifici
 
-# ***Requisiti funzionali***
+
+## 3.1 Requisiti Funzionali
+
 I requisiti funzionali delineano le funzionalità specifiche che il sistema deve fornire agli utenti. Queste includono:
 
--RF1: Il sistema al comando /help o invocando il sistema con flag - -help o -h deve dare una descrizione concisa dei comandi disponibili, uno per riga. Ad esempio :
+*-[**RF1**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/15): Il sistema al comando /help o invocando il sistema con flag -help o -h deve dare una descrizione concisa dei comandi disponibili, uno per riga. Ad esempio :*
 * gioca
 * esci
 * ….
 
--RF2: Il sistema al comando /gioca, se nessuna partita è in corso, mostra il tavoliere con le pedine in posizione iniziale e si predispone a ricevere la prima mossa di gioco del nero o altri comandi.
+*-[**RF2**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/16): Il sistema al comando /gioca, se nessuna partita è in corso, mostra il tavoliere con le pedine in posizione iniziale e si predispone a ricevere la prima mossa di gioco del nero o altri comandi.*
 
--RF3: Il sistema al comando /vuoto deve mostrare il tavoliere vuoto di 49 caselle quadrate ( 7 per lato) con le righe numerate da 1 a 7 e le colonne numerate da ‘a’ a ‘g’.
+*-[**RF3**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/17): Il sistema al comando /vuoto deve mostrare il tavoliere vuoto di 49 caselle quadrate ( 7 per lato) con le righe numerate da 1 a 7 e le colonne numerate da ‘a’ a ‘g’.*
 
--RF4: Il sistema al comando /tavoliere deve garantire due opzioni, la prima: se il gioco non è iniziato l’app o il sistema deve suggerire il comando gioca. La seconda: se il gioco è iniziato, l’app mostra la posizione di tutte le pedine sul tavoliere; le pedine sono mostrare in formato Unicode.
+*-[**RF4**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/18): Il sistema al comando /tavoliere deve garantire due opzioni, la prima: se il gioco non è iniziato l’app o il sistema deve suggerire il comando gioca. La seconda: se il gioco è iniziato, l’app mostra la posizione di tutte le pedine sul tavoliere; le pedine sono mostrare in formato Unicode.*
 
--RF5: Il sistema al comando /qualimosse se il gioco non è iniziato il sistema deve suggerire all’utente il comando gioca, mentre se il gioco è iniziato il sistema deve mostrare quali mosse sono disponibili per il gioco di turno, evidenziando: 
+*-[**RF5**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/19): Il sistema al comando /qualimosse se il gioco non è iniziato il sistema deve suggerire all’utente il comando gioca, mentre se il gioco è iniziato il sistema deve mostrare quali mosse sono disponibili per il gioco di turno, evidenziando:*
+
 •   In giallo le caselle raggiungibili con mosse che generano una nuova pedina.
+
 •   In arancione le caselle raggiungibili eseguendo un salto.
+
 •   In rosa le caselle raggiungibili con le due mosse precedentemente descritte.
 
--RF6: Il sistema al comando /abbandona chiede conferma, se la conferma è positiva, il sistema o l’app comunica che il bianco o il nero ha vinto per abbandono e dichiara per x a 0 dove x è il numero di pedine rimaste all’avversario. Se la conferma è invece negativa, allora l’app o il sistema si predispone a ricevere nuovi tentativi o comandi. 
+*-[**RF6**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/20): Il sistema al comando /abbandona chiede conferma, se la conferma è positiva, il sistema o l’app comunica che il bianco o il nero ha vinto per abbandono e dichiara per x a 0 dove x è il numero di pedine rimaste all’avversario. Se la conferma è invece negativa, allora l’app o il sistema si predispone a ricevere nuovi tentativi o comandi.* 
 
--RF7: Il sistema al comando /esci chiede conferma, se la conferma è positiva, l’app o il sistema si chiude, restituendo il controllo al sistema operativo. Se la conferma è negativa, l’app si predispone a ricevere nuovi tentativi o comandi. 
+*-[**RF7**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/21): Il sistema al comando /esci chiede conferma, se la conferma è positiva, l’app o il sistema si chiude, restituendo il controllo al sistema operativo. Se la conferma è negativa, l’app si predispone a ricevere nuovi tentativi o comandi.*
 
-# ***Requisiti non funzionali***
+## 3.2 Requisiti non Funzionali
+
 I requisiti non funzionali definiscono le proprietà del sistema, come la affidabilità, efficienza, usabilità, manutenibilità, portabilità.
 Tra i requisiti non funzionali troviamo: 
 
--RF1: Il container docker dell’app o del sistema deve essere eseguito da terminali che supportano Unicode con encoding UTF-8 o UTF-16.
+- ***RNF1***: Il container docker dell’app o del sistema deve essere eseguito da terminali che supportano Unicode con encoding UTF-8 o UTF-16.
 Elenco dei terminali supportati 
 
 Linux:
@@ -67,7 +83,7 @@ Windows:
 * Powershell 
 * Git Bash (in questo caso il comando Docker ha come prefisso winpty; es: winpty docker -it …)
 
-# **Manuale Utente**
+# 7. Manuale utente
 Il manuale utente fornisce istruzioni dettagliate su come utilizzare il sistema. Ecco di seguito i comandi disponibili con i corrispondenti risultati.
 
 I comandi disponibili:
@@ -101,10 +117,10 @@ Se l’utente digita “s” si abbandona la partita, se digita “n”, si rito
 
 Se l’utente digita “s” il gioco si chiude, se digita “n”, si ritorna nel gioco.
 
-# **Analisi Retrospettiva**
+# 9. Analisi retrospettiva
 In questa sezione verrà esaminata l’analisi retrospettiva dello sviluppo del progetto. I dettagli relativi agli Sprint, in particolare:
 
-# *Sprint 0*
+## 9.1 **Sprint 0**:
 Nell’Sprint 0 è stata condotta un’analisi retrospettiva utilizzando il modello “Arrabbiato, Triste, Felice”. Di seguito è riportato un riepilogo: 
 
 
