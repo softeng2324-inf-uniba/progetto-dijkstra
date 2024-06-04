@@ -78,14 +78,14 @@ public class Partita {
         if (turno == 1) {
             this.indexVincitore = 0;
             this.indexPerdente = 1;
-
         } else {
             this.indexVincitore = 1;
             this.indexPerdente = 0;
         }
 
-        output.add("ha vinto " + giocatori[indexVincitore] + " con numero pedine "
+        output.add("ha vinto " + giocatori[indexVincitore].getNome() + " con numero pedine "
                 + giocatori[indexPerdente].getnumPedine() + " a zero");
+        finita = true;
         return output;
     }
     /**
@@ -117,10 +117,9 @@ public class Partita {
      * @return il numero di pedine del giocatore
      */
     private int getNumPedineGiocatore(final Giocatore g) {
-        int pedine = 0;
-        // da implementare
-        return pedine;
+        return g.getnumPedine(); // Assumendo che getnumPedine sia implementato in Giocatore
     }
+
     /**
      * Determina il vincitore della partita.
      * @return l'indice del vincitore
@@ -146,11 +145,10 @@ public class Partita {
 
     /**
      * Ritorna lo stato finale della partita.
-     * @param vincitore il giocatore vincitore
      * @return una stringa con il report dello stato finale
      */
-    public String getStatusFinale(final Giocatore vincitore) {
-        String report = "";
+    public String getStatusFinale() {
+        String report;
         if (isFinita()) {
             try {
                 int v = getVincitore();
@@ -159,7 +157,43 @@ public class Partita {
             } catch (Exception e) {
                 report = "La partita è finita in pareggio";
             }
+        } else {
+            report = "La partita non è ancora finita";
         }
         return report;
     }
+
+/**
+ * Esegue una mossa di duplicazione sul tavoliere.
+ * @param coordIniziali Le coordinate iniziali della pedina.
+ * @param coordFinali Le coordinate finali della pedina.
+ * @param tipoMossa Il tipo di mossa da eseguire (DUPLICAZIONE).
+ * @return true se la mossa è stata eseguita con successo, false altrimenti.
+ */
+public boolean eseguiMossaDuplicazione(final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali,
+final TipoMossa tipoMossa) {
+    // Verificare che le coordinate siano valide
+    if (!tavolo.sonoCoordinateValide(coordIniziali) || !tavolo.sonoCoordinateValide(coordFinali)) {
+        System.out.println("Le coordinate non sono valide.");
+        return false;
+    }
+
+    Giocatore giocatoreCorrente = getGiocatore(turno);
+
+    try {
+        boolean esito = giocatoreCorrente.eseguiMossa(tavolo, tipoMossa, coordIniziali,
+        coordFinali, giocatoreCorrente);
+        if (esito) {
+            turno = (turno + 1) % 2;  // Passa al turno successivo
+            return true;
+        } else {
+            System.out.println("La mossa non è valida o non è stata eseguita correttamente.");
+            return false;
+        }
+    } catch (Exception e) {
+        System.out.println("Errore durante l'esecuzione della mossa: " + e.getMessage());
+        return false;
+    }
+}
+
 }

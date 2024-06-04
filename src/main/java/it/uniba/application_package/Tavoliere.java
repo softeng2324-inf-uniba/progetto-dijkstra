@@ -26,6 +26,22 @@ public class Tavoliere {
             this.y = coordY;
         }
 
+    /**
+     * Restituisce la coordinata X.
+     * @return la coordinata X.
+     */
+    public int getX() {
+        return x;
+    }
+
+    /**
+     * Restituisce la coordinata Y.
+     * @return la coordinata Y.
+     */
+    public int getY() {
+        return y;
+    }
+
         /**
         * Metodo per ottenere una rappresentazione testuale delle coordinate.
         * @return Le coordinate nel formato "(x, y)".
@@ -329,5 +345,77 @@ public class Tavoliere {
             }
         }
         return false;
+    }
+                    /**
+                     * Metodo per duplicare una pedina sul tavoliere.
+                     * @param coordIniziali Le coordinate iniziali della pedina.
+                     * @param coordFinali Le coordinate finali della pedina.
+                     * @param pedina Il tipo di pedina da duplicare.
+                     * @return True se la duplicazione è avvenuta, False altrimenti.
+                     */
+
+                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali,
+                    final char pedina, final Giocatore giocatore) {
+                        if (isMossaValida(coordIniziali, coordFinali, 1)
+                        && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
+                            tavolo[coordFinali.y][coordFinali.x] = pedina;
+                            return true;
+                        }
+                        return false;
+                    }
+
+    //Aggiunta del metodo per far saltare una pedina
+
+/**
+ * Metodo per verificare se una mossa è valida.
+ * @param coordIniziali Le coordinate iniziali della pedina.
+ * @param coordFinali Le coordinate finali della pedina.
+ * @param distanza La distanza della mossa (1 per duplicazione, 2 per salto).
+ * @return true se la mossa è valida, false altrimenti.
+ */
+private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate coordFinali, final int distanza) {
+    if (!sonoCoordinateValide(coordIniziali) || !sonoCoordinateValide(coordFinali)) {
+        return false;
+    }
+
+    int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
+    int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
+
+    // La mossa è valida se è all'interno della distanza consentita e la posizione finale è vuota
+    return dx <= distanza && dy <= distanza && !(dx == 0 && dy == 0)
+    && tavolo[coordFinali.getY()][coordFinali.getX()] == ' ';
+}
+
+    /**
+     * Metodo per convertire l'input delle coordinate in oggetti Coordinate.
+     * @param input l'input in formato stringa (es. "a1").
+     * @return le coordinate corrispondenti.
+     * @throws IllegalArgumentException se l'input non è valido.
+     */
+    public static Coordinate parseCoordinate(final String input) throws IllegalArgumentException {
+        if (input.length() != 2) {
+            throw new IllegalArgumentException("Input coordinate non valido");
+        }
+        char col = input.charAt(0);
+        char row = input.charAt(1);
+
+        int x = col - 'a';
+        int y = row - '1';
+
+        if (x < 0 || x >= MAX_COLONNE || y < 0 || y >= MAX_RIGHE) {
+            throw new IllegalArgumentException("Coordinate fuori dai limiti");
+        }
+
+        return new Tavoliere().new Coordinate(y, x);  // Usa il costruttore della classe Tavoliere
+    }
+    /**
+          * Verifica se le coordinate fornite sono valide.
+         * @param coordinate Le coordinate da verificare.
+         * @return True se le coordinate sono valide, False altrimenti.
+        */
+    public boolean sonoCoordinateValide(final Coordinate coordinate) {
+        int x = coordinate.getX();
+        int y = coordinate.getY();
+        return x >= 0 && x < MAX_COLONNE && y >= 0 && y < MAX_RIGHE;
     }
 }
