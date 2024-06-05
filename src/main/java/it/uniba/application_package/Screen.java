@@ -4,7 +4,6 @@ import java.io.Console;
 import java.io.IOException;
 import java.util.List;
 
-import it.uniba.application_package.Tavoliere.Coordinate;
 /**
  * << Boundary >>
  * Classe per gestire l'interfaccia console.
@@ -163,7 +162,22 @@ public void richiediMossa(final Partita partita) {
             if (parts.length == 2) {
                 Tavoliere.Coordinate coordIniziali = parseCoordinate(parts[0]);
                 Tavoliere.Coordinate coordFinali = parseCoordinate(parts[1]);
-                mossaValida = partita.eseguiMossaDuplicazione(coordIniziali, coordFinali, TipoMossa.DUPLICAZIONE);
+
+                int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
+                int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
+
+                TipoMossa tipoMossa;
+                if (dx <= 1 && dy <= 1) {
+                    tipoMossa = TipoMossa.DUPLICAZIONE;
+                } else if (dx <= 2 && dy <= 2) {
+                    tipoMossa = TipoMossa.SALTO;
+                } else {
+                    System.out.println("Mossa non valida. Le mosse devono essere adiacenti.");
+                    continue;
+                }
+
+                Movimento movimento = new Movimento(tipoMossa, coordIniziali, coordFinali);
+                mossaValida = partita.eseguiMossa(movimento);
                 if (!mossaValida) {
                     System.out.println("Mossa non valida. Riprova.");
                 } else {
@@ -178,30 +192,4 @@ public void richiediMossa(final Partita partita) {
         }
     }
 }
-
-class Movimento {
-    private Tavoliere.Coordinate coordIniziali;
-    private Tavoliere.Coordinate coordFinali;
-    private TipoMossa tipoMossa;
-
-    Movimento(final TipoMossa tipoMosse, final Tavoliere.Coordinate cdIniziale,
-            final Tavoliere.Coordinate cdFinale) {
-        this.tipoMossa = tipoMosse;
-        this.coordIniziali = cdIniziale;
-        this.coordFinali = cdFinale;
-    }
-
-    public Coordinate getcoordInziali() {
-        return coordIniziali;
-    }
-
-    public Coordinate getcoordFinali() {
-        return coordFinali;
-    }
-
-    public TipoMossa getTipoMossa() {
-        return tipoMossa;
-    }
-}
-
 }

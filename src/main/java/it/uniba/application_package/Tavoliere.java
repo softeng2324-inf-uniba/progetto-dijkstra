@@ -346,25 +346,41 @@ public class Tavoliere {
         }
         return false;
     }
-                    /**
-                     * Metodo per duplicare una pedina sul tavoliere.
-                     * @param coordIniziali Le coordinate iniziali della pedina.
-                     * @param coordFinali Le coordinate finali della pedina.
-                     * @param pedina Il tipo di pedina da duplicare.
-                     * @return True se la duplicazione è avvenuta, False altrimenti.
-                     */
 
-                    public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali,
-                    final char pedina, final Giocatore giocatore) {
-                        if (isMossaValida(coordIniziali, coordFinali, 1)
-                        && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
-                            tavolo[coordFinali.y][coordFinali.x] = pedina;
-                            return true;
-                        }
-                        return false;
-                    }
+/**
+ * Metodo per duplicare una pedina sul tavoliere.
+ * @param coordIniziali Le coordinate iniziali della pedina.
+ * @param coordFinali Le coordinate finali della pedina.
+ * @param pedina Il tipo di pedina da duplicare.
+ * @return True se la duplicazione è avvenuta, False altrimenti.
+ */
+public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali,
+final char pedina, final Giocatore giocatore) {
+if (isMossaValida(coordIniziali, coordFinali, 1)
+    && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
+        tavolo[coordFinali.y][coordFinali.x] = pedina;
+        return true;
+    }
+    return false;
+}
 
-    //Aggiunta del metodo per far saltare una pedina
+/**
+ * Metodo per far saltare una pedina sul tavoliere.
+ * @param coordIniziali Le coordinate iniziali della pedina.
+ * @param coordFinali Le coordinate finali della pedina.
+ * @param pedina Il tipo di pedina da saltare.
+ * @param giocatore Il giocatore che esegue la mossa. 
+ * @return True se il salto è avvenuto, False altrimenti.
+ */
+public boolean saltiPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina, final Giocatore giocatore) {
+    if (isMossaValida(coordIniziali, coordFinali, 2)
+    && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
+        tavolo[coordIniziali.y][coordIniziali.x] = ' ';
+        tavolo[coordFinali.y][coordFinali.x] = pedina;
+        return true;
+    }
+    return false;
+}
 
 /**
  * Metodo per verificare se una mossa è valida.

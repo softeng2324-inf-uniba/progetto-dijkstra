@@ -164,14 +164,15 @@ public class Partita {
     }
 
 /**
- * Esegue una mossa di duplicazione sul tavoliere.
- * @param coordIniziali Le coordinate iniziali della pedina.
- * @param coordFinali Le coordinate finali della pedina.
- * @param tipoMossa Il tipo di mossa da eseguire (DUPLICAZIONE).
+ * Esegue una mossa sul tavoliere.
+ * @param movimento L'oggetto Movimento che descrive la mossa.
  * @return true se la mossa è stata eseguita con successo, false altrimenti.
  */
-public boolean eseguiMossaDuplicazione(final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali,
-final TipoMossa tipoMossa) {
+public boolean eseguiMossa(final Movimento movimento) {
+    Tavoliere.Coordinate coordIniziali = movimento.getCoordIniziali();
+    Tavoliere.Coordinate coordFinali = movimento.getCoordFinali();
+    TipoMossa tipoMossa = movimento.getTipoMossa();
+    
     // Verificare che le coordinate siano valide
     if (!tavolo.sonoCoordinateValide(coordIniziali) || !tavolo.sonoCoordinateValide(coordFinali)) {
         System.out.println("Le coordinate non sono valide.");
@@ -179,21 +180,26 @@ final TipoMossa tipoMossa) {
     }
 
     Giocatore giocatoreCorrente = getGiocatore(turno);
+    boolean esito = false;
 
-    try {
-        boolean esito = giocatoreCorrente.eseguiMossa(tavolo, tipoMossa, coordIniziali,
-        coordFinali, giocatoreCorrente);
-        if (esito) {
-            turno = (turno + 1) % 2;  // Passa al turno successivo
-            return true;
-        } else {
-            System.out.println("La mossa non è valida o non è stata eseguita correttamente.");
+    switch (tipoMossa) {
+        case DUPLICAZIONE:
+            esito = tavolo.duplicaPedina(coordIniziali, coordFinali, giocatoreCorrente.getPedina(), giocatoreCorrente);
+            break;
+        case SALTO:
+            esito = tavolo.saltiPedina(coordIniziali, coordFinali, giocatoreCorrente.getPedina(), giocatoreCorrente);
+            break;
+        default:
+            System.out.println("Tipo di mossa non riconosciuto.");
             return false;
-        }
-    } catch (Exception e) {
-        System.out.println("Errore durante l'esecuzione della mossa: " + e.getMessage());
+    }
+
+    if (esito) {
+        turno = (turno + 1) % 2; // Passa al turno successivo
+        return true;
+    } else {
+        System.out.println("La mossa non è valida o non è stata eseguita correttamente.");
         return false;
     }
 }
-
 }

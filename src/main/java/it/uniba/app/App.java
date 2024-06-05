@@ -8,6 +8,7 @@ import it.uniba.application_package.Partita;
 import it.uniba.application_package.Screen;
 import it.uniba.application_package.Tavoliere;
 import it.uniba.application_package.TipoMossa;
+import it.uniba.application_package.Movimento;
 
 /**
  * << Control >>.
@@ -147,8 +148,7 @@ public final class App {
                                     aspettaInvio = true;
                                     break;
                                 }
-                                boolean mossaValida = game.eseguiMossaDuplicazione(coordIniziali,
-                                coordFinali, tipoMossa);
+                                boolean mossaValida = game.eseguiMossa(new Movimento(tipoMossa, coordIniziali, coordFinali));
                                 if (mossaValida) {
                                     toPrint = game.tavoliere();
                                 } else {
