@@ -94,7 +94,7 @@ Appena si avvia il gioco, il sistema ti chiedere di digitare il comando /help pe
 * /help: Mostra l’help con l’elenco dei comandi disponibili
 
 ![help](./img/:help.jpeg)
-* /gioca: inizia una nuova partita, per muoversi nel tavoliere casella della pedina corrente - casella dove vuoi andare 
+* /gioca: inizia una nuova partita, per muoversi nel tavoliere bisogna inserire come primo parametro la casella della pedina che si vuole spostare e come secondo paramtro la casella in cui spostare la pedina. Questo comando va inserito nella forma a1-b1. 
 
 ![gioca](./img/:gioca.jpeg) 
 * /vuoto: mostra il tavoliere vuoto con la numerazione delle tabelle
