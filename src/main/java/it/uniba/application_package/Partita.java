@@ -37,9 +37,7 @@ public class Partita {
      * @return
      */
     public List<String> mostraTempo() {
-        List<String> l = new ArrayList<>();
-        l = this.timer.mostraTempo();
-        return l;
+        return this.timer.mostraTempo();
     }
 
     /**

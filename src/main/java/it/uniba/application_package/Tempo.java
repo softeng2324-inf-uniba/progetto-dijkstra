@@ -1,7 +1,7 @@
 package it.uniba.application_package;
 
-import java.time.Instant;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +42,7 @@ public class Tempo {
      * Variazione funzionale del metodo toString di Object.
      */
     public String toString() {
-        String str = new String();
+        String str = "";
         calcolaTempo();
         str += "ore:" + orePassate + "minuti:" + minutiPassati + "secondi:" + secondiPassati;
         return str;
