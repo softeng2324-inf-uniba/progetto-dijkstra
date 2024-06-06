@@ -9,6 +9,8 @@
 - [7. Manuale utente](#7-manuale-utente)
 - [9. Analisi retrospettiva](#9-analisi-retrospettiva)
     - [9.1. Sprint 0](#91-sprint-0)
+    - [9.2. Sprint 1](#92-sprint-1)
+    - [Problemi identificati e Azioni correttive](#problemi-identificati-e-azioni-correttive)
 # 1. Introduzione
 
 
@@ -121,14 +123,39 @@ Se l’utente digita “s” si abbandona la partita, se digita “n”, si rito
 Se l’utente digita “s” il gioco si chiude, se digita “n”, si ritorna nel gioco.
 
 # 9. Analisi retrospettiva
-In questa sezione verrà esaminata l’analisi retrospettiva dello sviluppo del progetto. I dettagli relativi agli Sprint, in particolare:
+In questa sezione verrà esaminata l’analisi retrospettiva dello sviluppo del progetto utilizzando il modello “Arrabbiato, Triste, Felice”. I dettagli relativi agli Sprint 0 e 1:
 
 ## 9.1 **Sprint 0**:
-Nell’Sprint 0 è stata condotta un’analisi retrospettiva utilizzando il modello “Arrabbiato, Triste, Felice”. Di seguito è riportato un riepilogo: 
-
+Ecco un riepilogo dell'analisi retrospettiva dello sprint 0:
 
 ![retrospettiva](./img/retrospettiva.png)
 
+## 9.2 **Sprint 1**:
+ Ecco un riepilogo dell'analisi retrospettiva dello sprint 1:
 
- 
+![retrospettiva1](./img/retrospettiva1.png)
 
+## Problemi identificati e Azioni correttive 
+**1. Carico di lavoro non bilanciato:**
+
+* Azione correttiva: Rivedere la distribuzione del lavoro tra i membri del team per assicurarsi che sia equa. Utilizzare strumenti di gestione del progetto per monitorare il carico di lavoro e fare aggiustamenti periodici.
+
+**2. Atteggiamenti non professionali:** 
+
+* Azione correttiva: Organizzare workshop sulla professionalità e il lavoro di squadra. Stabilire e comunicare chiaramente le aspettative di comportamento all'interno del team.
+
+**3. Poca comunicazione e freintendimenti:**
+
+* Azione correttiva: Implementare riunioni regolari di aggiornamento e feedback. 
+
+**4. Difficoltà nell'organizzarsi per lavorare in coppia:** 
+
+* Azione correttiva: Fornire formazione su tecniche di collaborazione e strumenti di lavoro condiviso
+
+**5. Tempi più lunghi del previsto:**
+
+* Azione correttiva: Migliorare la pianificazione e l'estimazione dei tempi dei progetti. Utilizzare metodologie agili per iterare e adattarsi più velocemente alle scadenze.
+
+**6. Mancanza di supporto del team:** 
+
+* Azione correttiva:  Creare un ambiente di lavoro che incoraggi il supporto reciproco. 
