@@ -40,7 +40,6 @@ public class Partita {
         List<String> l = new ArrayList<>();
         l = this.timer.mostraTempo();
         return l;
-
     }
 
     /**
@@ -130,7 +129,6 @@ public class Partita {
         return this.finita;
     }
 
-
     /**
      * Ritorna il numero di pedine di un giocatore.
      *
@@ -203,7 +201,8 @@ public class Partita {
             return false;
         }
         Giocatore giocatoreCorrente = getGiocatore(turno);
-        //giocatoreCorrente.numeroPedine++;
+        giocatoreCorrente.setnumPedina();
+        // giocatoreCorrente.numeroPedine++;
         try {
             boolean esito = giocatoreCorrente.eseguiMossa(tavolo, tipoMossa, coordIniziali,
                     coordFinali, giocatoreCorrente);
@@ -219,6 +218,7 @@ public class Partita {
             return false;
         }
     }
+
     /**
      * Verifica se il tavoliere è completamente riempito.
      *
@@ -247,6 +247,7 @@ public class Partita {
         }
         return reportFinale;
     }
+
     /**
      * Genera il report finale quando il tavoliere è pieno e determina il vincitore.
      *
@@ -265,10 +266,10 @@ public class Partita {
         }
 
         List<String> report = new ArrayList<>();
-        if (puntiBianco ==  puntiNero) {
+        if (puntiBianco == puntiNero) {
             report.add("La partita è finita in " + vincitore);
         } else {
-        report.add("Il vincitore è " + vincitore);
+            report.add("Il vincitore è " + vincitore);
         }
         report.add("Punti Nero: " + puntiNero);
         report.add("Punti Bianco: " + puntiBianco);

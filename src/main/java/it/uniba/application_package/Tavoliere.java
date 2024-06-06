@@ -71,11 +71,17 @@ public class Tavoliere {
 
     private static final int MAX_RIGHE = 7;
     private static final int MAX_COLONNE = 7;
-
+    /**
+     * ritorna il numero massimo di righe.
+     * @return ritorna max righe
+     */
     public int getMAXRIGHE() {
         return MAX_RIGHE;
     }
-    
+    /**
+     * ritorna il numero massimo di colonne.
+     * @return ritorna max colonne.
+     */
     public int getMAXCOLONNE() {
         return MAX_COLONNE;
     }
@@ -426,7 +432,13 @@ private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate c
         int y = coordinate.getY();
         return x >= 0 && x < MAX_COLONNE && y >= 0 && y < MAX_RIGHE;
     }
-    public char getPosizione(int riga, int colonna) {
+    /**
+     *ritorna una posizione del tavoliere in base alle righe e colonne.
+     * @param riga
+     * @param colonna
+     * @return una posizione del tavoliere.
+     */
+    public char getPosizione(final int riga, final int colonna) {
         return tavolo[riga][colonna];
     }
 }
