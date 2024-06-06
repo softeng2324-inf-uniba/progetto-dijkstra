@@ -80,25 +80,4 @@ public class Giocatore {
     public String toString() {
         return  nome;
     }
-
-    /**
-     * Esegue una mossa sul tavoliere.
-     * @param tavolo il tavoliere su cui eseguire la mossa.
-     * @param tipoMossa il tipo di mossa da eseguire.
-     * @param coordIniziali Le coordinate iniziali della pedina.
-     * @param coordFinali Le coordinate finali della pedina.
-     * @return true se la mossa è stata eseguita con successo, false altrimenti.
-     */
-
-    public boolean eseguiMossa(final Tavoliere tavolo, final TipoMossa tipoMossa,
-    final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali, final Giocatore giocatore) {
-        switch (tipoMossa) {
-            case DUPLICAZIONE:
-                return tavolo.duplicaPedina(coordIniziali, coordFinali, this.pedina, giocatore);
-            case SALTO:
-                //aggiungere caso salto
-            default:
-                return false;
-        }
-    }
 }

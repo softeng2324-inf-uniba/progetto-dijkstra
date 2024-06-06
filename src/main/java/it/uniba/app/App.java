@@ -7,8 +7,6 @@ import java.util.List;
 import it.uniba.application_package.Partita;
 import it.uniba.application_package.Screen;
 import it.uniba.application_package.Tavoliere;
-import it.uniba.application_package.TipoMossa;
-import it.uniba.application_package.Movimento;
 
 /**
  * << Control >>.
@@ -135,20 +133,8 @@ public final class App {
                                 String[] parts = choice.split("-");
                                 Tavoliere.Coordinate coordIniziali = Tavoliere.parseCoordinate(parts[0]);
                                 Tavoliere.Coordinate coordFinali = Tavoliere.parseCoordinate(parts[1]);
-                                // Determina il tipo di mossa (duplicazione o salto)
-                                TipoMossa tipoMossa;
-                                int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
-                                int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
-                                if (dx <= 1 && dy <= 1) {
-                                    tipoMossa = TipoMossa.DUPLICAZIONE;
-                                } else if (dx <= 2 && dy <= 2) {
-                                    tipoMossa = TipoMossa.SALTO;
-                                } else {
-                                    toPrint = List.of("Mossa non valida.Le mosse devono essere adiacenti.");
-                                    aspettaInvio = true;
-                                    break;
-                                }
-                                boolean mossaValida = game.eseguiMossa(new Movimento(tipoMossa, coordIniziali, coordFinali));
+                                
+                                boolean mossaValida = game.eseguiMossa(coordIniziali, coordFinali);
                                 if (mossaValida) {
                                     toPrint = game.tavoliere();
                                 } else {

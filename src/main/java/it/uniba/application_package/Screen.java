@@ -163,21 +163,7 @@ public void richiediMossa(final Partita partita) {
                 Tavoliere.Coordinate coordIniziali = parseCoordinate(parts[0]);
                 Tavoliere.Coordinate coordFinali = parseCoordinate(parts[1]);
 
-                int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
-                int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
-
-                TipoMossa tipoMossa;
-                if (dx <= 1 && dy <= 1) {
-                    tipoMossa = TipoMossa.DUPLICAZIONE;
-                } else if (dx <= 2 && dy <= 2) {
-                    tipoMossa = TipoMossa.SALTO;
-                } else {
-                    System.out.println("Mossa non valida. Le mosse devono essere adiacenti.");
-                    continue;
-                }
-
-                Movimento movimento = new Movimento(tipoMossa, coordIniziali, coordFinali);
-                mossaValida = partita.eseguiMossa(movimento);
+                mossaValida = partita.eseguiMossa(coordIniziali, coordFinali);
                 if (!mossaValida) {
                     System.out.println("Mossa non valida. Riprova.");
                 } else {

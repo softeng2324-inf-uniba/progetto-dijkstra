@@ -165,41 +165,32 @@ public class Partita {
 
 /**
  * Esegue una mossa sul tavoliere.
- * @param movimento L'oggetto Movimento che descrive la mossa.
+ * @param coordIniziali Le coordinate iniziali della pedina.
+ * @param coordFinali Le coordinate finali della pedina.
  * @return true se la mossa è stata eseguita con successo, false altrimenti.
  */
-public boolean eseguiMossa(final Movimento movimento) {
-    Tavoliere.Coordinate coordIniziali = movimento.getCoordIniziali();
-    Tavoliere.Coordinate coordFinali = movimento.getCoordFinali();
-    TipoMossa tipoMossa = movimento.getTipoMossa();
+public boolean eseguiMossa(final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali) {
+    Mossa mossa;
+
+    //Determinare il tipo di mossa (Duplicazione o Salto)
+    int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
+    int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
     
-    // Verificare che le coordinate siano valide
-    if (!tavolo.sonoCoordinateValide(coordIniziali) || !tavolo.sonoCoordinateValide(coordFinali)) {
-        System.out.println("Le coordinate non sono valide.");
-        return false;
-    }
-
-    Giocatore giocatoreCorrente = getGiocatore(turno);
-    boolean esito = false;
-
-    switch (tipoMossa) {
-        case DUPLICAZIONE:
-            esito = tavolo.duplicaPedina(coordIniziali, coordFinali, giocatoreCorrente.getPedina(), giocatoreCorrente);
-            break;
-        case SALTO:
-            esito = tavolo.saltiPedina(coordIniziali, coordFinali, giocatoreCorrente.getPedina(), giocatoreCorrente);
-            break;
-        default:
-            System.out.println("Tipo di mossa non riconosciuto.");
-            return false;
-    }
-
-    if (esito) {
-        turno = (turno + 1) % 2; // Passa al turno successivo
-        return true;
+    if (dx <= 1 && dy <= 1) {
+        mossa = new Duplicazione();
+    } else if (dx <= 2 && dy <= 2) {
+        mossa = new Salto();
     } else {
-        System.out.println("La mossa non è valida o non è stata eseguita correttamente.");
+        System.out.println("Mossa non valida. Le mosse devono essere adiacenti.");
         return false;
     }
+
+    //Eseguire la mossa
+    mossa.fareMossa(tavolo, coordIniziali, coordFinali, getGiocatore(turno));
+
+    //Passare al turno successivo
+    turno = (turno + 1) % 2;
+
+    return true;
 }
 }
