@@ -95,10 +95,10 @@ Appena si avvia il gioco, il sistema ti chiedere di digitare il comando /help pe
 ![inizio](./img/inizio.jpeg)
 * /help: Mostra l’help con l’elenco dei comandi disponibili
 
-![help](./img/:help.jpeg)
+![help](./img/help.jpeg)
 * /gioca: inizia una nuova partita, per muoversi nel tavoliere bisogna inserire come primo parametro la casella della pedina che si vuole spostare e come secondo paramtro la casella in cui spostare la pedina. Questo comando va inserito nella forma a1-b1. 
 
-![gioca](./img/:gioca.jpeg) 
+![gioca](./img/gioca.jpeg) 
 * /vuoto: mostra il tavoliere vuoto con la numerazione delle tabelle
 
 ![vuoto](./img/vuoto.jpeg)
@@ -115,7 +115,7 @@ Appena si avvia il gioco, il sistema ti chiedere di digitare il comando /help pe
 Se l’utente digita “s” si abbandona la partita, se digita “n”, si ritorna nella partita.
 * /tempo: l'app mostra il tempo trascorso dall’inizio partita nel formato ore:minuti:secondi.
 
-![tempo](./img/:tempo.jpeg)
+![tempo](./img/tempo.jpeg)
 * /esci: Chiude il gioco
 
 ![esci](./img/esci.jpeg)
