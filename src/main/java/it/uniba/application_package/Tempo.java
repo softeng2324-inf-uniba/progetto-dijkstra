@@ -1,7 +1,7 @@
-package it.uniba.application_package;
+package it.uniba.application_package.utils;
 
-import java.time.Duration;
 import java.time.Instant;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
