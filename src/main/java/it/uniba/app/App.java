@@ -153,7 +153,7 @@ public final class App {
                                 try{ 
                                     game.eseguiMossa(coordIniziali, coordFinali);
                                     toPrint = game.tavoliere();
-                                } catch (Exception e) {
+                                } catch (Throwable e) {
                                     toPrint = List.of(e.getMessage());
                                     aspettaInvio = true;
                                 }

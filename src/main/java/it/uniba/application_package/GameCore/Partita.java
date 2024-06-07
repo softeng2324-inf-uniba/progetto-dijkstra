@@ -212,7 +212,6 @@ public class Partita {
         try {            
             m.faiMossa(tavolo);
             turno = (turno + 1)%2;
-
         } catch (RuntimeException e){
             throw new IllegalAccessError("Mossa non valida");
         }
