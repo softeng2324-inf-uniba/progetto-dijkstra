@@ -1,4 +1,5 @@
-package it.uniba.application_package;
+package it.uniba.application_package.GameCore;
+
 
 /**
  * << Entity >>
