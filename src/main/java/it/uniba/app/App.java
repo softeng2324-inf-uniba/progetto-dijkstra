@@ -6,8 +6,8 @@ import java.util.List;
 
 import it.uniba.application_package.GameCore.Coordinate;
 import it.uniba.application_package.GameCore.Partita;
-import it.uniba.application_package.utils.Screen;
 import it.uniba.application_package.GameCore.Tavoliere;
+import it.uniba.application_package.utils.Screen;
 
 /**
  * << Control >>.
@@ -60,20 +60,18 @@ public final class App {
             Partita game = null;
             Screen console = new Screen();
             String choice = "";
-
             List<String> richiestaDefault = List.of("\nInserire un comando:");
-
             List<String> toPrint = new ArrayList<String>();
             toPrint.add("Digita '/help' per vedere i comandi disponibili.");
             boolean onExit = false;
             boolean onStart = true;
             boolean aspettaInvio = false;
             boolean wrongInput = false;
-
             while (!onExit) {
                 if (!onStart) {
-                    if(game != null)
+                    if (game != null) {
                         toPrint = game.tavoliere();
+                    }
                     // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
@@ -87,10 +85,9 @@ public final class App {
                                 toPrint.clear();
                                 if (confermato) {
                                     game = Partita.gioca();
-                                    toPrint.add("Partita avviata, con successo.");   
+                                    toPrint.add("Partita avviata, con successo.");
                                 }
                                 toPrint.addAll(game.tavoliere());
-                                
                             break;
                         case "/vuoto":// OKAY
                             toPrint = Tavoliere.vuoto();
@@ -135,8 +132,9 @@ public final class App {
                         case "--help":
                         case "-h":
                             toPrint = displayHelp();
-                            if(game != null)
+                            if (game != null) {
                                 aspettaInvio = true;
+                            }
                             break;
                         case "/esci":
                             if (exit(console)) {
@@ -149,10 +147,15 @@ public final class App {
                                 String[] parts = choice.split("-");
                                 Coordinate coordIniziali = new Coordinate(parts[0]);
                                 Coordinate coordFinali = new Coordinate(parts[1]);
-                                
-                                try{ 
+                                try {
                                     game.eseguiMossa(coordIniziali, coordFinali);
                                     toPrint = game.tavoliere();
+                                    List<String> reportFinale = game.finePartitaSeTavolierePieno();
+                                    if (!reportFinale.isEmpty()) {
+                                        Screen.mostraReportFinale(reportFinale);
+                                        game = null;
+                                        aspettaInvio = true;
+                                    }
                                 } catch (Throwable e) {
                                     toPrint = List.of(e.getMessage());
                                     aspettaInvio = true;
@@ -163,12 +166,10 @@ public final class App {
                             }
                     }
                     // FINE SWITCH
-
                 } else {
                     onStart = false;
                     Screen.clear();
                 }
-
                 // GESTIONE INTERFACCIA
                 // non toccare
                 if (!onExit) {
@@ -181,19 +182,18 @@ public final class App {
                         //post Invio
                         Screen.clear();
                         aspettaInvio = false;
-                        if(game == null)
+                        if (game == null) {
                             toPrint = displayHelp();
-                        else
+                        } else {
                             toPrint = game.tavoliere();
                     }
-
+                    }
                     Screen.printLines(toPrint);
                     try {
                         choice = console.input(richiestaDefault);
                     } catch (IOException ex) {
                         choice = "";
                     }
-
                     Screen.clear();
                 }
             }
