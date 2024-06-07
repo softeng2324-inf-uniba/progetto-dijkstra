@@ -80,7 +80,20 @@ public class Tavoliere {
         }
         preparaPerIniziare();
     }
-
+    /**
+     * ritorna il numero massimo di righe.
+     * @return ritorna max righe
+     */
+    public int getMAXRIGHE() {
+        return MAX_RIGHE;
+    }
+    /**
+     * ritorna il numero massimo di colonne.
+     * @return ritorna max colonne.
+     */
+    public int getMAXCOLONNE() {
+        return MAX_COLONNE;
+    }
     /**
      * Metodo per preparare il tavoliere iniziale, posizionando le pedine ai lati
      * del tavoliere.
@@ -100,7 +113,15 @@ public class Tavoliere {
     public char getCasella(Coordinate c){
         return tavolo[c.getY()][c.getX()];
     }
-    
+        /**
+     *ritorna una posizione del tavoliere in base alle righe e colonne.
+     * @param riga
+     * @param colonna
+     * @return una posizione del tavoliere.
+     */
+    public char getPosizione(final int riga, final int colonna) {
+        return tavolo[riga][colonna];
+    }
     /**
      * Metodo per posizionare una pedina in una certa posizione sul tavoliere.
      * @param c      Coppia di coordinate(x,y) in cui posizionare la pedina.

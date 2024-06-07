@@ -27,7 +27,6 @@ public class Giocatore {
         players[1] = new Giocatore("Player_2", P_BIANCA);
         return players;
     }
-
     /**
      * Restituisce il numero delle pedine.
      * @return il numero delle pedine del giocatore

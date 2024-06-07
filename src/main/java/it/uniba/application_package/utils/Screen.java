@@ -114,5 +114,16 @@ private static final int TAVOLIERE_LIMITE = 7;
         }
         return input;
     }
-
+        /**
+     * pulisce lo schermo e stampa il report finale.
+     * @param report
+     */
+    public static void mostraReportFinale(final List<String> report) {
+        // Pulisce lo schermo
+        clear();
+        // Stampa ogni linea del report
+        for (String line : report) {
+            System.out.println(line);
+        }
+    }
 }

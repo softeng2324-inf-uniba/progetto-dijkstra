@@ -6,8 +6,8 @@ import java.util.List;
 
 import it.uniba.application_package.GameCore.Coordinate;
 import it.uniba.application_package.GameCore.Partita;
-import it.uniba.application_package.utils.Screen;
 import it.uniba.application_package.GameCore.Tavoliere;
+import it.uniba.application_package.utils.Screen;
 
 /**
  * << Control >>.
@@ -87,10 +87,9 @@ public final class App {
                                 toPrint.clear();
                                 if (confermato) {
                                     game = Partita.gioca();
-                                    toPrint.add("Partita avviata, con successo.");   
+                                    toPrint.add("Partita avviata, con successo.");
                                 }
                                 toPrint.addAll(game.tavoliere());
-                                
                             break;
                         case "/vuoto":// OKAY
                             toPrint = Tavoliere.vuoto();
@@ -149,10 +148,16 @@ public final class App {
                                 String[] parts = choice.split("-");
                                 Coordinate coordIniziali = new Coordinate(parts[0]);
                                 Coordinate coordFinali = new Coordinate(parts[1]);
-                                
-                                try{ 
+                                try{
                                     game.eseguiMossa(coordIniziali, coordFinali);
                                     toPrint = game.tavoliere();
+                                    List<String> reportFinale = game.finePartitaSeTavolierePieno();
+                                    if (!reportFinale.isEmpty()) {
+                                        Screen.mostraReportFinale(reportFinale);
+                                        game = null;
+                                        aspettaInvio = true;
+                                    }
+
                                 } catch (Throwable e) {
                                     toPrint = List.of(e.getMessage());
                                     aspettaInvio = true;

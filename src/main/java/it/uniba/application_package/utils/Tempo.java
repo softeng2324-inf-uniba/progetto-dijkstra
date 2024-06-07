@@ -1,7 +1,7 @@
 package it.uniba.application_package.utils;
 
-import java.time.Instant;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +54,5 @@ public class Tempo {
         List<String> l = new ArrayList<>();
         l.add(toString());
         return l;
-
     }
 }

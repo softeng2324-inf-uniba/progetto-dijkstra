@@ -1,11 +1,12 @@
 package it.uniba.application_package.GameCore;
 
-import it.uniba.application_package.utils.Tempo;
-import it.uniba.application_package.GameCore.Movimento.Salto;
-import it.uniba.application_package.GameCore.Movimento.Mossa;
-import it.uniba.application_package.GameCore.Movimento.Duplicazione;
 import java.util.ArrayList;
 import java.util.List;
+
+import it.uniba.application_package.GameCore.Movimento.Duplicazione;
+import it.uniba.application_package.GameCore.Movimento.Mossa;
+import it.uniba.application_package.GameCore.Movimento.Salto;
+import it.uniba.application_package.utils.Tempo;
 
 /**
  * << Entity >>.
@@ -39,10 +40,7 @@ public class Partita {
      * @return
      */
     public List<String> mostraTempo() {
-        List<String> l = new ArrayList<>();
-        l = this.timer.mostraTempo();
-        return l;
-
+        return this.timer.mostraTempo();
     }
     
     /**
@@ -70,6 +68,7 @@ public class Partita {
     public int getIndexPerdente() {
         return this.indexPerdente;
     }
+    
     
     /**
      * Costruttore per inizializzare una partita.
@@ -193,7 +192,7 @@ public class Partita {
     public void eseguiMossa(final Coordinate coordIniziali, final Coordinate coordFinali)throws IllegalArgumentException, IllegalAccessError{
         int distance = (int) Coordinate.calcolaDistanza(coordIniziali, coordFinali);
         Giocatore g = getGiocatore(turno);
-        
+        g.aumentaPedine();
         Mossa m;
         switch(distance){
             case 1:
@@ -216,5 +215,56 @@ public class Partita {
             throw new IllegalAccessError("Mossa non valida");
         }
 
+    }
+    /**
+     * Verifica se il tavoliere è completamente riempito.
+     *
+     * @return true se il tavoliere è pieno, false altrimenti
+     */
+    public boolean tavolierePieno() {
+        for (int riga = 0; riga < tavolo.getMAXRIGHE(); riga++) {
+            for (int colonna = 0; colonna < tavolo.getMAXCOLONNE(); colonna++) {
+                if (tavolo.getPosizione(riga, colonna) == ' ') {
+                    return false; // Se c'è almeno una casella vuota, il tavoliere non è pieno
+                }
+            }
+        }
+        return true;
+    }
+        /**
+     * Determina il vincitore della partita se il tavoliere è pieno.
+     *
+     * @return una stringa con il report dello stato finale
+     */
+    public List<String> finePartitaSeTavolierePieno() {
+        List<String> reportFinale = new ArrayList<>();
+        if (tavolierePieno()) {
+            reportFinale = generaReportFinale();
+        }
+        return reportFinale;
+    }
+        /**
+     * Genera il report finale quando il tavoliere è pieno e determina il vincitore.
+     *
+     * @return una stringa con il report dello stato finale.
+     */
+    public final List<String> generaReportFinale() {
+        String vincitore;
+        if (giocatori[0].getnumPedine() > giocatori[1].getnumPedine()) {
+            vincitore = "Nero";
+        } else if (giocatori[0].getnumPedine() < giocatori[1].getnumPedine()) {
+            vincitore = "Bianco";
+        } else {
+            vincitore = "Pareggio";
+        }
+        List<String> report = new ArrayList<>();
+        if (giocatori[1].getnumPedine() == giocatori[0].getnumPedine()) {
+            report.add("La partita è finita in " + vincitore);
+        } else {
+            report.add("Il vincitore è " + vincitore);
+        }
+        report.add("Punti Nero: " + giocatori[0].getnumPedine());
+        report.add("Punti Bianco: " + giocatori[1].getnumPedine());
+        return report;
     }
 }
