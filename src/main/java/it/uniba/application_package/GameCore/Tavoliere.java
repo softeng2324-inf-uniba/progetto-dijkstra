@@ -1,4 +1,4 @@
-package it.uniba.application_package;
+package it.uniba.application_package.GameCore;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,49 +9,6 @@ import java.util.Objects;
  * Classe per rappresentare il tavoliere del gioco.
  */
 public class Tavoliere {
-    /**
-     * Classe interna per rappresentare le coordinate nel tavoliere.
-     */
-    public class Coordinate {
-        private int x;
-        private int y;
-
-        /**
-         * Costruttore per inizializzare le coordinate.
-         * @param coordY La coordinata Y.
-         * @param coordX La coordinata X.
-         */
-        public Coordinate(final int coordY, final int coordX) {
-            this.x = coordX;
-            this.y = coordY;
-        }
-
-    /**
-     * Restituisce la coordinata X.
-     * @return la coordinata X.
-     */
-    public int getX() {
-        return x;
-    }
-
-    /**
-     * Restituisce la coordinata Y.
-     * @return la coordinata Y.
-     */
-    public int getY() {
-        return y;
-    }
-
-        /**
-        * Metodo per ottenere una rappresentazione testuale delle coordinate.
-        * @return Le coordinate nel formato "(x, y)".
-        */
-        @Override
-        public String toString() {
-            return "(" + x + ", " + y + ")";
-        }
-    }
-
     /**
     * Costante per il reset del colore ANSI.
     */
@@ -69,8 +26,8 @@ public class Tavoliere {
     */
     public static final String ANSI_PURPLE = "\u001B[45m";
 
-    private static final int MAX_RIGHE = 7;
-    private static final int MAX_COLONNE = 7;
+    public static final int MAX_RIGHE = 7;
+    public static final int MAX_COLONNE = 7;
 
     static final char[][] MATRIX = {
             {' ', ' ', ' ', ' ', 'A', ' ', ' ', ' ', 'B', ' ', ' ', ' ', 'C', ' ', ' ', ' ', 'D', ' ', ' ', ' ', 'E',
@@ -134,6 +91,24 @@ public class Tavoliere {
         this.tavolo[0][MAX_COLONNE - 1] = Giocatore.P_BIANCA;
         this.tavolo[MAX_RIGHE - 1][0] = Giocatore.P_BIANCA;
     }
+    
+    /**
+     * Metodo per leggere una certa posizione sul tavoliere.
+     * @param c      Coppia di coordinate(x,y) in cui cercare.
+     * @return ciò che sta in quella posizione sul tavoliere.
+     */
+    public char getCasella(Coordinate c){
+        return tavolo[c.getY()][c.getX()];
+    }
+    
+    /**
+     * Metodo per posizionare una pedina in una certa posizione sul tavoliere.
+     * @param c      Coppia di coordinate(x,y) in cui posizionare la pedina.
+     * @param pedina Il tipo di pedina da posizionare.
+     */
+    public void posiziona(Coordinate c,char pedina) {
+        tavolo[c.getY()][c.getX()] = pedina;
+    }
 
     /**
      * Metodo per ottenere una rappresentazione vuota del tavoliere.
@@ -192,7 +167,7 @@ public class Tavoliere {
      * @return Una lista di oggetti Coordinate che rappresentano le posizioni delle
      *         pedine.
      */
-    public List<Coordinate> getCoordAll(final char pedina) {
+    private List<Coordinate> getCoordAll(final char pedina) {
         List<Coordinate> coord = new ArrayList<Coordinate>();
         for (int riga = 0; riga < MAX_RIGHE; riga++) {
             for (int colonna = 0; colonna < MAX_COLONNE; colonna++) {
@@ -202,15 +177,6 @@ public class Tavoliere {
             }
         }
         return coord;
-    }
-
-    /**
-     * Metodo per posizionare una pedina in una certa posizione sul tavoliere.
-     * @param i      La coordinata della riga.
-     * @param j      La coordinata della colonna.
-     * @param pedina Il tipo di pedina da posizionare.
-     */
-    public void posiziona(final int i, final int j, final char pedina) {
     }
 
     /**
@@ -295,8 +261,8 @@ public class Tavoliere {
     public String[][] disegnaQuadrato(final Coordinate c, final int distance, final String colore) {
         String[][] lvParziale = new String[MAX_RIGHE][MAX_COLONNE];
         // mi posiziono all'angolo sup sinistro
-        int rigaCorrente = c.y - distance;
-        int colonnaCorrente = c.x - distance;
+        int rigaCorrente = c.getY() - distance;
+        int colonnaCorrente = c.getX() - distance;
         int lato = distance * 2 + 1;
         // disegno il lato superiore
         for (int counter = 1; counter < lato; counter++) {
@@ -347,91 +313,4 @@ public class Tavoliere {
         return false;
     }
 
-/**
- * Metodo per duplicare una pedina sul tavoliere.
- * @param coordIniziali Le coordinate iniziali della pedina.
- * @param coordFinali Le coordinate finali della pedina.
- * @param pedina Il tipo di pedina da duplicare.
- * @return True se la duplicazione è avvenuta, False altrimenti.
- */
-public boolean duplicaPedina(final Coordinate coordIniziali, final Coordinate coordFinali,
-final char pedina, final Giocatore giocatore) {
-if (isMossaValida(coordIniziali, coordFinali, 1)
-    && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
-        tavolo[coordFinali.y][coordFinali.x] = pedina;
-        return true;
-    }
-    return false;
-}
-
-/**
- * Metodo per far saltare una pedina sul tavoliere.
- * @param coordIniziali Le coordinate iniziali della pedina.
- * @param coordFinali Le coordinate finali della pedina.
- * @param pedina Il tipo di pedina da saltare.
- * @param giocatore Il giocatore che esegue la mossa. 
- * @return True se il salto è avvenuto, False altrimenti.
- */
-public boolean saltiPedina(final Coordinate coordIniziali, final Coordinate coordFinali, final char pedina, final Giocatore giocatore) {
-    if (isMossaValida(coordIniziali, coordFinali, 2)
-    && giocatore.getPedina() == tavolo[coordIniziali.y][coordIniziali.x]) {
-        tavolo[coordIniziali.y][coordIniziali.x] = ' ';
-        tavolo[coordFinali.y][coordFinali.x] = pedina;
-        return true;
-    }
-    return false;
-}
-
-/**
- * Metodo per verificare se una mossa è valida.
- * @param coordIniziali Le coordinate iniziali della pedina.
- * @param coordFinali Le coordinate finali della pedina.
- * @param distanza La distanza della mossa (1 per duplicazione, 2 per salto).
- * @return true se la mossa è valida, false altrimenti.
- */
-private boolean isMossaValida(final Coordinate coordIniziali, final Coordinate coordFinali, final int distanza) {
-    if (!sonoCoordinateValide(coordIniziali) || !sonoCoordinateValide(coordFinali)) {
-        return false;
-    }
-
-    int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
-    int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
-
-    // La mossa è valida se è all'interno della distanza consentita e la posizione finale è vuota
-    return dx <= distanza && dy <= distanza && !(dx == 0 && dy == 0)
-    && tavolo[coordFinali.getY()][coordFinali.getX()] == ' ';
-}
-
-    /**
-     * Metodo per convertire l'input delle coordinate in oggetti Coordinate.
-     * @param input l'input in formato stringa (es. "a1").
-     * @return le coordinate corrispondenti.
-     * @throws IllegalArgumentException se l'input non è valido.
-     */
-    public static Coordinate parseCoordinate(final String input) throws IllegalArgumentException {
-        if (input.length() != 2) {
-            throw new IllegalArgumentException("Input coordinate non valido");
-        }
-        char col = input.charAt(0);
-        char row = input.charAt(1);
-
-        int x = col - 'a';
-        int y = row - '1';
-
-        if (x < 0 || x >= MAX_COLONNE || y < 0 || y >= MAX_RIGHE) {
-            throw new IllegalArgumentException("Coordinate fuori dai limiti");
-        }
-
-        return new Tavoliere().new Coordinate(y, x);  // Usa il costruttore della classe Tavoliere
-    }
-    /**
-          * Verifica se le coordinate fornite sono valide.
-         * @param coordinate Le coordinate da verificare.
-         * @return True se le coordinate sono valide, False altrimenti.
-        */
-    public boolean sonoCoordinateValide(final Coordinate coordinate) {
-        int x = coordinate.getX();
-        int y = coordinate.getY();
-        return x >= 0 && x < MAX_COLONNE && y >= 0 && y < MAX_RIGHE;
-    }
 }

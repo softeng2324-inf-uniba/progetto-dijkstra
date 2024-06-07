@@ -4,9 +4,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.uniba.application_package.Partita;
-import it.uniba.application_package.Screen;
-import it.uniba.application_package.Tavoliere;
+import it.uniba.application_package.GameCore.Coordinate;
+import it.uniba.application_package.GameCore.Partita;
+import it.uniba.application_package.utils.Screen;
+import it.uniba.application_package.GameCore.Tavoliere;
 
 /**
  * << Control >>.
@@ -61,8 +62,9 @@ public final class App {
             String choice = "";
 
             List<String> richiestaDefault = List.of("\nInserire un comando:");
-            List<String> toPrint = List.of("Digita '/help' per vedere i comandi disponibili.");
 
+            List<String> toPrint = new ArrayList<String>();
+            toPrint.add("Digita '/help' per vedere i comandi disponibili.");
             boolean onExit = false;
             boolean onStart = true;
             boolean aspettaInvio = false;
@@ -70,17 +72,29 @@ public final class App {
 
             while (!onExit) {
                 if (!onStart) {
-
+                    if(game != null)
+                        toPrint = game.tavoliere();
                     // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
-                            game = Partita.gioca();
-                            toPrint = new ArrayList<String>();
-                            toPrint.add("Partita avviata, con successo.\n Comincia il nero.\n");
-                            toPrint.addAll(game.tavoliere());
+                                boolean confermato = true;
+                                if (game != null) {
+                                    toPrint.clear();
+                                    toPrint.add("Hai già una partità avviata.");
+                                    toPrint.add("se continui questa verrà cancellata e ne inizierai una nuova.");
+                                    confermato = console.chiediConferma(toPrint);
+                                }
+                                toPrint.clear();
+                                if (confermato) {
+                                    game = Partita.gioca();
+                                    toPrint.add("Partita avviata, con successo.");   
+                                }
+                                toPrint.addAll(game.tavoliere());
+                                
                             break;
                         case "/vuoto":// OKAY
                             toPrint = Tavoliere.vuoto();
+                            aspettaInvio = true;
                             break;
                         case "/tavoliere"://
                             if (game != null) {
@@ -120,7 +134,9 @@ public final class App {
                         case "/help":
                         case "--help":
                         case "-h":
-                            toPrint = App.displayHelp();
+                            toPrint = displayHelp();
+                            if(game != null)
+                                aspettaInvio = true;
                             break;
                         case "/esci":
                             if (exit(console)) {
@@ -131,20 +147,20 @@ public final class App {
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
                                 // Gestione delle mosse inserite tramite notazione algebrica
                                 String[] parts = choice.split("-");
-                                Tavoliere.Coordinate coordIniziali = Tavoliere.parseCoordinate(parts[0]);
-                                Tavoliere.Coordinate coordFinali = Tavoliere.parseCoordinate(parts[1]);
+                                Coordinate coordIniziali = new Coordinate(parts[0]);
+                                Coordinate coordFinali = new Coordinate(parts[1]);
                                 
-                                boolean mossaValida = game.eseguiMossa(coordIniziali, coordFinali);
-                                if (mossaValida) {
+                                try{ 
+                                    game.eseguiMossa(coordIniziali, coordFinali);
                                     toPrint = game.tavoliere();
-                                } else {
-                                    toPrint = List.of("Mossa non valida. Riprova.");
+                                } catch (Exception e) {
+                                    toPrint = List.of(e.getMessage());
+                                    aspettaInvio = true;
                                 }
                             } else {
                                 wrongInput = true;
                                 aspettaInvio = true;
                             }
-                            break;
                     }
                     // FINE SWITCH
 
@@ -162,9 +178,13 @@ public final class App {
                             wrongInput = false;
                         }
                         console.richiediInvio(toPrint);
+                        //post Invio
                         Screen.clear();
                         aspettaInvio = false;
-                        toPrint = displayHelp();
+                        if(game == null)
+                            toPrint = displayHelp();
+                        else
+                            toPrint = game.tavoliere();
                     }
 
                     Screen.printLines(toPrint);

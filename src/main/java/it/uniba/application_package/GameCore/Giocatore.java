@@ -1,12 +1,12 @@
-package it.uniba.application_package;
+package it.uniba.application_package.GameCore;
 
 /**
  * << Entity >>
  * Classe che gestisce i parametri del giocatore.
  */
 public class Giocatore {
-    private String nome;
-    private char pedina;
+    private final String nome;
+    private final char pedina;
     private int numeroPedine;
     /**
     * Rappresenta il simbolo della pedina bianca nel gioco.
@@ -35,7 +35,14 @@ public class Giocatore {
     public int getnumPedine() {
         return this.numeroPedine;
     }
-
+    
+    /**
+     * Restituisce il numero delle pedine.
+     */
+    public void aumentaPedine(){
+        this.numeroPedine++;
+    }
+    
     /**
      * Restituisce una pedina.
      * @return il carattere che rappresenta la pedina del giocatore
