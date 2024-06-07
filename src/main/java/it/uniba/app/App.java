@@ -4,10 +4,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.uniba.application_package.Partita;
-import it.uniba.application_package.Screen;
-import it.uniba.application_package.Tavoliere;
-import it.uniba.application_package.TipoMossa;
+import it.uniba.application_package.GameCore.Coordinate;
+import it.uniba.application_package.GameCore.Partita;
+import it.uniba.application_package.utils.Screen;
+import it.uniba.application_package.GameCore.Tavoliere;
 
 /**
  * << Control >>.
