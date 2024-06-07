@@ -4,7 +4,12 @@ import java.io.Console;
 import java.io.IOException;
 import java.util.List;
 
-import it.uniba.application_package.Tavoliere.Coordinate;
+package it.uniba.application_package.utils;
+
+
+import java.io.Console;
+import java.io.IOException;
+import java.util.List;
 
 /**
  * << Boundary >>
