@@ -206,7 +206,6 @@ public class Partita {
             throws IllegalArgumentException, IllegalAccessError {
         int distance = (int) Coordinate.calcolaDistanza(coordIniziali, coordFinali);
         Giocatore g = getGiocatore(turno);
-        g.aumentaPedine();
         Mossa m;
         switch (distance) {
             case 1:
