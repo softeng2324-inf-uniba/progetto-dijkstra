@@ -10,20 +10,20 @@ import java.util.Objects;
  */
 public class Tavoliere {
     /**
-    * Costante per il reset del colore ANSI.
-    */
+     * Costante per il reset del colore ANSI.
+     */
     public static final String ANSI_RESET = "\u001B[0m";
     /**
-    * Costante per il colore rosso ANSI.
-    */
+     * Costante per il colore rosso ANSI.
+     */
     public static final String ANSI_RED = "\u001B[41m";
     /**
-    * Costante per il colore giallo ANSI.
-    */
+     * Costante per il colore giallo ANSI.
+     */
     public static final String ANSI_YELLOW = "\u001B[43m";
     /**
-    * Costante per il colore viola ANSI.
-    */
+     * Costante per il colore viola ANSI.
+     */
     public static final String ANSI_PURPLE = "\u001B[45m";
 
     public static final int MAX_RIGHE = 7;
@@ -80,20 +80,25 @@ public class Tavoliere {
         }
         preparaPerIniziare();
     }
+
     /**
      * ritorna il numero massimo di righe.
+     *
      * @return ritorna max righe
      */
     public int getMAXRIGHE() {
         return MAX_RIGHE;
     }
+
     /**
      * ritorna il numero massimo di colonne.
+     *
      * @return ritorna max colonne.
      */
     public int getMAXCOLONNE() {
         return MAX_COLONNE;
     }
+
     /**
      * Metodo per preparare il tavoliere iniziale, posizionando le pedine ai lati
      * del tavoliere.
@@ -104,17 +109,20 @@ public class Tavoliere {
         this.tavolo[0][MAX_COLONNE - 1] = Giocatore.P_BIANCA;
         this.tavolo[MAX_RIGHE - 1][0] = Giocatore.P_BIANCA;
     }
-    
+
     /**
      * Metodo per leggere una certa posizione sul tavoliere.
-     * @param c      Coppia di coordinate(x,y) in cui cercare.
+     *
+     * @param c Coppia di coordinate(x,y) in cui cercare.
      * @return ciò che sta in quella posizione sul tavoliere.
      */
-    public char getCasella(Coordinate c){
+    public char getCasella(final Coordinate c) {
         return tavolo[c.getY()][c.getX()];
     }
-        /**
-     *ritorna una posizione del tavoliere in base alle righe e colonne.
+
+    /**
+     * ritorna una posizione del tavoliere in base alle righe e colonne.
+     *
      * @param riga
      * @param colonna
      * @return una posizione del tavoliere.
@@ -122,17 +130,20 @@ public class Tavoliere {
     public char getPosizione(final int riga, final int colonna) {
         return tavolo[riga][colonna];
     }
+
     /**
      * Metodo per posizionare una pedina in una certa posizione sul tavoliere.
+     *
      * @param c      Coppia di coordinate(x,y) in cui posizionare la pedina.
      * @param pedina Il tipo di pedina da posizionare.
      */
-    public void posiziona(Coordinate c,char pedina) {
+    public void posiziona(final Coordinate c, final char pedina) {
         tavolo[c.getY()][c.getX()] = pedina;
     }
 
     /**
      * Metodo per ottenere una rappresentazione vuota del tavoliere.
+     *
      * @return Una lista di stringhe rappresentanti il tavoliere vuoto.
      */
     public static List<String> vuoto() {
@@ -156,6 +167,7 @@ public class Tavoliere {
     /**
      * Metodo per ottenere una rappresentazione del tavoliere con le posizioni
      * attuali delle pedine.
+     *
      * @return Una lista di stringhe rappresentanti il tavoliere con le pedine.
      */
     public List<String> mostraTavoliere() {
@@ -184,6 +196,7 @@ public class Tavoliere {
     /**
      * Metodo per ottenere le coordinate di tutte le pedine di un certo tipo sul
      * tavoliere.
+     *
      * @param pedina Il tipo di pedina da cercare.
      * @return Una lista di oggetti Coordinate che rappresentano le posizioni delle
      *         pedine.
@@ -202,6 +215,7 @@ public class Tavoliere {
 
     /**
      * Metodo per ottenere le possibili mosse di una certa pedina.
+     *
      * @param pedina Il tipo di pedina di cui cercare le mosse.
      * @return Una lista di stringhe rappresentanti le mosse possibili.
      */
@@ -236,6 +250,7 @@ public class Tavoliere {
     /**
      * Metodo per ottenere una matrice di stringhe rappresentanti i colori delle
      * caselle intorno a una pedina.
+     *
      * @param cList Una lista di Coordinate rappresentanti le posizioni delle
      *              pedine.
      * @return Una matrice di stringhe rappresentanti i colori delle caselle intorno
@@ -253,6 +268,7 @@ public class Tavoliere {
 
     /**
      * Metodo per unire due matrici di stringhe.
+     *
      * @param dst     La matrice di destinazione in cui unire i valori.
      * @param toMerge La matrice da unire.
      */
@@ -274,6 +290,7 @@ public class Tavoliere {
 
     /**
      * Metodo per disegnare un quadrato intorno a una pedina.
+     *
      * @param c        Le coordinate della pedina.
      * @param distance La distanza del quadrato dalla pedina.
      * @param colore   Il colore del quadrato.
@@ -319,6 +336,7 @@ public class Tavoliere {
 
     /**
      * Metodo per verificare se una certa posizione sul tavoliere è possibile.
+     *
      * @param riga    La coordinata della riga.
      * @param colonna La coordinata della colonna.
      * @return True se la posizione è possibile, False altrimenti.

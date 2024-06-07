@@ -16,6 +16,7 @@ public class Tempo {
     private Instant tempoIniziato;
     private Duration tempoTrascorso;
     private boolean avviato;
+
     /**
      * costruttore della classe tempo.
      */
@@ -26,6 +27,7 @@ public class Tempo {
         avviato = true;
         tempoIniziato = Instant.now();
     }
+
     /**
      * calcola il tempo.
      */
@@ -38,15 +40,17 @@ public class Tempo {
             minutiPassati = tempoTrascorso.toMinutesPart();
         }
     }
+
     /**
      * Variazione funzionale del metodo toString di Object.
      */
     public String toString() {
-        String str = new String();
+        String str = "";
         calcolaTempo();
         str += "ore:" + orePassate + "minuti:" + minutiPassati + "secondi:" + secondiPassati;
         return str;
     }
+
     /**
      * Mostra il tempo trascorso.
      */

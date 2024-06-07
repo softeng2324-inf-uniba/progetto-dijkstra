@@ -12,48 +12,47 @@ public abstract class Mossa {
     private Coordinate inizioMossa;
     private Coordinate fineMossa;
     private String tempoGioco;
-    
-    
+
     /**
-     *Metodo astratto per effettuare un movimento generico.
-     *@param tavolo il tavoliere su cui effettuare la mossa.
+     * Metodo astratto per effettuare un movimento generico.
+     *
+     * @param tavolo il tavoliere su cui effettuare la mossa.
      */
     public abstract void faiMossa(Tavoliere tavolo) throws RuntimeException;
-    
+
     // Metodi di accesso per 'autore'
-    public Giocatore getAutore() {
+    public final Giocatore getAutore() {
         return autore;
     }
 
-    public void setAutore(Giocatore autore) {
-        this.autore = autore;
+    public final void setAutore(final Giocatore autoreG) {
+        this.autore = autoreG;
     }
 
     // Metodi di accesso per 'inizioMossa'
-    public Coordinate getInizioMossa() {
+    public final Coordinate getInizioMossa() {
         return inizioMossa;
     }
 
-    public void setInizioMossa(Coordinate inizioMossa) {
-        this.inizioMossa = inizioMossa;
+    public final void setInizioMossa(final Coordinate mossaIniziale) {
+        this.inizioMossa = mossaIniziale;
     }
 
     // Metodi di accesso per 'fineMossa'
-    public Coordinate getFineMossa() {
+    public final Coordinate getFineMossa() {
         return fineMossa;
     }
 
-    public void setFineMossa(Coordinate fineMossa) {
-        this.fineMossa = fineMossa;
+    public final void setFineMossa(final Coordinate mossaFine) {
+        this.fineMossa = mossaFine;
     }
 
     // Metodi di accesso per 'tempoGioco'
-    public String getTempoGioco() {
+    public final String getTempoGioco() {
         return tempoGioco;
     }
 
-    public void setTempoGioco(String tempoGioco) {
-        this.tempoGioco = tempoGioco;
+    public final void setTempoGioco(final String giocoTempo) {
+        this.tempoGioco = giocoTempo;
     }
 }
-
