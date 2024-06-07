@@ -252,25 +252,23 @@ public class Partita {
      * @return una stringa con il report dello stato finale.
      */
     public final List<String> generaReportFinale() {
-        int puntiNero = giocatori[0].getnumPedine();
-        int puntiBianco = giocatori[1].getnumPedine();
         String vincitore;
-        if (puntiNero > puntiBianco) {
+        if (giocatori[0].getnumPedine() > giocatori[1].getnumPedine()) {
             vincitore = "Nero";
-        } else if (puntiNero < puntiBianco) {
+        } else if (giocatori[0].getnumPedine() < giocatori[1].getnumPedine()) {
             vincitore = "Bianco";
         } else {
             vincitore = "Pareggio";
         }
 
         List<String> report = new ArrayList<>();
-        if (puntiBianco == puntiNero) {
+        if (giocatori[1].getnumPedine() == giocatori[0].getnumPedine()) {
             report.add("La partita è finita in " + vincitore);
         } else {
             report.add("Il vincitore è " + vincitore);
         }
-        report.add("Punti Nero: " + puntiNero);
-        report.add("Punti Bianco: " + puntiBianco);
+        report.add("Punti Nero: " + giocatori[0].getnumPedine());
+        report.add("Punti Bianco: " + giocatori[1].getnumPedine());
         return report;
     }
 
