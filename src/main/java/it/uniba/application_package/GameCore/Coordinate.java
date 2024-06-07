@@ -1,0 +1,98 @@
+
+package it.uniba.application_package.GameCore;
+
+public class Coordinate {
+    private static final int MAX_COLONNE = Tavoliere.MAX_COLONNE;
+    private static final int MAX_RIGHE = Tavoliere.MAX_RIGHE;
+    
+    private int x;
+    private int y;
+    
+    /**
+        * Verifica se le coordinate fornite sono valide.
+        * @param x la coordinata x da convalidare.
+        * @param y la coordinata y da convalidare
+        * @return True se le coordinate sono valide, False altrimenti.
+    */
+    public static boolean sonoCoordinateValide(int x, int y) {
+        return x >= 0 && x < MAX_COLONNE && y >= 0 && y < MAX_RIGHE;
+    }
+    
+    /**
+     * Costruttore per inizializzare le coordinate.
+     * @param coordY La coordinata Y.
+     * @param coordX La coordinata X.
+     */
+    public Coordinate(final int coordY, final int coordX) throws IllegalArgumentException {
+        if (!sonoCoordinateValide(coordX, coordY)) {
+            throw new IllegalArgumentException("Coordinate fuori dai limiti");
+        }
+        this.x = coordX;
+        this.y = coordY;
+    }
+    
+    /**
+     * Costruttore per inizializzare le coordinate.
+     * @param input l'input in formato stringa (es. "a1").
+     * @throws IllegalArgumentException se l'input non è valido.
+     */
+    public Coordinate(final String input) throws IllegalArgumentException {
+        if (input.length() != 2) {
+            throw new IllegalArgumentException("Input coordinate non valido");
+        }
+        
+        char col = input.charAt(0);
+        char row = input.charAt(1);
+        
+        if (col < 'a' || col >= 'a' + MAX_COLONNE || row < '1' || row >= '1' + MAX_RIGHE) {
+            throw new IllegalArgumentException("Caratteri input non validi");
+        }
+
+        int x = col - 'a';
+        int y = row - '1';
+
+        if (sonoCoordinateValide(x, y)) {
+            this.x = x;
+            this.y = y;
+        } else {
+            throw new IllegalArgumentException("Coordinate fuori dai limiti");
+        }
+    }
+    
+    /**
+     * Restituisce la coordinata X.
+     * @return la coordinata X.
+     */
+    public int getX() {
+        return x;
+    }
+
+    /**
+     * Restituisce la coordinata Y.
+     * @return la coordinata Y.
+     */
+    public int getY() {
+        return y;
+    }
+    
+    /**
+     * Metodo per ottenere una rappresentazione testuale delle coordinate.
+     * @return Le coordinate nel formato "(x, y)".
+     */
+    @Override
+    public String toString() {
+        return "(" + x + ", " + y + ")";
+    }
+    
+    /**
+     * Calcola la distanza euclidea tra due coordinate.
+     * @param c1 la prima coordinata.
+     * @param c2 la seconda coordinata.
+     * @return la distanza euclidea tra c1 e c2.
+     */
+    public static double calcolaDistanza(Coordinate c1, Coordinate c2) {
+        int deltaX = c2.getX() - c1.getX();
+        int deltaY = c2.getY() - c1.getY();
+        return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    }
+}

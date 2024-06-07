@@ -1,12 +1,12 @@
-package it.uniba.application_package;
+package it.uniba.application_package.GameCore;
 
 /**
  * << Entity >>
  * Classe che gestisce i parametri del giocatore.
  */
 public class Giocatore {
-    private String nome;
-    private char pedina;
+    private final String nome;
+    private final char pedina;
     private int numeroPedine;
     /**
     * Rappresenta il simbolo della pedina bianca nel gioco.
@@ -35,7 +35,14 @@ public class Giocatore {
     public int getnumPedine() {
         return this.numeroPedine;
     }
-
+    
+    /**
+     * Restituisce il numero delle pedine.
+     */
+    public void aumentaPedine(){
+        this.numeroPedine++;
+    }
+    
     /**
      * Restituisce una pedina.
      * @return il carattere che rappresenta la pedina del giocatore
@@ -79,26 +86,5 @@ public class Giocatore {
      */
     public String toString() {
         return  nome;
-    }
-
-    /**
-     * Esegue una mossa sul tavoliere.
-     * @param tavolo il tavoliere su cui eseguire la mossa.
-     * @param tipoMossa il tipo di mossa da eseguire.
-     * @param coordIniziali Le coordinate iniziali della pedina.
-     * @param coordFinali Le coordinate finali della pedina.
-     * @return true se la mossa è stata eseguita con successo, false altrimenti.
-     */
-
-    public boolean eseguiMossa(final Tavoliere tavolo, final TipoMossa tipoMossa,
-    final Tavoliere.Coordinate coordIniziali, final Tavoliere.Coordinate coordFinali, final Giocatore giocatore) {
-        switch (tipoMossa) {
-            case DUPLICAZIONE:
-                return tavolo.duplicaPedina(coordIniziali, coordFinali, this.pedina, giocatore);
-            case SALTO:
-                //aggiungere caso salto
-            default:
-                return false;
-        }
     }
 }
