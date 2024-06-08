@@ -35,7 +35,6 @@ public class Partita {
         // vuoto(),non è tavoliere()
         return p;
     }
-
     /**
      * Mostra il tempo trascorso dall'inizio della partita.
      *
@@ -44,7 +43,6 @@ public class Partita {
     public List<String> mostraTempo() {
         return this.timer.mostraTempo();
     }
-
     /**
      * Ritorna il giocatore con un determinato indice.
      *
@@ -54,7 +52,6 @@ public class Partita {
     public Giocatore getGiocatore(final int indice) {
         return this.giocatori[indice];
     }
-
     /**
      * Ritorna l'indice del vincitore.
      *
@@ -63,17 +60,14 @@ public class Partita {
     public int getIndexVincitore() {
         return this.indexVincitore;
     }
-
     /**
      * Ritorna l'indice del perdente.
      *
      * @return l'indice del perdente
      */
-
     public int getIndexPerdente() {
         return this.indexPerdente;
     }
-
     /**
      * Costruttore per inizializzare una partita.
      */
@@ -83,7 +77,6 @@ public class Partita {
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();
     }
-
     /**
      * Decreta il vincitore in base a quale giocatore decide di abbandonare.
      *
@@ -104,7 +97,6 @@ public class Partita {
         finita = true;
         return output;
     }
-
     /**
      * Determina quali mosse un giocatore può fare con una determinata pedina.
      *
@@ -115,7 +107,6 @@ public class Partita {
         List<String> output = tavolo.qualiMosse(g.getPedina());
         return output;
     }
-
     /**
      * Ritorna la rappresentazione del tavoliere.
      *
@@ -131,7 +122,6 @@ public class Partita {
         output.addAll(this.tavolo.mostraTavoliere());
         return output;
     }
-
     /**
      * Verifica se la partita è finita.
      *
@@ -140,7 +130,6 @@ public class Partita {
     private boolean isFinita() {
         return this.finita;
     }
-
     /**
      * Ritorna il numero di pedine di un giocatore.
      *
@@ -150,7 +139,6 @@ public class Partita {
     private int getNumPedineGiocatore(final Giocatore g) {
         return g.getnumPedine(); // Assumendo che getnumPedine sia implementato in Giocatore
     }
-
     /**
      * Determina il vincitore della partita.
      *
@@ -174,31 +162,8 @@ public class Partita {
         this.indexVincitore = iVincitore;
         return iVincitore;
     }
-
-    /**
-     * Ritorna lo stato finale della partita.
-     *
-     * @return una stringa con il report dello stato finale
-     */
-    public String getStatusFinale() {
-        String report;
-        if (isFinita()) {
-            try {
-                int v = getVincitore();
-                String nome = giocatori[v].getNome();
-                report = "Il giocatore " + nome + " ha vinto";
-            } catch (Exception e) {
-                report = "La partita è finita in pareggio";
-            }
-        } else {
-            report = "La partita non è ancora finita";
-        }
-        return report;
-    }
-
     /**
      * Esegue una mossa sul tavoliere.
-     *
      * @param coordIniziali Le coordinate iniziali della pedina.
      * @param coordFinali   Le coordinate finali della pedina.
      */
@@ -222,11 +187,106 @@ public class Partita {
 
         try {
             m.faiMossa(tavolo);
+            contagio(tavolo, coordFinali, g);
             turno = (turno + 1) % 2;
         } catch (RuntimeException e) {
             throw new IllegalAccessError("Mossa non valida");
         }
 
+    }
+    /**
+     * Metodo che si occuppa della cattura delle pedine.
+     * @param tavolo2
+     * @param coordFinali
+     * @param g
+     */
+    public void contagio(Tavoliere tavolo2, Coordinate coordFinali, Giocatore g) {
+        // mi posiziono all'angolo sup sinistro
+        int y = coordFinali.getY() - 1;// riga
+        int x = coordFinali.getX() - 1;// colonna
+        int rigaCorrente = y;
+        int colonnaCorrente = x;
+        final int lato = 3;
+        // disegno il lato superiore
+        for (int counter = 1; counter < lato; counter++) {
+            if (isCatturabile(tavolo2, rigaCorrente, colonnaCorrente, g)) {
+                cattura(tavolo2, rigaCorrente, colonnaCorrente, g);
+            }
+            colonnaCorrente++;
+        }
+        // mi muovo verso il basso
+        for (int counter = 1; counter < lato; counter++) {
+            if (isCatturabile(tavolo2, rigaCorrente, colonnaCorrente, g)) {
+                cattura(tavolo2, rigaCorrente, colonnaCorrente, g);
+            }
+            rigaCorrente++;
+        }
+        // mi muovo verso sinistra
+        for (int counter = 1; counter < lato; counter++) {
+            if (isCatturabile(tavolo2, rigaCorrente, colonnaCorrente, g)) {
+                cattura(tavolo2, rigaCorrente, colonnaCorrente, g);
+            }
+            colonnaCorrente--;
+        }
+        // vado verso su
+        for (int counter = 1; counter < lato; counter++) {
+            if (isCatturabile(tavolo2, rigaCorrente, colonnaCorrente, g)) {
+                cattura(tavolo2, rigaCorrente, colonnaCorrente, g);
+            }
+            rigaCorrente--;
+        }
+
+    }
+    /**
+     * Metodo che si occupa di mangiare una pedina.
+     * @param tavolo2
+     * @param rigaCorrente
+     * @param colonnaCorrente
+     * @param g
+     */
+    private void cattura(Tavoliere tavolo2, int rigaCorrente, int colonnaCorrente, Giocatore g) {
+        Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
+        tavolo2.posiziona(coordinataCorrente, g.getPedina());
+        g.aumentaPedine();
+        cercaVittima(g).decrementaPedine();
+
+    }
+    /**
+     * Cerca il giocatore le cui pedine sono state mangiate.
+     * @param g giocatore che mangia le pedine.
+     * @return vittima
+     */
+    private Giocatore cercaVittima(Giocatore g) {
+        int t = 0;
+        for(int i = 0; i < giocatori.length; i++) {
+            if(g != giocatori[i]) {
+                t = i;
+                break;
+            }
+        }
+        return giocatori[t];
+    }
+    /**
+     * Verifica se è presenta una casella di colore diverso e quindi che può essere mangiata.
+     * @param tavolo2
+     * @param rigaCorrente
+     * @param colonnaCorrente
+     * @param g
+     * @return
+     */
+    private boolean isCatturabile(Tavoliere tavolo2, int rigaCorrente, int colonnaCorrente, Giocatore g) {
+
+        try {
+            Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
+            if (tavolo2.getCasella(coordinataCorrente) != g.getPedina()
+                    && tavolo2.getCasella(coordinataCorrente) != ' ') {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+            return false;
+        }
     }
 
     /**
@@ -252,12 +312,25 @@ public class Partita {
      */
     public List<String> finePartitaSeTavolierePieno() {
         List<String> reportFinale = new ArrayList<>();
-        if (tavolierePieno()) {
+        if (tavolierePieno() || pedineFinite(this.giocatori)) {
             reportFinale = generaReportFinale();
         }
         return reportFinale;
     }
-
+    /**
+     * Stabilisce se uno dei player ha finito le pedine.
+     * @param giocatori2
+     * @return
+     */
+    private boolean pedineFinite(Giocatore[] giocatori2) {
+        boolean esito = false;
+        for(Giocatore g: giocatori2) {
+            if(g.getnumPedine() == 0) {
+                return esito = true;
+            }
+        }
+        return esito;
+    }
     /**
      * Genera il report finale quando il tavoliere è pieno e determina il vincitore.
      *

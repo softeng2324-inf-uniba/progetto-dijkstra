@@ -1,5 +1,7 @@
 package it.uniba.application_package.GameCore;
 
+import java.util.Iterator;
+
 /**
  * << Entity >>
  * Classe che gestisce i parametri del giocatore.
@@ -39,12 +41,18 @@ public class Giocatore {
     }
 
     /**
-     * Restituisce il numero delle pedine.
+     * Aumenta il numero delle pedine.
      */
     public void aumentaPedine() {
         this.numeroPedine++;
     }
-
+    /**
+     * Decrementa il numero delle pedine.
+     * @return
+     */
+    public void decrementaPedine() {
+        this.numeroPedine--;
+    }
     /**
      * Restituisce una pedina.
      *

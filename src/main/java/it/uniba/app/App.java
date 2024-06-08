@@ -21,6 +21,7 @@ public final class App {
 
     /**
      * Mostra l'elenco dei comandi disponibili.
+     * 
      * @return lista di comandi di aiuto.
      */
     private static List<String> displayHelp() {
@@ -39,6 +40,7 @@ public final class App {
 
     /**
      * Chiede conferma per uscire dal gioco.
+     * 
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
      * @return true se l'utente conferma, false altrimenti.
      */
@@ -52,11 +54,12 @@ public final class App {
 
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
+     * 
      * @param args gli argomenti della riga di comando.
      */
     public static void main(final String[] args) {
         try {
-            //Tempo t = null;
+            // Tempo t = null;
             Partita game = null;
             Screen console = new Screen();
             String choice = "";
@@ -75,19 +78,19 @@ public final class App {
                     // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
-                                boolean confermato = true;
-                                if (game != null) {
-                                    toPrint.clear();
-                                    toPrint.add("Hai già una partità avviata.");
-                                    toPrint.add("se continui questa verrà cancellata e ne inizierai una nuova.");
-                                    confermato = console.chiediConferma(toPrint);
-                                }
+                            boolean confermato = true;
+                            if (game != null) {
                                 toPrint.clear();
-                                if (confermato) {
-                                    game = Partita.gioca();
-                                    toPrint.add("Partita avviata, con successo.");
-                                }
-                                toPrint.addAll(game.tavoliere());
+                                toPrint.add("Hai già una partità avviata.");
+                                toPrint.add("se continui questa verrà cancellata e ne inizierai una nuova.");
+                                confermato = console.chiediConferma(toPrint);
+                            }
+                            toPrint.clear();
+                            if (confermato) {
+                                game = Partita.gioca();
+                                toPrint.add("Partita avviata, con successo.");
+                            }
+                            toPrint.addAll(game.tavoliere());
                             break;
                         case "/vuoto":// OKAY
                             toPrint = Tavoliere.vuoto();
@@ -101,7 +104,7 @@ public final class App {
                             }
                             aspettaInvio = true;
                             break;
-                            case "/tempo":
+                        case "/tempo":
                             if (game != null) {
                                 toPrint = game.mostraTempo();
                             } else {
@@ -179,14 +182,14 @@ public final class App {
                             wrongInput = false;
                         }
                         console.richiediInvio(toPrint);
-                        //post Invio
+                        // post Invio
                         Screen.clear();
                         aspettaInvio = false;
                         if (game == null) {
                             toPrint = displayHelp();
                         } else {
                             toPrint = game.tavoliere();
-                    }
+                        }
                     }
                     Screen.printLines(toPrint);
                     try {
