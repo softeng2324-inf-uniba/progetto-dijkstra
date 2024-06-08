@@ -7,6 +7,12 @@
      - [3.1 Requisiti Funzionali](#31-requisiti-funzionali)
      - [3.2 Requisiti non Funzionali](#32-requisiti-non-funzionali)
 - [7. Manuale utente](#7-manuale-utente)
+- [8. Processo di sviluppo e organizzazione del lavoro](#8-processo-di-sviluppo-e-organizzazione-del-lavoro)
+    - [8.1 Introduzione al processo di sviluppo](#81-introduzione-al-processo-di-sviluppo)
+    - [8.2 Roadmap degli sprint](#82-roadmap-degli-sprint)
+    - [8.3 Gestione degli sprint](#83-gestione-degli-sprint)
+    - [8.4 Software utilizzati](#84-software-utilizzati)
+    - [8.5 Comunicazione interna al team](#85-comunicazione-interna-al-team)
 - [9. Analisi retrospettiva](#9-analisi-retrospettiva)
     - [9.1. Sprint 0](#91-sprint-0)
     - [9.2. Sprint 1](#92-sprint-1)
@@ -121,6 +127,101 @@ Se l’utente digita “s” si abbandona la partita, se digita “n”, si rito
 ![esci](./img/esci.jpeg)
 
 Se l’utente digita “s” il gioco si chiude, se digita “n”, si ritorna nel gioco.
+
+# 8. Processo di sviluppo e organizzazione del lavoro
+## 8.1 Introduzione al processo di sviluppo
+Durante l'intero periodo di sviluppo del progetto, il gruppo ha impiegato la metodologia *Agile*. Questo metodo prevede una fase iniziale di analisi dei requisiti seguita da continui miglioramenti e aggiornamenti del software, effettuati dai membri del team di sviluppo.
+
+Seguendo i principi cardine dello sviluppo Plan-driven, il team è stato in grafo di pianificare e organzziare i task assegnati in maniera efficiente, con l'obbiettivo di ottenere un prodotto software stabile.
+
+Il processo di sviluppo è stato strutturato seguendo un approccio **simil-scrum**. La metodologia Scrum offre delle iterazioni time-boxed, dette anche **Sprint**. In questo modo si è potuto suddividere l'intero sviluppo del progetto in 3 Sprint, ciascuno dei quali avente durata di 2 settimane.
+
+Il professore ha ricoperto il ruolo di **Product Owner**. Durante ogni Sprint, sia in aula che tramite Microsoft Teams, ha comunicato i requisiti sotto forma di *Definition of Done e User Story*. Il team ha creato una board per ciascun Sprint e, a partire dallo Sprint 1, ha sviluppato il Product Backlog per raccogliere le User Story degli Sprint futuri.
+
+È stata definita un'organizzazione in stile Kanban per una Board avente 5 sezioni:
+* **To Do**: Task da risolvere;
+* **In Progress**: Task prese in carico dall'assignee;
+* **Review**: Task risolte, in fase di revisione;
+* **Ready**: Task risolte e revisioate dai reviewers;
+* **Done**: Task risolte, revisionate dai reviewers e approvate dal *Product Owner*.
+
+La Board è stata gestita utilizzando la sezione Project messa a disposizione da Github. Tale organizzazione, per la gestione dei task, è stata impostata per i vari Sprint in modo tale da dividere il lavoro e tracciare i progressi dei vari task.
+
+Per gestire lo sviluppo dei task è stato adottato il Github Flow. Ogni issue, identificata progressivamente con `#n`, ha portato alla creazione di un branch specifico, denominato `issue#n`, da parte del membro del team a cui è stata assegnata. Al termine del lavoro, il membro sottoponeva il risultato a un minimo di un revisore attraverso una **Pull Request**, dove si discutevano eventuali problemi e possibili miglioramenti per completare l'issue. Una volta approvata la Pull Request, il branch associato veniva unito al branch principale e successivamente cancellato.
+
+Ogni Sprint del progetto è stato associato a una **Milestone** e a un **Project specifico**. All'interno di ciascun Project sono state incluse le issue da completare per lo Sprint corrente. Questo approccio ha permesso di ottenere una visione d'insieme dei task e dei progressi del team, mantenendo traccia delle issue da avviare, di quelle in corso, in fase di revisione e pronte per la valutazione del *Product Owner*.
+
+Ogni volta che un'issue veniva completata, i progressi della **Milestone** venivano aggiornati. Il completamento di una Milestone indicava che tutte le issue assegnate per lo Sprint corrente erano state risolte.
+
+
+## 8.2 Roadmap degli sprint
+
+| Sprint N. | Descrizione                                                    | Data Inizio | Data Fine | Durata   | Data Feedback    |
+|-----------|----------------------------------------------------------------|-------------|-----------|----------|------------------|
+| 0         | Dimostrare familiarità con Git, GitHubFlow e il processo agile | 31/3/2024   | 12/4/2024 | 13 giorni| 15-19 aprile     |
+| 1         | Preparare il gioco                                             | 6-7/5/2024  | 21/5/2024 | 15 giorni| 30-31 maggio     |
+| 2         | Completare il gioco, assicurando la qualità                    | 29/5/2024   | 12/6/2024 | 14 giorni| 13-27 giugno     |
+
+
+## 8.3 Gestione degli sprint
+Dato l'utilizzo del framework Scrum, gli Sprint si compongono di quattro fasi principali: analisi, progettazione, implementazione e testing.
+### Sprint  0
+L'obbiettivo dello *Sprint* era quello di mostrare familiarità con Git, Github e il processo Agile.
+
+* In questo Sprint, i task riguardavano principalmente la documentazione, consentendo al team di familiarizzare con gli strumenti e i processi senza complicazioni dovute all'analisi, progettazione e stesura di codice. Pertanto, la fase di progettazione non è stata inclusa.
+
+* La fase di implementazione ha previsto la stesura del codice di condotta per definire convenzioni interne, la modifica della Guida per lo studente.md e del README.md, e la creazione di un file contenente la biografia dell'ispiratore del gruppo.
+
+* La fase di testing ha previsto la revisione dei documenti per correggere eventuali errori sfuggiti nelle Review e apportare migliorie alla repository, come la correzione della struttura del README o l'eliminazione delle immagini inutilizzate dalla Guida per lo Studente.md.
+
+### Sprint 1
+
+L'obbiettivo dello *Sprint* era preparare il gioco.
+
+* Durante la fase di analisi, è stato convocato uno Scrum Meeting per leggere e assegnare i task più impegnativi, al fine di garantire una distribuzione equa del carico di lavoro in base alle conoscenze di ciascun componente. La User Story più complessa, riguardante la visualizzazione delle mosse possibili, è stata assegnata a due membri del team poichè essi avevano maggiore esperienza in Java.
+
+* Nella fase di progettazione, è stato sviluppato il modello di dominio con una prospettiva concettuale. Questa fase ha richiesto una comunicazione continua tra il responsabile della progettazione e i revisori, poiché il modello fornisce una visione complessiva del progetto.
+
+* Nella **fase di implementazione**, ogni assegnatario ha lavorato individualmente, coordinandosi con gli altri membri del team per minimizzare eventuali **Merge Conflicts**.
+
+Durante la **fase di testing**, i componenti coinvolti (assegnatari e revisori) hanno utilizzato sia metodologie sincrone che asincrone:
+
+* Per le *comunicazioni sincrone*, è stato usato un server Discord per testare in tempo reale il software, utilizzando il debugger e avviando l'applicazione per verificare tutti i possibili input, garantendone la robustezza.
+* In modo *asincrono*, quando non era possibile partecipare ai meeting, sono stati utilizzati gli strumenti delle Pull Request di Github. La possibilità per i revisori di proporre suggerimenti direttamente nel codice si è rivelata molto utile, permettendo all'assegnatario di fare commit per apportare le migliorie proposte.
+
+### Sprint 2
+
+L'obbiettivo dello *Sprint* era quello di completare il gioco, assicurando la qualità.
+
+* Durante la fase di analisi, è stato convocato uno Scrum Meeting per discutere e per assegnare i vari task del gruppo di lavoro. Prima di iniziare le nuove task dello Sprint 2 abbiamo risolto gli errori che sono stati riportati nello Sprint 1 nel giorno del feedback.
+Nel nostro caso , la mancanza dell'indice nel report.md.
+
+* Nella fase di progettazione sono stati sviluppati il diagramma dei package, relativo al System Design, insieme ai diagrammi delle classi e i dragrammi di sequenza delle user story principali, ovvero:
+    * /gioca, inizi una nuova partita
+    * /qualimosse, in cui ti mostra le mosse possibili
+    * Effettuare una cattura, in cui "catturi" la pedina dell'avversaio
+
+* Nella fase implementativa ogni assignee ha continuato a lavorare individualmente alla propria user story, ovviamente mantenendosi in contatto con gli altri membri del team. Una volta terminate le user story il team ha eseguito un controllo generale per correggere eventuali sviste e per effettuare manutenzioni evolutive.
+
+* La fase di testing è stata sviluppata da qualcuno del team, durante questa fase, i membri del team si sono tenuti a contatto tramite chiamate da whatsapp, attraverso un server discord.
+
+
+## 8.4 Software utilizzati
+* Organizzazione e Meeting del lavoro:
+    * Discord, per le riunioni interne al team.
+    * Whatsapp, per comunicazione veloce.
+    * Microsoft Teams, dove venivano deiniti i compiti per ogni Sprint.
+
+* Ambiente di sviluppo:
+    * Visual Studio Code, è stato utilizzato questo IDE poichè era un IDE comune a tutti. In più si è potuto aggiungere facilmente Gradle che ha permesso di verificare il CheckStyle del codice e eventuali errori di SpotBugs.
+* Software per la creazione di diagrammi
+    * StarUML , utilizzato per creare ad esempio il modello di dominio.
+
+## 8.5 Comunicazione interna al team
+
+![discord](./img/discord.jpeg)
+
+In questa foto si può notare come Discord sia stato utile per lo svolgimento del lavoro, grazie all'uso della condivisione dello schermo e canali vocali.
 
 # 9. Analisi retrospettiva
 In questa sezione verrà esaminata l’analisi retrospettiva dello sviluppo del progetto utilizzando il modello “Arrabbiato, Triste, Felice”. I dettagli relativi agli Sprint 0 e 1:
