@@ -24,7 +24,6 @@ public class Partita {
 
     /**
      * Inizializza una nuova partita.
-     *
      * @return un oggetto Partita con i giocatori e il tavoliere inizializzati
      */
     public static Partita gioca() {
@@ -39,7 +38,6 @@ public class Partita {
 
     /**
      * Mostra il tempo trascorso dall'inizio della partita.
-     *
      * @return
      */
     public List<String> mostraTempo() {
@@ -48,7 +46,6 @@ public class Partita {
 
     /**
      * Ritorna il giocatore con un determinato indice.
-     *
      * @param indice l'indice del giocatore da restituire
      * @return il giocatore corrispondente all'indice
      */
@@ -58,7 +55,6 @@ public class Partita {
 
     /**
      * Ritorna l'indice del vincitore.
-     *
      * @return l'indice del vincitore
      */
     public int getIndexVincitore() {
@@ -67,7 +63,6 @@ public class Partita {
 
     /**
      * Ritorna l'indice del perdente.
-     *
      * @return l'indice del perdente
      */
 
@@ -88,7 +83,6 @@ public class Partita {
 
     /**
      * Decreta il vincitore in base a quale giocatore decide di abbandonare.
-     *
      * @return una lista di stringhe con il messaggio di vincita
      */
     public List<String> abbandona() {
@@ -109,7 +103,6 @@ public class Partita {
 
     /**
      * Determina quali mosse un giocatore può fare con una determinata pedina.
-     *
      * @return una lista di stringhe con le mosse possibili
      */
     public List<String> qualiMosse() {
@@ -120,7 +113,6 @@ public class Partita {
 
     /**
      * Ritorna la rappresentazione del tavoliere.
-     *
      * @return una lista di stringhe che rappresenta il tavoliere
      */
     public List<String> tavoliere() {
@@ -136,7 +128,6 @@ public class Partita {
 
     /**
      * Verifica se la partita è finita.
-     *
      * @return true se la partita è finita, false altrimenti
      */
     private boolean isFinita() {
@@ -145,7 +136,6 @@ public class Partita {
 
     /**
      * Ritorna il numero di pedine di un giocatore.
-     *
      * @param g il giocatore di cui contare le pedine
      * @return il numero di pedine del giocatore
      */
@@ -155,7 +145,6 @@ public class Partita {
 
     /**
      * Determina il vincitore della partita.
-     *
      * @return l'indice del vincitore
      * @throws Exception se c'è un pareggio
      */
@@ -179,7 +168,6 @@ public class Partita {
 
     /**
      * Ritorna lo stato finale della partita.
-     *
      * @return una stringa con il report dello stato finale
      */
     public String getStatusFinale() {
@@ -200,7 +188,6 @@ public class Partita {
 
     /**
      * Esegue una mossa sul tavoliere.
-     *
      * @param coordIniziali Le coordinate iniziali della pedina.
      * @param coordFinali   Le coordinate finali della pedina.
      */
@@ -234,7 +221,6 @@ public class Partita {
 
     /**
      * Ritorna lo storico delle mosse effettuate.
-     * 
      * @return una lista di stringhe con le mosse effettuate.
      */
     public List<String> getStorico() {
@@ -247,7 +233,6 @@ public class Partita {
 
     /**
      * Verifica se il tavoliere è completamente riempito.
-     *
      * @return true se il tavoliere è pieno, false altrimenti
      */
     public boolean tavolierePieno() {
@@ -263,7 +248,6 @@ public class Partita {
 
     /**
      * Determina il vincitore della partita se il tavoliere è pieno.
-     *
      * @return una stringa con il report dello stato finale
      */
     public List<String> finePartitaSeTavolierePieno() {
@@ -276,7 +260,6 @@ public class Partita {
 
     /**
      * Genera il report finale quando il tavoliere è pieno e determina il vincitore.
-     *
      * @return una stringa con il report dello stato finale.
      */
     public final List<String> generaReportFinale() {

@@ -57,8 +57,7 @@ public final class App {
      */
     public static void main(final String[] args) {
         try {
-            //Tempo t = null;
-            Partita game = null;
+            Partita game = null; //Tempo t = null;
             Screen console = new Screen();
             String choice = "";
             List<String> richiestaDefault = List.of("\nInserire un comando:");
@@ -73,8 +72,7 @@ public final class App {
                     if (game != null) {
                         toPrint = game.tavoliere();
                     }
-                    // SWITCH DI SELEZIONE SU INPUT
-                    switch (choice.toLowerCase()) {
+                    switch (choice.toLowerCase())  { // SWITCH DI SELEZIONE SU INPUT
                         case "/gioca":
                                 boolean confermato = true;
                                 if (game != null) {
@@ -90,7 +88,7 @@ public final class App {
                                 }
                                 toPrint.addAll(game.tavoliere());
                             break;
-                        case "/vuoto":// OKAY
+                        case "/vuoto": // OKAY
                             toPrint = Tavoliere.vuoto();
                             aspettaInvio = true;
                             break;
@@ -152,8 +150,8 @@ public final class App {
                             break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
-                                // Gestione delle mosse inserite tramite notazione algebrica
-                                String[] parts = choice.split("-");
+                                
+                                String[] parts = choice.split("-"); // Gestione delle mosse inserite tramite notazione algebrica
                                 Coordinate coordIniziali = new Coordinate(parts[0]);
                                 Coordinate coordFinali = new Coordinate(parts[1]);
                                 try {
@@ -173,22 +171,19 @@ public final class App {
                                 wrongInput = true;
                                 aspettaInvio = true;
                             }
-                    }
-                    // FINE SWITCH
+                    } // FINE SWITCH
                 } else {
                     onStart = false;
                     Screen.clear();
                 }
-                // GESTIONE INTERFACCIA
-                // non toccare
+                // GESTIONE INTERFACCIA (non toccare)
                 if (!onExit) {
                     if (aspettaInvio) {
                         if (wrongInput) {
                             toPrint = List.of("\n Input non valido");
                             wrongInput = false;
                         }
-                        console.richiediInvio(toPrint);
-                        //post Invio
+                        console.richiediInvio(toPrint); //post Invio
                         Screen.clear();
                         aspettaInvio = false;
                         if (game == null) {
@@ -206,9 +201,7 @@ public final class App {
                     Screen.clear();
                 }
             }
-            // GESTIONE ERRORE CAUSA IDE
-            // Su netbeans non è possibile testare questo programma!
-        } catch (IOException ex) {
+        } catch (IOException ex) { // GESTIONE ERRORE CAUSA IDE (Su netbeans non è possibile testare questo programma!)
             System.out.println(ex.getMessage());
         }
     }

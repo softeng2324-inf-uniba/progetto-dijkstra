@@ -27,7 +27,6 @@ public class Duplicazione extends Mossa {
     }
     /**
     * Esegue una mossa su un tavoliere di gioco.
-    *
     * Questo metodo è finale e non può essere sovrascritto. Sposta la pedina di un giocatore dalla posizione
     * iniziale alla posizione finale sul tavoliere se la mossa è valida. Una mossa è considerata valida se
     * la casella iniziale contiene la pedina del giocatore e la casella finale è vuota. Se la mossa è valida,

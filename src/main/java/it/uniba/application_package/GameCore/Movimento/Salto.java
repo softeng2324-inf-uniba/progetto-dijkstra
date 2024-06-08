@@ -3,9 +3,9 @@ package it.uniba.application_package.GameCore.Movimento;
 import it.uniba.application_package.GameCore.Coordinate;
 import it.uniba.application_package.GameCore.Giocatore;
 import it.uniba.application_package.GameCore.Tavoliere;
+
 /**
  * classe salto che estende l'interfaccia mossa.
- *
  */
 public class Salto extends Mossa {
 
@@ -13,9 +13,9 @@ public class Salto extends Mossa {
      * Costruttore di una mossa di salto.
      *
      * @param inizioMossa Le coordinate iniziali della pedina.
-     * @param fineMossa   Le coordinate finali della pedina.
-     * @param tempoGioco  Il tipo di pedina da saltare.
-     * @param autore      Il giocatore che esegue la mossa.
+     * @param fineMossa Le coordinate finali della pedina.
+     * @param tempoGioco Il tipo di pedina da saltare.
+     * @param autore Il giocatore che esegue la mossa.
      */
     public Salto(final Coordinate inizioMossa,
             final Coordinate fineMossa,
@@ -28,14 +28,12 @@ public class Salto extends Mossa {
     }
     /**
     * Esegue una mossa su un tavoliere di gioco.
-    *
-     * Questa funzione sposta la pedina di un giocatore dalla posizione iniziale alla posizione finale
+    * Questa funzione sposta la pedina di un giocatore dalla posizione iniziale alla posizione finale
     * sul tavoliere se la mossa è valida. Una mossa è considerata valida se la casella iniziale contiene
     * la pedina del giocatore e la casella finale è vuota.
-    *
     * @param tavolo Il tavoliere di gioco su cui eseguire la mossa.
-     * @throws RuntimeException se la mossa non è valida, ovvero se la casella iniziale non contiene la pedina
-    *                          del giocatore o se la casella finale non è vuota.
+    * @throws RuntimeException se la mossa non è valida, ovvero se la casella iniziale non contiene la pedina
+    * del giocatore o se la casella finale non è vuota.
     */
     @Override
     public final void faiMossa(final Tavoliere tavolo) throws RuntimeException {
@@ -52,7 +50,6 @@ public class Salto extends Mossa {
 
     /**
      * Restituisce una rappresentazione testuale della mossa di salto.
-     * 
      * @return una stringa che descrive la mossa di salto.
      */
     @Override

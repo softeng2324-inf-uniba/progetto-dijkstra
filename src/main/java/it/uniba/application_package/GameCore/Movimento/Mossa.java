@@ -15,7 +15,6 @@ public abstract class Mossa {
 
     /**
      * Metodo astratto per effettuare un movimento generico.
-     *
      * @param tavolo il tavoliere su cui effettuare la mossa.
      */
     public abstract void faiMossa(Tavoliere tavolo) throws RuntimeException;
@@ -30,7 +29,6 @@ public abstract class Mossa {
 
     /**
      * Restituisce l'autore della mossa.
-     * 
      * @return l'autore della mossa.
      */
     public final Giocatore getAutore() {
@@ -39,7 +37,6 @@ public abstract class Mossa {
 
     /**
      * Imposta l'autore della mossa.
-     * 
      * @param autoreG il giocatore autore della mossa.
      */
     public final void setAutore(final Giocatore autoreG) {
@@ -50,7 +47,6 @@ public abstract class Mossa {
 
     /**
      * Restituisce la coordinata di inizio della mossa.
-     * 
      * @return La coordinata di inizio della mossa.
      */
     public final Coordinate getInizioMossa() {
@@ -59,7 +55,6 @@ public abstract class Mossa {
 
     /**
      * Imposta la coordinata di inizio mossa.
-     * 
      * @param mossaIniziale la coordinata di inizio mossa.
      */
     public final void setInizioMossa(final Coordinate mossaIniziale) {
@@ -70,7 +65,6 @@ public abstract class Mossa {
 
     /**
      * Restituisce la coordinata di fine mossa.
-     * 
      * @return la coordinata di fine mossa.
      */
     public final Coordinate getFineMossa() {
@@ -79,7 +73,6 @@ public abstract class Mossa {
 
     /**
      * Imposta la coordinata di fine mossa.
-     * 
      * @param mossaFine la coordinata di fine mossa.
     */
     public final void setFineMossa(final Coordinate mossaFine) {
@@ -90,7 +83,6 @@ public abstract class Mossa {
 
     /**
      * Restituisce il tempo di gioco.
-     * 
      * @return il tempo di gioco.
      */
     public final String getTempoGioco() {
@@ -99,7 +91,6 @@ public abstract class Mossa {
 
     /**
      * Imposta il tempo di gioco.
-     * 
      * @param giocoTempo
      */
     public final void setTempoGioco(final String giocoTempo) {
