@@ -49,4 +49,11 @@ public class Salto extends Mossa {
             throw new RuntimeException("Mossa non valida");
         }
     }
+
+    @Override
+    public String toString() {
+        String s = "";
+        s += this.getAutore().getNome();
+        return "Mossa eseguita da: "
+    }
 }

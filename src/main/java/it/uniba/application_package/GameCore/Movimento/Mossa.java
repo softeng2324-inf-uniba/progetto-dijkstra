@@ -20,6 +20,8 @@ public abstract class Mossa {
      */
     public abstract void faiMossa(Tavoliere tavolo) throws RuntimeException;
 
+    public abstract String toString();
+    
     // Metodi di accesso per 'autore'
     public final Giocatore getAutore() {
         return autore;
@@ -55,4 +57,6 @@ public abstract class Mossa {
     public final void setTempoGioco(final String giocoTempo) {
         this.tempoGioco = giocoTempo;
     }
+    
+    
 }

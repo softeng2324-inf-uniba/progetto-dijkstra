@@ -89,7 +89,9 @@ public class Coordinate {
      */
     @Override
     public String toString() {
-        return "(" + x + ", " + y + ")";
+        char col = (char) ('a' + x);
+        char row = (char) ('1' + y );
+        return "" + col + row;
     }
 
     /**
