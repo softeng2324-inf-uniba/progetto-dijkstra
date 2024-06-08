@@ -200,10 +200,10 @@ public class Partita {
      * @param coordFinali
      * @param g
      */
-    public void contagio(Tavoliere tavolo2, Coordinate coordFinali, Giocatore g) {
+    public void contagio(final Tavoliere tavolo2, final Coordinate coordFinali, final Giocatore g) {
         // mi posiziono all'angolo sup sinistro
-        int y = coordFinali.getY() - 1;// riga
-        int x = coordFinali.getX() - 1;// colonna
+        int y = coordFinali.getY() - 1; // riga
+        int x = coordFinali.getX() - 1; // colonna
         int rigaCorrente = y;
         int colonnaCorrente = x;
         final int lato = 3;
@@ -244,7 +244,7 @@ public class Partita {
      * @param colonnaCorrente
      * @param g
      */
-    private void cattura(Tavoliere tavolo2, int rigaCorrente, int colonnaCorrente, Giocatore g) {
+    private void cattura(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente, final Giocatore g) {
         Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
         tavolo2.posiziona(coordinataCorrente, g.getPedina());
         g.aumentaPedine();
@@ -258,8 +258,8 @@ public class Partita {
      */
     private Giocatore cercaVittima(Giocatore g) {
         int t = 0;
-        for(int i = 0; i < giocatori.length; i++) {
-            if(g != giocatori[i]) {
+        for (int i = 0; i < giocatori.length; i++) {
+            if (g != giocatori[i]) {
                 t = i;
                 break;
             }
@@ -274,12 +274,11 @@ public class Partita {
      * @param g
      * @return
      */
-    private boolean isCatturabile(Tavoliere tavolo2, int rigaCorrente, int colonnaCorrente, Giocatore g) {
+    private boolean isCatturabile(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente, final Giocatore g) {
 
         try {
             Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
-            if (tavolo2.getCasella(coordinataCorrente) != g.getPedina()
-                    && tavolo2.getCasella(coordinataCorrente) != ' ') {
+            if (tavolo2.getCasella(coordinataCorrente) != g.getPedina() && tavolo2.getCasella(coordinataCorrente) != ' ') {
                 return true;
             } else {
                 return false;
@@ -322,11 +321,12 @@ public class Partita {
      * @param giocatori2
      * @return
      */
-    private boolean pedineFinite(Giocatore[] giocatori2) {
+    private boolean pedineFinite(final Giocatore[] giocatori2) {
         boolean esito = false;
-        for(Giocatore g: giocatori2) {
-            if(g.getnumPedine() == 0) {
-                return esito = true;
+        for (Giocatore g: giocatori2) {
+            if (g.getnumPedine() == 0) {
+                esito = true;
+                return esito;
             }
         }
         return esito;
