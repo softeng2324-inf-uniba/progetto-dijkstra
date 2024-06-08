@@ -1,6 +1,5 @@
 package it.uniba.application_package.GameCore;
 
-import java.util.Iterator;
 
 /**
  * << Entity >>

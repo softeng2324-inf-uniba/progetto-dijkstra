@@ -244,7 +244,7 @@ public class Partita {
      * @param colonnaCorrente
      * @param g
      */
-    private void cattura(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente, final Giocatore g) {
+    private void cattura(final Tavoliere tavolo2,final int rigaCorrente,final int colonnaCorrente,final Giocatore g) {
         Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
         tavolo2.posiziona(coordinataCorrente, g.getPedina());
         g.aumentaPedine();
@@ -256,7 +256,7 @@ public class Partita {
      * @param g giocatore che mangia le pedine.
      * @return vittima
      */
-    private Giocatore cercaVittima(Giocatore g) {
+    private Giocatore cercaVittima(final Giocatore g) {
         int t = 0;
         for (int i = 0; i < giocatori.length; i++) {
             if (g != giocatori[i]) {
@@ -274,15 +274,14 @@ public class Partita {
      * @param g
      * @return
      */
-    private boolean isCatturabile(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente, final Giocatore g) {
+    private boolean isCatturabile(final Tavoliere tavolo2,final int rigaCorrente,final int colonnaCorrente,
+    final Giocatore g) {
 
         try {
             Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
-            if (tavolo2.getCasella(coordinataCorrente) != g.getPedina() && tavolo2.getCasella(coordinataCorrente) != ' ') {
-                return true;
-            } else {
-                return false;
-            }
+            return tavolo2.getCasella(coordinataCorrente) != g.getPedina()
+             && tavolo2.getCasella(coordinataCorrente) != ' ';
+            
         } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
             return false;
         }
