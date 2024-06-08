@@ -20,7 +20,7 @@ public class Partita {
     private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
-    private List <Mossa> storico;
+    private List<Mossa> storico;
 
     /**
      * Inizializza una nuova partita.
