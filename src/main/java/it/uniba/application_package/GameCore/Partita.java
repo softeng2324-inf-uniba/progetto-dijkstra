@@ -20,7 +20,6 @@ public class Partita {
     private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
-
     /**
      * Inizializza una nuova partita.
      *
@@ -35,7 +34,6 @@ public class Partita {
         // vuoto(),non è tavoliere()
         return p;
     }
-
     /**
      * Mostra il tempo trascorso dall'inizio della partita.
      *
@@ -44,7 +42,6 @@ public class Partita {
     public List<String> mostraTempo() {
         return this.timer.mostraTempo();
     }
-
     /**
      * Ritorna il giocatore con un determinato indice.
      *
@@ -54,7 +51,6 @@ public class Partita {
     public Giocatore getGiocatore(final int indice) {
         return this.giocatori[indice];
     }
-
     /**
      * Ritorna l'indice del vincitore.
      *
@@ -63,17 +59,14 @@ public class Partita {
     public int getIndexVincitore() {
         return this.indexVincitore;
     }
-
     /**
      * Ritorna l'indice del perdente.
      *
      * @return l'indice del perdente
      */
-
     public int getIndexPerdente() {
         return this.indexPerdente;
     }
-
     /**
      * Costruttore per inizializzare una partita.
      */
@@ -83,7 +76,6 @@ public class Partita {
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();
     }
-
     /**
      * Decreta il vincitore in base a quale giocatore decide di abbandonare.
      *
@@ -115,7 +107,6 @@ public class Partita {
         List<String> output = tavolo.qualiMosse(g.getPedina());
         return output;
     }
-
     /**
      * Ritorna la rappresentazione del tavoliere.
      *
@@ -131,7 +122,6 @@ public class Partita {
         output.addAll(this.tavolo.mostraTavoliere());
         return output;
     }
-
     /**
      * Verifica se la partita è finita.
      *
@@ -140,7 +130,6 @@ public class Partita {
     private boolean isFinita() {
         return this.finita;
     }
-
     /**
      * Ritorna il numero di pedine di un giocatore.
      *
@@ -203,23 +192,14 @@ public class Partita {
      * @param coordFinali   Le coordinate finali della pedina.
      */
     public void eseguiMossa(final Coordinate coordIniziali, final Coordinate coordFinali)
-            throws IllegalArgumentException, IllegalAccessError {
+    throws IllegalArgumentException, IllegalAccessError{
         int distance = (int) Coordinate.calcolaDistanza(coordIniziali, coordFinali);
         Giocatore g = getGiocatore(turno);
-        Mossa m;
-        switch (distance) {
-            case 1:
-                m = new Duplicazione(coordIniziali, coordFinali, timer.toString(), g);
-                break;
-
-            case 2:
-                m = new Salto(coordIniziali, coordFinali, timer.toString(), g);
-                break;
-
-            default:
-                throw new IllegalArgumentException("Coordinate non valide");
-        }
-
+        Mossa m = switch (distance) {
+            case 1 -> new Duplicazione(coordIniziali, coordFinali, timer.toString(), g);
+            case 2 -> new Salto(coordIniziali, coordFinali, timer.toString(), g);
+            default -> throw new IllegalArgumentException("Coordinate non valide");
+        };
         try {
             m.faiMossa(tavolo);
             turno = (turno + 1) % 2;

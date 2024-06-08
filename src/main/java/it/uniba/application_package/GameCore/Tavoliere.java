@@ -109,28 +109,15 @@ public class Tavoliere {
         this.tavolo[0][MAX_COLONNE - 1] = Giocatore.P_BIANCA;
         this.tavolo[MAX_RIGHE - 1][0] = Giocatore.P_BIANCA;
     }
-
     /**
      * Metodo per leggere una certa posizione sul tavoliere.
      *
      * @param c Coppia di coordinate(x,y) in cui cercare.
      * @return ciò che sta in quella posizione sul tavoliere.
      */
-    public char getCasella(final Coordinate c) {
+    public char getCasella(final Coordinate c){
         return tavolo[c.getY()][c.getX()];
     }
-
-    /**
-     * ritorna una posizione del tavoliere in base alle righe e colonne.
-     *
-     * @param riga
-     * @param colonna
-     * @return una posizione del tavoliere.
-     */
-    public char getPosizione(final int riga, final int colonna) {
-        return tavolo[riga][colonna];
-    }
-
     /**
      * Metodo per posizionare una pedina in una certa posizione sul tavoliere.
      *
