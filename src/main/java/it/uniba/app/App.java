@@ -18,7 +18,6 @@ public final class App {
     // Costruttore privato per impedire l'istanza
     private App() {
     }
-
     /**
      * Mostra l'elenco dei comandi disponibili.
      * @return lista di comandi di aiuto.
@@ -34,9 +33,10 @@ public final class App {
         menu.add("| /esci |  - Chiudi il gioco");
         menu.add("| /help |  - Mostra questa guida");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
+        menu.add("| /storico |  - Mostra lo storico delle mosse ");
+
         return menu;
     }
-
     /**
      * Chiede conferma per uscire dal gioco.
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
@@ -49,14 +49,12 @@ public final class App {
         boolean choice = c.chiediConferma(message);
         return choice;
     }
-
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
      * @param args gli argomenti della riga di comando.
      */
     public static void main(final String[] args) {
         try {
-            // Tempo t = null;
             Partita game = null;
             Screen console = new Screen();
             String choice = "";
@@ -93,7 +91,7 @@ public final class App {
                             toPrint = Tavoliere.vuoto();
                             aspettaInvio = true;
                             break;
-                        case "/tavoliere"://
+                        case "/tavoliere":
                             if (game != null) {
                                 toPrint = game.tavoliere();
                             } else {
@@ -141,9 +139,15 @@ public final class App {
                                 onExit = true;
                             }
                             break;
+                            case "/storico":
+                            if (game != null) {
+                                toPrint = game.getStorico();
+                            } else {
+                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                            }
+                            aspettaInvio = true;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
-                                // Gestione delle mosse inserite tramite notazione algebrica
                                 String[] parts = choice.split("-");
                                 Coordinate coordIniziali = new Coordinate(parts[0]);
                                 Coordinate coordFinali = new Coordinate(parts[1]);
@@ -165,13 +169,10 @@ public final class App {
                                 aspettaInvio = true;
                             }
                     }
-                    // FINE SWITCH
                 } else {
                     onStart = false;
                     Screen.clear();
                 }
-                // GESTIONE INTERFACCIA
-                // non toccare
                 if (!onExit) {
                     if (aspettaInvio) {
                         if (wrongInput) {
@@ -197,8 +198,7 @@ public final class App {
                     Screen.clear();
                 }
             }
-            // GESTIONE ERRORE CAUSA IDE
-            // Su netbeans non è possibile testare questo programma!
+            // GESTIONE ERRORE CAUSA IDE Su netbeans non è possibile testare questo programma!
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }

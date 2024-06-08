@@ -50,5 +50,19 @@ public class Duplicazione extends Mossa {
             throw new RuntimeException("Mossa non valida");
         }
     }
-
+    /**
+     * Restituisce una rappresentazione testuale della mossa di duplicazione.
+     * @return una stringa che descrive la mossa di duplicazione.
+     */
+    @Override
+    public String toString() {
+        String s = "DUPLICAZIONE da ";
+        s += this.getInizioMossa().toString();
+        s += " a ";
+        s += this.getFineMossa().toString();
+        s += " fatto da ";
+        s += this.getAutore().getNome();
+        s += " (" + this.getTempoGioco() + " )";
+        return s;
+    }
 }

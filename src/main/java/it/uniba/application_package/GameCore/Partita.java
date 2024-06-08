@@ -20,6 +20,7 @@ public class Partita {
     private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
+    private List<Mossa> storico;
 
     /**
      * Inizializza una nuova partita.
@@ -76,6 +77,7 @@ public class Partita {
         finita = false;
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();
+        storico = new ArrayList<Mossa>();
     }
     /**
      * Decreta il vincitore in base a quale giocatore decide di abbandonare.
@@ -187,6 +189,7 @@ public class Partita {
 
         try {
             m.faiMossa(tavolo);
+            storico.add(m);
             contagio(tavolo, coordFinali, g);
             turno = (turno + 1) % 2;
         } catch (RuntimeException e) {
@@ -353,5 +356,16 @@ public class Partita {
         report.add("Punti Nero: " + giocatori[0].getnumPedine());
         report.add("Punti Bianco: " + giocatori[1].getnumPedine());
         return report;
+    }
+    /**
+     * Restituisce lo storico delle mosse effettuate.
+     * @return una lista di stringhe con le mosse effettuate
+     */
+    public List<String> getStorico() {
+        List<String> output = new ArrayList<>();
+        for (Mossa mossa : storico) {
+            output.add(mossa.toString());
+        }
+        return output;
     }
 }
