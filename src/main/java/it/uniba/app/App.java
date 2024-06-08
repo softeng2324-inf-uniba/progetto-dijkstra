@@ -70,7 +70,6 @@ public final class App {
                     if (game != null) {
                         toPrint = game.tavoliere();
                     }
-                    // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
                             boolean confermato = true;
@@ -181,7 +180,6 @@ public final class App {
                             wrongInput = false;
                         }
                         console.richiediInvio(toPrint);
-                        // post Invio
                         Screen.clear();
                         aspettaInvio = false;
                         if (game == null) {
