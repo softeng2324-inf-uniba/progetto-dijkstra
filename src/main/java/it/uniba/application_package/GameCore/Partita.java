@@ -244,7 +244,8 @@ public class Partita {
      * @param colonnaCorrente
      * @param g
      */
-    private void cattura(final Tavoliere tavolo2,final int rigaCorrente,final int colonnaCorrente,final Giocatore g) {
+    private void cattura(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente,
+     final Giocatore g) {
         Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
         tavolo2.posiziona(coordinataCorrente, g.getPedina());
         g.aumentaPedine();
@@ -281,7 +282,6 @@ public class Partita {
             Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
             return tavolo2.getCasella(coordinataCorrente) != g.getPedina()
              && tavolo2.getCasella(coordinataCorrente) != ' ';
-            
         } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
             return false;
         }
