@@ -20,7 +20,7 @@ public class Partita {
     private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
-    private List <Mossa> storico;
+    private List<Mossa> storico;
 
     /**
      * Inizializza una nuova partita.
@@ -231,7 +231,12 @@ public class Partita {
         }
 
     }
-    
+
+    /**
+     * Ritorna lo storico delle mosse effettuate.
+     * 
+     * @return una lista di stringhe con le mosse effettuate.
+     */
     public List<String> getStorico() {
         List<String> output = new ArrayList<>();
         for (Mossa mossa : storico) {

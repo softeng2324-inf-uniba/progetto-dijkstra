@@ -90,7 +90,7 @@ public class Coordinate {
     @Override
     public String toString() {
         char col = (char) ('a' + x);
-        char row = (char) ('1' + y );
+        char row = (char) ('1' + y);
         return "" + col + row;
     }
 

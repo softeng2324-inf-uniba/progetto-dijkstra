@@ -148,7 +148,7 @@ public final class App {
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
-                            aspettaInvio = true;   
+                            aspettaInvio = true;
                             break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {

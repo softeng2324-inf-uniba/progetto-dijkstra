@@ -50,6 +50,11 @@ public class Salto extends Mossa {
         }
     }
 
+    /**
+     * Restituisce una rappresentazione testuale della mossa di salto.
+     * 
+     * @return una stringa che descrive la mossa di salto.
+     */
     @Override
     public String toString() {
         String s = "SALTO da ";
