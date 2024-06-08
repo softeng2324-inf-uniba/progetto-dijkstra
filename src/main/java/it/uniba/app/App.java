@@ -70,7 +70,6 @@ public final class App {
                     if (game != null) {
                         toPrint = game.tavoliere();
                     }
-                    // SWITCH DI SELEZIONE SU INPUT
                     switch (choice.toLowerCase()) {
                         case "/gioca":
                             boolean confermato = true;
@@ -146,6 +145,7 @@ public final class App {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
                             aspettaInvio = true;
+                            break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
                                 String[] parts = choice.split("-");
@@ -180,7 +180,6 @@ public final class App {
                             wrongInput = false;
                         }
                         console.richiediInvio(toPrint);
-                        // post Invio
                         Screen.clear();
                         aspettaInvio = false;
                         if (game == null) {
