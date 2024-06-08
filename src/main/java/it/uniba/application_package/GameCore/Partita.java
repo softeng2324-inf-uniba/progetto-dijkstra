@@ -20,6 +20,7 @@ public class Partita {
     private int indexPerdente;
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
+    private List <Mossa> storico;
 
     /**
      * Inizializza una nuova partita.
@@ -82,6 +83,7 @@ public class Partita {
         finita = false;
         giocatori = new Giocatore[2];
         tavolo = new Tavoliere();
+        storico = new ArrayList<Mossa>();
     }
 
     /**
@@ -222,11 +224,20 @@ public class Partita {
 
         try {
             m.faiMossa(tavolo);
+            storico.add(m);
             turno = (turno + 1) % 2;
         } catch (RuntimeException e) {
             throw new IllegalAccessError("Mossa non valida");
         }
 
+    }
+    
+    public List<String> getStorico() {
+        List<String> output = new ArrayList<>();
+        for (Mossa mossa : storico) {
+            output.add(mossa.toString());
+        }
+        return output;
     }
 
     /**

@@ -52,8 +52,13 @@ public class Salto extends Mossa {
 
     @Override
     public String toString() {
-        String s = "";
+        String s = "SALTO da ";
+        s += this.getInizioMossa().toString();
+        s += " a ";
+        s += this.getFineMossa().toString();
+        s += " fatto da ";
         s += this.getAutore().getNome();
-        return "Mossa eseguita da: "
+        s += " (" + this.getTempoGioco() + " )";
+        return s;
     }
 }

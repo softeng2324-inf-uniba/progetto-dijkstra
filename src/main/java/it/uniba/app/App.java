@@ -34,6 +34,7 @@ public final class App {
         menu.add("| /esci |  - Chiudi il gioco");
         menu.add("| /help |  - Mostra questa guida");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
+        menu.add("| /storico |  - Mostra lo storico delle mosse ");
         return menu;
     }
 
@@ -140,6 +141,14 @@ public final class App {
                             if (exit(console)) {
                                 onExit = true;
                             }
+                            break;
+                        case "/storico":
+                            if (game != null) {
+                                toPrint = game.getStorico();
+                            } else {
+                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                            }
+                            aspettaInvio = true;   
                             break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
