@@ -49,4 +49,19 @@ public class Salto extends Mossa {
             throw new RuntimeException("Mossa non valida");
         }
     }
+    /**
+     * Restituisce una rappresentazione testuale della mossa di salto.
+     * @return una stringa che descrive la mossa di salto.
+     */
+    @Override
+    public String toString() {
+        String s = "SALTO da ";
+        s += this.getInizioMossa().toString();
+        s += " a ";
+        s += this.getFineMossa().toString();
+        s += " fatto da ";
+        s += this.getAutore().getNome();
+        s += " (" + this.getTempoGioco() + " )";
+        return s;
+    }
 }
