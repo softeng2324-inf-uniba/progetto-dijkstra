@@ -275,7 +275,7 @@ public class Partita {
      * @param g
      * @return
      */
-    private boolean isCatturabile(final Tavoliere tavolo2,final int rigaCorrente,final int colonnaCorrente,
+    private boolean isCatturabile(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente,
     final Giocatore g) {
 
         try {
