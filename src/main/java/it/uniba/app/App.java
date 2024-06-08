@@ -150,8 +150,7 @@ public final class App {
                             break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
-                                
-                                String[] parts = choice.split("-"); // Gestione delle mosse inserite tramite notazione algebrica
+                                String[] parts = choice.split("-");
                                 Coordinate coordIniziali = new Coordinate(parts[0]);
                                 Coordinate coordFinali = new Coordinate(parts[1]);
                                 try {

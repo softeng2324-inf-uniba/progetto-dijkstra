@@ -24,7 +24,6 @@ public abstract class Mossa {
      * @return una stringa rappresentante la mossa.
      */
     public abstract String toString();
-    
     // Metodi di accesso per 'autore'
 
     /**
@@ -96,5 +95,4 @@ public abstract class Mossa {
     public final void setTempoGioco(final String giocoTempo) {
         this.tempoGioco = giocoTempo;
     }
-    
 }

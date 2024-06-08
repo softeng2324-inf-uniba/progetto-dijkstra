@@ -30,8 +30,8 @@ public class Duplicazione extends Mossa {
     * Questo metodo è finale e non può essere sovrascritto. Sposta la pedina di un giocatore dalla posizione
     * iniziale alla posizione finale sul tavoliere se la mossa è valida. Una mossa è considerata valida se
     * la casella iniziale contiene la pedina del giocatore e la casella finale è vuota. Se la mossa è valida,
-     * la pedina viene spostata e il conteggio delle pedine del giocatore viene aumentato.
-     *
+    * la pedina viene spostata e il conteggio delle pedine del giocatore viene aumentato.
+    *
     * @param tavolo Il tavoliere di gioco su cui eseguire la mossa.
     * @throws RuntimeException se la mossa non è valida, ovvero se la casella iniziale non contiene la pedina
     *                          del giocatore o se la casella finale non è vuota.
@@ -52,7 +52,6 @@ public class Duplicazione extends Mossa {
 
     /**
      * Restituisce una rappresentazione testuale della mossa di duplicazione.
-     * 
      * @return una stringa che descrive la mossa di duplicazione.
      */
     @Override
