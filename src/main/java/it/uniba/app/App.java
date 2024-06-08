@@ -146,6 +146,7 @@ public final class App {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
                             aspettaInvio = true;
+                            break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
                                 String[] parts = choice.split("-");
