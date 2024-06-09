@@ -189,10 +189,18 @@ public final class App {
                         }
                     }
                     Screen.printLines(toPrint);
-                    try {
+                    if (game != null && game.mosseDisponibili()) {
+                        toPrint = List.of("Non hai mosse disponibili, il turno passa all'avversario.");
+                        console.richiediInvio(toPrint);
+                        aspettaInvio = false;
+                        Screen.printLines(game.tavoliere());
                         choice = console.input(richiestaDefault);
-                    } catch (IOException ex) {
-                        choice = "";
+                    } else {
+                        try {
+                            choice = console.input(richiestaDefault);
+                        } catch (IOException ex) {
+                            choice = "";
+                        }
                     }
                     Screen.clear();
                 }
@@ -203,3 +211,4 @@ public final class App {
         }
     }
 }
+

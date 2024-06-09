@@ -110,6 +110,32 @@ public class Partita {
         return output;
     }
     /**
+ * Controlla se ci sono mosse disponibili per il giocatore corrente.
+ * Questo metodo esamina il tabellone di gioco generato dal metodo {@code qualiMosse}
+ * per verificare se ci sono mosse disponibili indicate dai codici colore.
+ * Se non ci sono mosse disponibili, il turno viene cambiato al prossimo giocatore.
+ * @return {@code true} se non ci sono mosse disponibili e il turno viene cambiato,
+ *         {@code false} se ci sono mosse disponibili per il giocatore corrente.
+ */
+public final boolean mosseDisponibili() {
+    List<String> tab = qualiMosse();
+    boolean moveFound = false;
+    for (String line : tab) {
+        if (line.contains(Tavoliere.ANSI_RED)
+        || line.contains(Tavoliere.ANSI_YELLOW)
+        || line.contains(Tavoliere.ANSI_PURPLE)) {
+            moveFound = true;
+            break;
+        }
+    }
+    if (!moveFound) {
+        turno = (turno + 1) % 2;
+        return true;
+    } else {
+        return false;
+    }
+}
+    /**
      * Ritorna la rappresentazione del tavoliere.
      *
      * @return una lista di stringhe che rappresenta il tavoliere
