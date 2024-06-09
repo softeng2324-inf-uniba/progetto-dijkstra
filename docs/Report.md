@@ -90,14 +90,14 @@ I requisiti funzionali delineano le funzionalità specifiche che il sistema deve
   - La casella di arrivo deve essere libera e non deve essere adiacente alla casella originaria.
   - La casella saltata può anche essere occupata da una propria pedina o da una pedina avversaria.
 
-*-[**RF10**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/45): Il sistema deve permette al giocatore di catturare una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedina avversarie adiacenti alla casella di arrivo, sia per la mossa di espansione che di spostamento, qzeste vengono catturate cambiando di colore.*
+*-[**RF10**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/45): Il sistema deve permette al giocatore di catturare una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedina avversarie adiacenti alla casella di arrivo, sia per la mossa di espansione che di spostamento, queste vengono catturate cambiando di colore.*
 
 *-[**RF11**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/46):Il sistema al comando /mosse mostra la storia delle mosse con notazione algebrica, ad esempio:*
    1. a1-a2(N); 2. g7-g6(B;)
 
 *-[**RF12**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/47): Il sistema fa passare il turno per impossibilità di movimento. In particolare se il giocatore non può muovere nessuna pedina del proprio colore, l'app avvisa che il turno passa all'altro colore.*
 
-*-[**RF13**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/48): Il sistema fa visualizzare alla dine della partita il vincitore con i propri punti. In particolare se nessuna pedina può essere mossa perchè le casella del tavoliere sono state tutte riempite, allora l'app dichiare il vincitore, bianco o nero, e riporta i punti del Bianco e Nero contando le rispettive pedne.
+*-[**RF13**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/48): Il sistema fa visualizzare alla fine della partita il vincitore con i propri punti. In particolare se nessuna pedina può essere mossa perchè le casella del tavoliere sono state tutte riempite, allora l'app dichiare il vincitore, bianco o nero, e riporta i punti del Bianco e Nero contando le rispettive pedine.
 Poi il sistema si predispone a ricevere nuovi comandi.*
 
 *-[**RF14**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/49):Il sistema al comando /tempo mostra il tempo trascorso dall'inizio partita nel formato ore:minuti:secondi.*
