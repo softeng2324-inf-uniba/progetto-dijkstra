@@ -4,10 +4,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.uniba.application_package.Partita;
-import it.uniba.application_package.Screen;
-import it.uniba.application_package.Tavoliere;
-import it.uniba.application_package.TipoMossa;
+import it.uniba.application_package.GameCore.Coordinate;
+import it.uniba.application_package.GameCore.Partita;
+import it.uniba.application_package.GameCore.Tavoliere;
+import it.uniba.application_package.utils.Screen;
 
 /**
  * << Control >>.
@@ -18,7 +18,6 @@ public final class App {
     // Costruttore privato per impedire l'istanza
     private App() {
     }
-
     /**
      * Mostra l'elenco dei comandi disponibili.
      * @return lista di comandi di aiuto.
@@ -34,9 +33,10 @@ public final class App {
         menu.add("| /esci |  - Chiudi il gioco");
         menu.add("| /help |  - Mostra questa guida");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
+        menu.add("| /storico |  - Mostra lo storico delle mosse ");
+
         return menu;
     }
-
     /**
      * Chiede conferma per uscire dal gioco.
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
@@ -49,41 +49,48 @@ public final class App {
         boolean choice = c.chiediConferma(message);
         return choice;
     }
-
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
      * @param args gli argomenti della riga di comando.
      */
     public static void main(final String[] args) {
         try {
-            //Tempo t = null;
             Partita game = null;
             Screen console = new Screen();
             String choice = "";
-
             List<String> richiestaDefault = List.of("\nInserire un comando:");
-            List<String> toPrint = List.of("Digita '/help' per vedere i comandi disponibili.");
-
+            List<String> toPrint = new ArrayList<String>();
+            toPrint.add("Digita '/help' per vedere i comandi disponibili.");
             boolean onExit = false;
             boolean onStart = true;
             boolean aspettaInvio = false;
             boolean wrongInput = false;
-
             while (!onExit) {
                 if (!onStart) {
-
-                    // SWITCH DI SELEZIONE SU INPUT
+                    if (game != null) {
+                        toPrint = game.tavoliere();
+                    }
                     switch (choice.toLowerCase()) {
                         case "/gioca":
-                            game = Partita.gioca();
-                            toPrint = new ArrayList<String>();
-                            toPrint.add("Partita avviata, con successo.\n Comincia il nero.\n");
+                            boolean confermato = true;
+                            if (game != null) {
+                                toPrint.clear();
+                                toPrint.add("Hai già una partità avviata.");
+                                toPrint.add("se continui questa verrà cancellata e ne inizierai una nuova.");
+                                confermato = console.chiediConferma(toPrint);
+                            }
+                            toPrint.clear();
+                            if (confermato) {
+                                game = Partita.gioca();
+                                toPrint.add("Partita avviata, con successo.");
+                            }
                             toPrint.addAll(game.tavoliere());
                             break;
                         case "/vuoto":// OKAY
                             toPrint = Tavoliere.vuoto();
+                            aspettaInvio = true;
                             break;
-                        case "/tavoliere"://
+                        case "/tavoliere":
                             if (game != null) {
                                 toPrint = game.tavoliere();
                             } else {
@@ -91,7 +98,7 @@ public final class App {
                             }
                             aspettaInvio = true;
                             break;
-                            case "/tempo":
+                        case "/tempo":
                             if (game != null) {
                                 toPrint = game.mostraTempo();
                             } else {
@@ -121,54 +128,51 @@ public final class App {
                         case "/help":
                         case "--help":
                         case "-h":
-                            toPrint = App.displayHelp();
+                            toPrint = displayHelp();
+                            if (game != null) {
+                                aspettaInvio = true;
+                            }
                             break;
                         case "/esci":
                             if (exit(console)) {
                                 onExit = true;
                             }
                             break;
+                            case "/storico":
+                            if (game != null) {
+                                toPrint = game.getStorico();
+                            } else {
+                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                            }
+                            aspettaInvio = true;
+                            break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
-                                // Gestione delle mosse inserite tramite notazione algebrica
                                 String[] parts = choice.split("-");
-                                Tavoliere.Coordinate coordIniziali = Tavoliere.parseCoordinate(parts[0]);
-                                Tavoliere.Coordinate coordFinali = Tavoliere.parseCoordinate(parts[1]);
-                                // Determina il tipo di mossa (duplicazione o salto)
-                                TipoMossa tipoMossa;
-                                int dx = Math.abs(coordIniziali.getX() - coordFinali.getX());
-                                int dy = Math.abs(coordIniziali.getY() - coordFinali.getY());
-                                if (dx <= 1 && dy <= 1) {
-                                    tipoMossa = TipoMossa.DUPLICAZIONE;
-                                } else if (dx <= 2 && dy <= 2) {
-                                    tipoMossa = TipoMossa.SALTO;
-                                } else {
-                                    toPrint = List.of("Mossa non valida.Le mosse devono essere adiacenti.");
-                                    aspettaInvio = true;
-                                    break;
-                                }
-                                boolean mossaValida = game.eseguiMossaDuplicazione(coordIniziali,
-                                coordFinali, tipoMossa);
-                                if (mossaValida) {
+                                Coordinate coordIniziali = new Coordinate(parts[0]);
+                                Coordinate coordFinali = new Coordinate(parts[1]);
+                                try {
+                                    game.eseguiMossa(coordIniziali, coordFinali);
                                     toPrint = game.tavoliere();
-                                } else {
-                                    toPrint = List.of("Mossa non valida. Riprova.");
+                                    List<String> reportFinale = game.finePartitaSeTavolierePieno();
+                                    if (!reportFinale.isEmpty()) {
+                                        Screen.mostraReportFinale(reportFinale);
+                                        game = null;
+                                        aspettaInvio = true;
+                                    }
+                                } catch (Throwable e) {
+                                    toPrint = List.of(e.getMessage());
+                                    aspettaInvio = true;
                                 }
                             } else {
                                 wrongInput = true;
                                 aspettaInvio = true;
                             }
-                            break;
                     }
-                    // FINE SWITCH
-
                 } else {
                     onStart = false;
                     Screen.clear();
                 }
-
-                // GESTIONE INTERFACCIA
-                // non toccare
                 if (!onExit) {
                     if (aspettaInvio) {
                         if (wrongInput) {
@@ -178,21 +182,22 @@ public final class App {
                         console.richiediInvio(toPrint);
                         Screen.clear();
                         aspettaInvio = false;
-                        toPrint = displayHelp();
+                        if (game == null) {
+                            toPrint = displayHelp();
+                        } else {
+                            toPrint = game.tavoliere();
+                        }
                     }
-
                     Screen.printLines(toPrint);
                     try {
                         choice = console.input(richiestaDefault);
                     } catch (IOException ex) {
                         choice = "";
                     }
-
                     Screen.clear();
                 }
             }
-            // GESTIONE ERRORE CAUSA IDE
-            // Su netbeans non è possibile testare questo programma!
+            // GESTIONE ERRORE CAUSA IDE Su netbeans non è possibile testare questo programma!
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
