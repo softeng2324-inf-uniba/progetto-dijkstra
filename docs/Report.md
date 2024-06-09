@@ -8,8 +8,8 @@
 - [3. Requisiti specifici](#3-requisiti-specifici)
   - [3.1 Requisiti Funzionali](#31-requisiti-funzionali)
   - [3.2 Requisiti non Funzionali](#32-requisiti-non-funzionali)
-  - - [5. OO Design](#5-oo-design)
-  - [5.1 Diagramma delle classi e di sequenza](#51-diagramma-delle-classi-e-di-sequenza)
+  - [5. OO Design](#5-oo-design)
+    - [5.1 Diagramma delle classi e di sequenza](#51-diagramma-delle-classi-e-di-sequenza)
 - [7. Manuale utente](#7-manuale-utente)
 - [8. Processo di sviluppo e organizzazione del lavoro](#8-processo-di-sviluppo-e-organizzazione-del-lavoro)
   - [8.1 Introduzione al processo di sviluppo](#81-introduzione-al-processo-di-sviluppo)
@@ -82,6 +82,43 @@ I requisiti funzionali delineano le funzionalità specifiche che il sistema deve
 *-[**RF6**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/20): Il sistema al comando /abbandona chiede conferma, se la conferma è positiva, il sistema o l’app comunica che il bianco o il nero ha vinto per abbandono e dichiara per x a 0 dove x è il numero di pedine rimaste all’avversario. Se la conferma è invece negativa, allora l’app o il sistema si predispone a ricevere nuovi tentativi o comandi.* 
 
 *-[**RF7**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/21): Il sistema al comando /esci chiede conferma, se la conferma è positiva, l’app o il sistema si chiude, restituendo il controllo al sistema operativo. Se la conferma è negativa, l’app si predispone a ricevere nuovi tentativi o comandi.*
+
+*-[**RF8**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/43): Il sistema permette al giocatore di giocare una nuova pedina in una casella adiacente a una propria pedina. In particolare a partita in corso, l'applicazione deve accettare che il giocatore di turno giochi sul tavoliere una nuova pedina , bianca o nera, in una casella adiacente sia in senso ortogonale che in diagonale, ad un'altra in cui vi sia già una propria pedina, utilizzando una notazione algebrica del tipo: **a1-a2**, dove a1 è la casella di partenza e a2 è la casellla adicente.*
+
+*-[**RF9**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/44): Il sistema permette al giocatore di spostare una propria pedina saltando una casella adiacente. In particolare a partita in corso il gioco deve accettare che il giocatore di turno sposti sul tavoliere una propria pedina, con il saltto di una casella adiacente, utilizzando una notazione algebrica del tipo: **a1-a3**, dove a1 è la casella di partenza e a3 è la casella di arrivo.*
+
+  - La casella di arrivo deve essere libera e non deve essere adiacente alla casella originaria.
+  - La casella saltata può anche essere occupata da una propria pedina o da una pedina avversaria.
+
+*-[**RF10**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/45): Il sistema deve permette al giocatore di catturare una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedina avversarie adiacenti alla casella di arrivo, sia per la mossa di espansione che di spostamento, qzeste vengono catturate cambiando di colore.*
+
+*-[**RF11**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/46):Il sistema al comando /mosse mostra la storia delle mosse con notazione algebrica, ad esempio:*
+   1. a1-a2(N); 2. g7-g6(B;)
+
+*-[**RF12**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/47): Il sistema fa passare il turno per impossibilità di movimento. In particolare se il giocatore non può muovere nessuna pedina del proprio colore, l'app avvisa che il turno passa all'altro colore.*
+
+*-[**RF13**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/48): Il sistema fa visualizzare alla dine della partita il vincitore con i propri punti. In particolare se nessuna pedina può essere mossa perchè le casella del tavoliere sono state tutte riempite, allora l'app dichiare il vincitore, bianco o nero, e riporta i punti del Bianco e Nero contando le rispettive pedne.
+Poi il sistema si predispone a ricevere nuovi comandi.*
+
+*-[**RF14**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/49):Il sistema al comando /tempo mostra il tempo trascorso dall'inizio partita nel formato ore:minuti:secondi.*
+
+*-[**RF15**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/50): Il sistema al comando /blocca xn, dove `xn`sono le coordinate di una casella, la casella xn non è accessibile per le pedine ed è mostrata sul tavoliere con uno sfondo grigio.*
+
+Non è possibile bloccare:
+  - le caselle di partenza del gioco
+  - tutte le caselle adiacenti a una casella di partenzaa del gioco, rendendo impossibile la mossa di espansione di una pedina a inizio gioco.
+  - tutte le casella a distanza 2 da una casella di partenza del gioco, rendendo impossibile la mossa di salto di una pedina a inizio gioco.
+
+  Non È possibile bloccare più di 9 caselle.
+
+
+
+
+
+
+
+
+
 
 ## 3.2 Requisiti non Funzionali
 
