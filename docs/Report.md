@@ -8,7 +8,10 @@
 - [3. Requisiti specifici](#3-requisiti-specifici)
   - [3.1 Requisiti Funzionali](#31-requisiti-funzionali)
   - [3.2 Requisiti non Funzionali](#32-requisiti-non-funzionali)
-- [4. System Design](#4-System-Design)
+- [4. System Design](#4-system-design)
+  - [4.1 Diagramma dei Package](#41-diagramma-dei-package)
+  - [4.2 Architettura dell'applicazione](#42-architettura-dellapplicazione)
+  - [4.3 Commenti sulle decisioni prese](#43-commenti-sulle-decisioni-prese)
 - [5. OO Design](#5-oo-design)
   - [5.1 Diagramma delle classi e di sequenza](#51-diagramma-delle-classi-e-di-sequenza)
 - [7. Manuale utente](#7-manuale-utente)
@@ -176,7 +179,11 @@ Il package boundary include:
 
 - **Screen**: Gestisce l'interfaccia con l'utente, ricevendo comandi e mostrando i risultati delle operazioni.
 Questa struttura organizza le classi in base alle loro responsabilità e ruoli nel sistema, facilitando la manutenzione e l'espansione del software.
-  
+## 4.3 Commenti sulle decisioni prese
+Il team di sviluppo ha optato per il pattern architteturale ECB (Entity-Contrl-Boundary) per la sua semplicità ed efficacia. Questo pattern è stato scelto principalmente per due motivi
+  1. Separazione delle Responsabilitá: ECB suddivide le classi in base alle loro specifiche responsabilità, garantendo una chiara distinzione tra entità, logica di controllo e interfacce utente. Questo approccio è in linea con i principi della programmazione orientata agli oggetti (OO Deign), favorendo una progettazione pulita e coerente.
+  2. Manutenibilità e Testabilità: La modularitá delle componenti che caratterizza il pattern ECB rende il codice più facile da mantenere e testare. La separazione delle preoccupazioni permette di isolare e verificare singolarmente ogni parte del sistema, migliorando l'affidabilitá e la qualità del software sviluppato.
+
 # 5. OO Design 
 
 ## 5.1 Diagramma delle classi e di sequenza
