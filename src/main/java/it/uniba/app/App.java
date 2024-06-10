@@ -18,6 +18,7 @@ public final class App {
     // Costruttore privato per impedire l'istanza
     private App() {
     }
+
     /**
      * Mostra l'elenco dei comandi disponibili.
      * @return lista di comandi di aiuto.
@@ -34,9 +35,9 @@ public final class App {
         menu.add("| /help |  - Mostra questa guida");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
         menu.add("| /storico |  - Mostra lo storico delle mosse ");
-
         return menu;
     }
+
     /**
      * Chiede conferma per uscire dal gioco.
      * @param c l'oggetto Screen utilizzato per interagire con l'utente.
@@ -49,6 +50,7 @@ public final class App {
         boolean choice = c.chiediConferma(message);
         return choice;
     }
+
     /**
      * Metodo main dell'applicazione. Gestisce i comandi dell'utente.
      * @param args gli argomenti della riga di comando.
@@ -61,12 +63,8 @@ public final class App {
             List<String> richiestaDefault = List.of("\nInserire un comando:");
             List<String> toPrint = new ArrayList<String>();
             toPrint.add("Digita '/help' per vedere i comandi disponibili.");
-            boolean onExit = false;
-            boolean onStart = true;
-            boolean aspettaInvio = false;
-            boolean wrongInput = false;
-            while (!onExit) {
-                if (!onStart) {
+            while (!console.getonExit()) {
+                if (!console.getonStart()) {
                     if (game != null) {
                         toPrint = game.tavoliere();
                     }
@@ -88,7 +86,7 @@ public final class App {
                             break;
                         case "/vuoto":// OKAY
                             toPrint = Tavoliere.vuoto();
-                            aspettaInvio = true;
+                            console.setaspettaInvio(true);
                             break;
                         case "/tavoliere":
                             if (game != null) {
@@ -96,7 +94,7 @@ public final class App {
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
-                            aspettaInvio = true;
+                            console.setaspettaInvio(true);
                             break;
                         case "/tempo":
                             if (game != null) {
@@ -104,7 +102,7 @@ public final class App {
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
-                            aspettaInvio = true;
+                            console.setaspettaInvio(true);
                             break;
                         case "/qualimosse":
                             if (game != null) {
@@ -112,7 +110,7 @@ public final class App {
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
-                            aspettaInvio = true;
+                            console.setaspettaInvio(true);
                             break;
                         case "/abbandona":
                             if (!(game == null)) {
@@ -123,65 +121,62 @@ public final class App {
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
-                            aspettaInvio = true;
+                            console.setaspettaInvio(true);
                             break;
                         case "/help":
                         case "--help":
                         case "-h":
                             toPrint = displayHelp();
                             if (game != null) {
-                                aspettaInvio = true;
+                                console.setaspettaInvio(true);
                             }
                             break;
                         case "/esci":
                             if (exit(console)) {
-                                onExit = true;
+                                console.setonExit(true);
                             }
                             break;
-                            case "/storico":
+                        case "/storico":
                             if (game != null) {
                                 toPrint = game.getStorico();
                             } else {
                                 toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
                             }
-                            aspettaInvio = true;
+                            console.setaspettaInvio(true);
                             break;
                         default:
                             if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
                                 String[] parts = choice.split("-");
-                                Coordinate coordIniziali = new Coordinate(parts[0]);
-                                Coordinate coordFinali = new Coordinate(parts[1]);
                                 try {
-                                    game.eseguiMossa(coordIniziali, coordFinali);
+                                    game.eseguiMossa(new Coordinate(parts[0]), new Coordinate(parts[1]));
                                     toPrint = game.tavoliere();
-                                    List<String> reportFinale = game.finePartitaSeTavolierePieno();
-                                    if (!reportFinale.isEmpty()) {
-                                        Screen.mostraReportFinale(reportFinale);
+                                    if (!game.finePartitaSeTavolierePieno().isEmpty()) {
+                                        Screen.mostraReportFinale(game.finePartitaSeTavolierePieno());
                                         game = null;
-                                        aspettaInvio = true;
+                                        console.setaspettaInvio(true);
                                     }
                                 } catch (Throwable e) {
                                     toPrint = List.of(e.getMessage());
-                                    aspettaInvio = true;
+                                    console.setaspettaInvio(true);
                                 }
                             } else {
-                                wrongInput = true;
-                                aspettaInvio = true;
+                                console.setwrongInput(true);
+                                console.setaspettaInvio(true);
                             }
                     }
                 } else {
-                    onStart = false;
+                    console.setonStart(false);
                     Screen.clear();
                 }
-                if (!onExit) {
-                    if (aspettaInvio) {
-                        if (wrongInput) {
+                if (!console.getonExit()) {
+                    if (console.getaspettaInvio()) {
+                        if (console.getwrongInput()) {
                             toPrint = List.of("\n Input non valido");
-                            wrongInput = false;
+                            console.setwrongInput(false);
                         }
                         console.richiediInvio(toPrint);
                         Screen.clear();
-                        aspettaInvio = false;
+                        console.setaspettaInvio(false);
                         if (game == null) {
                             toPrint = displayHelp();
                         } else {
@@ -190,9 +185,8 @@ public final class App {
                     }
                     Screen.printLines(toPrint);
                     if (game != null && game.mosseDisponibili()) {
-                        toPrint = List.of("Non hai mosse disponibili, il turno passa all'avversario.");
-                        console.richiediInvio(toPrint);
-                        aspettaInvio = false;
+                        console.richiediInvio(List.of("Non hai mosse disponibili, il turno passa all'avversario."));
+                        console.setaspettaInvio(false);
                         Screen.printLines(game.tavoliere());
                         choice = console.input(richiestaDefault);
                     } else {
@@ -205,10 +199,10 @@ public final class App {
                     Screen.clear();
                 }
             }
-            // GESTIONE ERRORE CAUSA IDE Su netbeans non è possibile testare questo programma!
+            // GESTIONE ERRORE CAUSA IDE Su netbeans non è possibile testare questo
+            // programma!
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
     }
 }
-
