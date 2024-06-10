@@ -1,4 +1,4 @@
-package it.uniba.application_package.GameCore;
+package it.uniba.application_package.Entity;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,12 +1,7 @@
-package it.uniba.application_package.GameCore;
+package it.uniba.application_package.Entity;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import it.uniba.application_package.GameCore.Movimento.Duplicazione;
-import it.uniba.application_package.GameCore.Movimento.Mossa;
-import it.uniba.application_package.GameCore.Movimento.Salto;
-import it.uniba.application_package.utils.Tempo;
 
 /**
  * << Entity >>.

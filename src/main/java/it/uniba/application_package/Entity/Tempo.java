@@ -1,4 +1,4 @@
-package it.uniba.application_package.utils;
+package it.uniba.application_package.Entity;
 
 import java.time.Duration;
 import java.time.Instant;
