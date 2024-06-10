@@ -34,7 +34,6 @@ public final class App {
         menu.add("| /help |  - Mostra questa guida");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
         menu.add("| /storico |  - Mostra lo storico delle mosse ");
-
         return menu;
     }
     /**
@@ -154,9 +153,8 @@ public final class App {
                                 try {
                                     game.eseguiMossa(coordIniziali, coordFinali);
                                     toPrint = game.tavoliere();
-                                    List<String> reportFinale = game.finePartitaSeTavolierePieno();
-                                    if (!reportFinale.isEmpty()) {
-                                        Screen.mostraReportFinale(reportFinale);
+                                    if (!game.finePartitaSeTavolierePieno().isEmpty()) {
+                                        Screen.mostraReportFinale(game.finePartitaSeTavolierePieno());
                                         game = null;
                                         aspettaInvio = true;
                                     }
