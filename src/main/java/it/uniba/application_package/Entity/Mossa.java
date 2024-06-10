@@ -1,8 +1,4 @@
-package it.uniba.application_package.GameCore.Movimento;
-
-import it.uniba.application_package.GameCore.Coordinate;
-import it.uniba.application_package.GameCore.Giocatore;
-import it.uniba.application_package.GameCore.Tavoliere;
+package it.uniba.application_package.Entity;
 
 /**
  * Classe Astratta Mossa.

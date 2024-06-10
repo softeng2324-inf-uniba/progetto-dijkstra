@@ -1,13 +1,13 @@
-package it.uniba.app;
+package it.uniba.Control;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.uniba.application_package.GameCore.Coordinate;
-import it.uniba.application_package.GameCore.Partita;
-import it.uniba.application_package.GameCore.Tavoliere;
-import it.uniba.application_package.utils.Screen;
+import it.uniba.application_package.Boundary.Screen;
+import it.uniba.application_package.Entity.Coordinate;
+import it.uniba.application_package.Entity.Partita;
+import it.uniba.application_package.Entity.Tavoliere;
 
 /**
  * << Control >>.

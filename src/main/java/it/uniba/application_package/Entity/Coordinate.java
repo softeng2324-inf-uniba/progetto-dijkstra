@@ -1,5 +1,5 @@
 
-package it.uniba.application_package.GameCore;
+package it.uniba.application_package.Entity;
 /**
  * << Entity >>
  * classe Coordinate con la gestione delle coordinate del tavoliere.
