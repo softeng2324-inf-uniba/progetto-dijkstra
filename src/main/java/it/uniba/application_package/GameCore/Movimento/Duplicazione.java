@@ -4,6 +4,7 @@ import it.uniba.application_package.GameCore.Coordinate;
 import it.uniba.application_package.GameCore.Giocatore;
 import it.uniba.application_package.GameCore.Tavoliere;
 /**
+ * << Entity >>
  *classe esegue la mossa duplicazione e estende la classe mossa.
  */
 public class Duplicazione extends Mossa {

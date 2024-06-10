@@ -8,8 +8,8 @@
 - [3. Requisiti specifici](#3-requisiti-specifici)
   - [3.1 Requisiti Funzionali](#31-requisiti-funzionali)
   - [3.2 Requisiti non Funzionali](#32-requisiti-non-funzionali)
-  - [5. OO Design](#5-oo-design)
-    - [5.1 Diagramma delle classi e di sequenza](#51-diagramma-delle-classi-e-di-sequenza)
+- [5. OO Design](#5-oo-design)
+  - [5.1 Diagramma delle classi e di sequenza](#51-diagramma-delle-classi-e-di-sequenza)
 - [7. Manuale utente](#7-manuale-utente)
 - [8. Processo di sviluppo e organizzazione del lavoro](#8-processo-di-sviluppo-e-organizzazione-del-lavoro)
   - [8.1 Introduzione al processo di sviluppo](#81-introduzione-al-processo-di-sviluppo)
@@ -147,6 +147,13 @@ Qui sono riportati i diagrammi delle classi e sequenza delle user story più imp
 
 -**Diagramma di sequenza**
  ![sequenzaGioca](./img/sequenzaGioca.png)
+
+-[**RF6**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/20): Il sistema al comando /abbandona chiede conferma, se la conferma è positiva, il sistema o l’app comunica che il bianco o il nero ha vinto per abbandono e dichiara per x a 0 dove x è il numero di pedine rimaste all’avversario. Se la conferma è invece negativa, allora l’app o il sistema si predispone a ricevere nuovi tentativi o comandi.*
+- **Diagramma delle classi** 
+
+- 
+ -**Diagramma di sequenza**
+ ![sequenzaAbbandona](./img/sequenzaAbbandona.png)
 # 7. Manuale utente
 Il manuale utente fornisce istruzioni dettagliate su come utilizzare il sistema. Ecco di seguito i comandi disponibili con i corrispondenti risultati.
 

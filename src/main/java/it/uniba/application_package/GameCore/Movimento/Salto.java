@@ -4,8 +4,8 @@ import it.uniba.application_package.GameCore.Coordinate;
 import it.uniba.application_package.GameCore.Giocatore;
 import it.uniba.application_package.GameCore.Tavoliere;
 /**
+ * << Entity >>
  * classe salto che estende l'interfaccia mossa.
- *
  */
 public class Salto extends Mossa {
 
