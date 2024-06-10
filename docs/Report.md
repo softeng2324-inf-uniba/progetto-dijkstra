@@ -135,6 +135,47 @@ Linux:
 Windows:
 * Powershell 
 * Git Bash (in questo caso il comando Docker ha come prefisso winpty; es: winpty docker -it …)
+
+# 4. System Design
+
+## 4.1 Diagramma dei Package
+![Diagramma-dei-package.png](./img/Diagramma%20dei%20package.png)
+
+La suddivisione in package è stata effettuata raggruppando le classi in base alle loro responsabilità e ai compiti che svolgono. È stato adottato il pattern architetturale Entity Control Boundary (ECB), che suddivide le classi in tre categorie principali:
+
+- **CONTROL**: Queste classi gestiscono la logica dell'applicazione. Coordinano le interazioni tra le entità e processano le richieste dei giocatori, assicurando che il comportamento del sistema sia corretto e coerente.
+
+- **BOUNDARY**: Queste classi fungono da interfaccia tra l'utente e il sistema. Sono responsabili della gestione dell'interazione con l'utente, ricevendo i comandi e mostrando i risultati delle operazioni, curando quindi la logica di presentazione.
+
+- **ENTITY**: Queste classi rappresentano le entità del dominio applicativo. Modellano i concetti fondamentali del dominio del problema, gestendo le informazioni e le interazioni inerenti alle entità del gioco.
+
+Questa suddivisione aiuta a mantenere il codice organizzato, facilitando la manutenzione e l'evoluzione del sistema.
+
+## 4.2 Architettura dell'applicazione
+
+l package **control** contiene la classe **App**, che è responsabile dell'inizializzazione e dell'avvio del software.
+
+Il package application_package contiene i subpackage entity e boundary.
+
+**Package entity**
+
+Il package entity include le seguenti classi:
+
+- **Partita**: Gestisce tutte le funzionalità relative alla partita.
+- **Coordinate**: Rappresenta le coordinate utilizzate nel gioco.
+- **Giocatore**: Astrazione del giocatore, contenente informazioni e comportamenti associati.
+- **Tempo**: Gestisce il trascorrere del tempo durante la partita.
+- **Tavoliere**: Rappresenta il campo di gioco.
+- **Mossa**: Classe astratta che rappresenta una mossa nel gioco.
+- **Salto**: Classe specializzata che eredita da Mossa, rappresentando una mossa di salto.
+- **Duplicazione**: Classe specializzata che eredita da Mossa, rappresentando una mossa di duplicazione.
+
+**Package boundary**
+
+Il package boundary include:
+
+- **Screen**: Gestisce l'interfaccia con l'utente, ricevendo comandi e mostrando i risultati delle operazioni.
+Questa struttura organizza le classi in base alle loro responsabilità e ruoli nel sistema, facilitando la manutenzione e l'espansione del software.
   
 # 5. OO Design 
 
