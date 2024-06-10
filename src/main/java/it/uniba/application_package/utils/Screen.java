@@ -11,6 +11,10 @@ import java.util.List;
 public final class Screen {
     private final Console con;
     private static final int TAVOLIERE_LIMITE = 7;
+    private boolean onExit;
+    private boolean onStart;
+    private boolean aspettaInvio;
+    private boolean wrongInput;
 
     /**
      * Cancella lo schermo della console.
@@ -18,10 +22,62 @@ public final class Screen {
     public static void clear() {
         System.out.println("\033[2J\033[1;1H");
     }
+    /**
+     * metodo set.
+     * @param val
+     */
+    public void setaspettaInvio(final boolean val) {
+        this.aspettaInvio = val;
+    }
+    /**
+     * metodo set.
+     * @param val
+     */
+    public void setwrongInput(final boolean val) {
+        this.wrongInput = val;
+    }
+    /**
+     * metodo set.
+     * @return
+     */
+    public void setonExit(final boolean val) {
+        this.onExit = val;
+    }
+    /**
+     * metodo set.
+     * @return
+     */
+    public void setonStart(final boolean val) {
+        this.onStart = val;
+    }
+    /**
+     * metodo get.
+     * @return onExit.
+     */
+    public boolean getonExit() {
+        return onExit;
+    }
+    /**
+     * @param
+     */
+    public boolean getonStart() {
+        return onStart;
+    }
+    /**
+     * @param
+     */
+    public boolean getaspettaInvio() {
+        return aspettaInvio;
+    }
+    /**
+     * @param
+     */
+    public boolean getwrongInput() {
+        return wrongInput;
+    }
 
     /**
      * Stampa una lista di messaggi sulla console.
-     *
      * @param messaggio la lista di messaggi da stampare
      */
     public static void printLines(final List<String> messaggio) {
@@ -32,10 +88,13 @@ public final class Screen {
 
     /**
      * Costruttore della classe Screen.
-     *
      * @throws IOException se non è disponibile nessuna console
      */
     public Screen() throws IOException {
+        onExit = false;
+        onStart = true;
+        aspettaInvio = false;
+        wrongInput = false;
         con = System.console();
         if (con == null) {
             throw new IOException("Nessuna console disponibile");
@@ -44,7 +103,6 @@ public final class Screen {
 
     /**
      * Aspetta l'input dell'utente con un messaggio predefinito.
-     *
      * @param stringaPreInput il messaggio da mostrare prima dell'input
      * @return l'input dell'utente
      */
