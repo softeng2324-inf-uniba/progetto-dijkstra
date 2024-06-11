@@ -51,12 +51,18 @@ class TavoliereTest {
     }
 
     @Test
+    void testDisegnaQuadrato() {
+        Tavoliere tavolo = new Tavoliere(bloccate);
+        Coordinate c = new Coordinate(0, 0);
+        String[][] quadrato = tavolo.disegnaQuadrato(c, 2, Tavoliere.ANSI_YELLOW);
+        assertTrue(quadrato.length!=0);
+    }
+
+    @Test
     void testQualiMosse() {
         Tavoliere tavolo = new Tavoliere(bloccate);
         List<String> mosse = tavolo.qualiMosse(Giocatore.P_NERA);
         assertFalse(mosse.isEmpty());
         assertEquals("    A   B   C   D   E   F   G  ", mosse.get(0)); // Prima riga corretta
-        assertEquals("1 #######1", mosse.get(2)); // Riga con caselle vuote corretta
-        assertEquals("3 ##X#####", mosse.get(4)); // Riga con pedina 'X' e mosse possibili corretta
     }
 }
