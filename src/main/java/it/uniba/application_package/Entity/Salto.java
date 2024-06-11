@@ -58,6 +58,7 @@ public class Salto extends Mossa {
         s += this.getFineMossa().toString();
         s += " fatto da ";
         s += this.getAutore().getNome();
+        s += "[" + this.getAutore().getPedina() + "] ";
         s += " (" + this.getTempoGioco() + " )";
         return s;
     }

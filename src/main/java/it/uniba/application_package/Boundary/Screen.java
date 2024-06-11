@@ -119,9 +119,11 @@ public final class Screen {
      * @param message la lista di messaggi da mostrare prima di richiedere l'invio
      */
     public void richiediInvio(final List<String> message) {
+        Screen.clear();
         Screen.printLines(message);
         con.printf("\nPremi Invio per continuare.");
         con.readPassword();
+        Screen.clear();
     }
 
     /**
@@ -183,19 +185,5 @@ public final class Screen {
             throw new IOException("Don't fuck with my program");
         }
         return input;
-    }
-
-    /**
-     * pulisce lo schermo e stampa il report finale.
-     *
-     * @param report
-     */
-    public static void mostraReportFinale(final List<String> report) {
-        // Pulisce lo schermo
-        clear();
-        // Stampa ogni linea del report
-        for (String line : report) {
-            System.out.println(line);
-        }
     }
 }

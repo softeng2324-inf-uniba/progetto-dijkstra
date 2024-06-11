@@ -47,7 +47,7 @@ public class Tempo {
     public String toString() {
         String str = "";
         calcolaTempo();
-        str += "ore:" + orePassate + "minuti:" + minutiPassati + "secondi:" + secondiPassati;
+        str += "ore:" + orePassate + ", minuti:" + minutiPassati + ", secondi:" + secondiPassati;
         return str;
     }
 

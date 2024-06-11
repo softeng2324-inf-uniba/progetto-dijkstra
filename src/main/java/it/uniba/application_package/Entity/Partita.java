@@ -22,8 +22,8 @@ public class Partita {
      *
      * @return un oggetto Partita con i giocatori e il tavoliere inizializzati
      */
-    public static Partita gioca() {
-        Partita p = new Partita();
+    public static Partita gioca(final List<Coordinate> toblock) {
+        Partita p = new Partita(toblock);
         p.timer = new Tempo();
         p.giocatori[0] = new Giocatore("P1", Giocatore.P_NERA);
         p.giocatori[1] = new Giocatore("P2", Giocatore.P_BIANCA);
@@ -64,12 +64,13 @@ public class Partita {
     }
     /**
      * Costruttore per inizializzare una partita.
+     * @param toblock lista di coordinate da segnare come bloccate
      */
-    public Partita() {
+    public Partita(final List<Coordinate> toblock) {
         turno = 0; // turno della pedina nera,1 altrimenti
         finita = false;
         giocatori = new Giocatore[2];
-        tavolo = new Tavoliere();
+        tavolo = new Tavoliere(toblock);
         storico = new ArrayList<Mossa>();
     }
     /**
@@ -303,7 +304,7 @@ public final boolean mosseDisponibili() {
         try {
             Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
             return tavolo2.getCasella(coordinataCorrente) != g.getPedina()
-             && tavolo2.getCasella(coordinataCorrente) != ' ';
+             && tavolo2.getCasella(coordinataCorrente) != ' ' && tavolo2.getCasella(coordinataCorrente) != 'X';
         } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
             return false;
         }
@@ -386,5 +387,12 @@ public final boolean mosseDisponibili() {
             output.add(mossa.toString());
         }
         return output;
+    }
+
+    /**
+     * da il turno all'altro giocatore.
+     */
+    public void cambiaTurno() {
+        turno = (turno + 1) % 2;
     }
 }
