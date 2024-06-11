@@ -1,10 +1,11 @@
-package it.uniba.Control;
+package it.uniba.app;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import it.uniba.application_package.Boundary.Screen;
+// import the correct Coordinate class from the correct package
 import it.uniba.application_package.Entity.Coordinate;
 import it.uniba.application_package.Entity.Partita;
 import it.uniba.application_package.Entity.Tavoliere;
