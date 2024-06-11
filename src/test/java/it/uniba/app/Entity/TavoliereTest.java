@@ -1,6 +1,9 @@
-package it.uniba.app;
+package it.uniba.app.Entity;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +16,7 @@ import it.uniba.application_package.Entity.Giocatore;
 import it.uniba.application_package.Entity.Tavoliere;
 
 class TavoliereTest {
-
+    public static final int GRANDEZZATAVOLIERE = 17;
     private List<Coordinate> bloccate;
 
     @BeforeEach
@@ -39,7 +42,7 @@ class TavoliereTest {
     void testVuoto() {
         List<String> tavoliereVuoto = Tavoliere.vuoto();
         assertFalse(tavoliereVuoto.isEmpty());
-        assertEquals(17, tavoliereVuoto.size());
+        assertEquals(GRANDEZZATAVOLIERE, tavoliereVuoto.size());
     }
 
     @Test
@@ -47,7 +50,7 @@ class TavoliereTest {
         Tavoliere tavolo = new Tavoliere(bloccate);
         List<String> tavoliere = tavolo.mostraTavoliere();
         assertFalse(tavoliere.isEmpty());
-        assertEquals(17, tavoliere.size());
+        assertEquals(GRANDEZZATAVOLIERE, tavoliere.size());
     }
 
     @Test
@@ -55,7 +58,7 @@ class TavoliereTest {
         Tavoliere tavolo = new Tavoliere(bloccate);
         Coordinate c = new Coordinate(0, 0);
         String[][] quadrato = tavolo.disegnaQuadrato(c, 2, Tavoliere.ANSI_YELLOW);
-        assertTrue(quadrato.length!=0);
+        assertTrue(quadrato.length != 0);
     }
 
     @Test

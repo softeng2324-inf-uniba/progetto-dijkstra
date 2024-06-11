@@ -43,7 +43,6 @@ public final class App {
         menu.add("| /blocca [coord] |  - blocca una specifica coordinata(Es: \"/blocca a1\") ");
         menu.add("| /sblocca |  - Sblocca tutte le caselle bloccate ");
         menu.add("| /help |  - Mostra questa guida");
-        
         return menu;
     }
 

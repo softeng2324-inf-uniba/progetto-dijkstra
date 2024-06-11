@@ -1,6 +1,7 @@
-package it.uniba.app;
+package it.uniba.app.Entity;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,28 @@ class SaltoTest {
         List<Coordinate> bloccate = new ArrayList<>();
         tavolo = new Tavoliere(bloccate);
         giocatore = new Giocatore("Player", Giocatore.P_NERA);
+    }
+
+    @Test
+    public void testSaltoCostruttore() {
+        Coordinate inizioMossaAttesa = new Coordinate(0, 0);
+        Coordinate fineMossaAttesa = new Coordinate(2, 2);
+        String tempoGiocoAtteso = "10:00";
+        Giocatore autoreAtteso = new Giocatore("Player_1", 'X');
+
+        Salto salto = new Salto(inizioMossaAttesa, fineMossaAttesa, tempoGiocoAtteso, autoreAtteso);
+
+        // Verifica che inizioMossa sia stato inizializzato correttamente
+        assertEquals(inizioMossaAttesa, salto.getInizioMossa(), "L'inizio della mossa dovrebbe essere (0, 0)");
+
+        // Verifica che fineMossa sia stato inizializzato correttamente
+        assertEquals(fineMossaAttesa, salto.getFineMossa(), "La fine della mossa dovrebbe essere (1, 1)");
+
+        // Verifica che tempoGioco sia stato inizializzato correttamente
+        assertEquals(tempoGiocoAtteso, salto.getTempoGioco(), "Il tempo di gioco dovrebbe essere '10:00'");
+
+        // Verifica che autore sia stato inizializzato correttamente
+        assertEquals(autoreAtteso, salto.getAutore(), "L'autore dovrebbe essere 'Mario' con pedina 'X'");
     }
 
     @Test

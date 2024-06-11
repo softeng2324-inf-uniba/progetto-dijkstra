@@ -268,7 +268,7 @@ public final boolean mosseDisponibili() {
      * @param g
      */
     private void cattura(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente,
-     final Giocatore g) {
+    final Giocatore g) {
         Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
         tavolo2.posiziona(coordinataCorrente, g.getPedina());
         g.aumentaPedine();
@@ -304,7 +304,7 @@ public final boolean mosseDisponibili() {
         try {
             Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
             return tavolo2.getCasella(coordinataCorrente) != g.getPedina()
-             && tavolo2.getCasella(coordinataCorrente) != ' ' && tavolo2.getCasella(coordinataCorrente) != 'X';
+            && tavolo2.getCasella(coordinataCorrente) != ' ' && tavolo2.getCasella(coordinataCorrente) != 'X';
         } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
             return false;
         }

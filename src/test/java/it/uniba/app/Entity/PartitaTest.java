@@ -1,6 +1,11 @@
-package it.uniba.app;
+package it.uniba.app.Entity;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,14 +19,41 @@ import it.uniba.application_package.Entity.Partita;
 import it.uniba.application_package.Entity.Tavoliere;
 
 class PartitaTest {
+    public static final int CORDX = 5;
+    public static final int CORDX_2 = 4;
 
     private Partita partita;
     private List<Coordinate> bloccate;
+    private List<Coordinate> coordinate;
 
     @BeforeEach
     void setUp() {
         bloccate = new ArrayList<>();
         partita = Partita.gioca(bloccate);
+        coordinate = new ArrayList<>();
+        coordinate.add(new Coordinate(1, 1));
+        coordinate.add(new Coordinate(2, 2));
+    }
+    @Test
+    public void testGiocaInizializzazione() {
+        Partita game = Partita.gioca(coordinate);
+
+        // Verifica che l'oggetto partita non sia nullo
+        assertNotNull(game, "L'oggetto Partita non dovrebbe essere nullo");
+
+        // Verifica che il timer sia inizializzato
+        assertNotNull(game.mostraTempo(), "Il timer dovrebbe essere inizializzato");
+        // Verifica che i giocatori siano inizializzati correttamente
+        assertNotNull(game.getGiocatore(0), "Il giocatore 1 dovrebbe essere inizializzato");
+        assertNotNull(game.getGiocatore(1), "Il giocatore 2 dovrebbe essere inizializzato");
+
+        assertEquals("P1", game.getGiocatore(0).getNome(), "Il nome del giocatore 1 dovrebbe essere 'P1'");
+        assertEquals(Giocatore.P_NERA, game.getGiocatore(0).getPedina(),
+        "Il colore del giocatore 1 dovrebbe essere 'P_NERA'");
+        assertEquals("P2", game.getGiocatore(1).getNome(),
+        "Il nome del giocatore 2 dovrebbe essere 'P2'");
+        assertEquals(Giocatore.P_BIANCA, game.getGiocatore(1).getPedina(),
+        "Il colore del giocatore 2 dovrebbe essere 'P_BIANCA'");
     }
 
     @Test
@@ -83,8 +115,8 @@ class PartitaTest {
 
     @Test
     void testEseguiMossaInvalid() {
-        Coordinate inizio = new Coordinate(0, 5);
-        Coordinate fine = new Coordinate(0, 4);
+        Coordinate inizio = new Coordinate(0, CORDX);
+        Coordinate fine = new Coordinate(0, CORDX_2);
         partita.getGiocatore(0).aumentaPedine();
         partita.getGiocatore(1).aumentaPedine();
         Tavoliere tavolo = new Tavoliere(bloccate);
