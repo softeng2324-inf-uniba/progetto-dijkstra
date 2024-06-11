@@ -60,7 +60,8 @@ public class Duplicazione extends Mossa {
         s += this.getFineMossa().toString();
         s += " fatto da ";
         s += this.getAutore().getNome();
-        s += " (" + this.getTempoGioco() + " )";
+        s += "[" + this.getAutore().getPedina() + "] ";
+        s += " ( " + this.getTempoGioco() + " )";
         return s;
     }
 }

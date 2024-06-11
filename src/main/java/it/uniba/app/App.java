@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.uniba.application_package.Boundary.Screen;
-// import the correct Coordinate class from the correct package
 import it.uniba.application_package.Entity.Coordinate;
 import it.uniba.application_package.Entity.Partita;
 import it.uniba.application_package.Entity.Tavoliere;
@@ -16,6 +15,12 @@ import it.uniba.application_package.Entity.Tavoliere;
  * gestisce il core del gioco.
  */
 public final class App {
+    private static final String GAMENOTSTARTERROR = "Dovresti prima avviare una partita con il comando [ /gioca ].";
+    private static final String COMMANDBLOCKEDERROR = "Non puoi utilizzare questo comando durante una partita.";
+    private static final String NOTBLOCKABLECOORDERROR = "La coordinata inserita non puo essere bloccata";
+    private static final String NOTBLOCKEDCOORDERROR = "La coordinata inserita non risulta essere bloccata";
+    private static final String EXCEEDBLOCKERROR = "Si può bloccare al massimo " + Tavoliere.MAXBLOCCABILI + " caselle";
+    private static final String DEFAULTREQUEST = "\nInserire un comando:";
     // Costruttore privato per impedire l'istanza
     private App() {
     }
@@ -61,149 +66,183 @@ public final class App {
             Partita game = null;
             Screen console = new Screen();
             String choice = "";
-            List<String> richiestaDefault = List.of("\nInserire un comando:");
+            List<Coordinate> dabloccare = new ArrayList<>();
             List<String> toPrint = new ArrayList<String>();
             toPrint.add("Digita '/help' per vedere i comandi disponibili.");
             while (!console.getonExit()) {
                 if (!console.getonStart()) {
+                    toPrint.clear();
                     if (game != null) {
                         toPrint = game.tavoliere();
                     }
-                    switch (choice.toLowerCase()) {
-                        case "/gioca":
+                    choice = choice.toLowerCase();
+                    try {
+                        if (choice.matches("^/gioca")) {
                             boolean confermato = true;
                             if (game != null) {
-                                toPrint.clear();
-                                toPrint.add("Hai già una partità avviata.");
-                                toPrint.add("se continui questa verrà cancellata e ne inizierai una nuova.");
-                                confermato = console.chiediConferma(toPrint);
+                                String richiesta1 = "Hai già una partità avviata.\n";
+                                richiesta1 += "Se continui questa verrà cancellata e ne inizierai una nuova.";
+                                confermato = console.chiediConferma(List.of(richiesta1));
                             }
                             toPrint.clear();
                             if (confermato) {
-                                game = Partita.gioca();
+                                game = Partita.gioca(dabloccare);
                                 toPrint.add("Partita avviata, con successo.");
                             }
                             toPrint.addAll(game.tavoliere());
-                            break;
-                        case "/vuoto":// OKAY
+                        } else if (choice.matches("/vuoto")) {
                             toPrint = Tavoliere.vuoto();
                             console.setaspettaInvio(true);
-                            break;
-                        case "/tavoliere":
+                        } else if (choice.matches("^/tavoliere")) {
                             if (game != null) {
                                 toPrint = game.tavoliere();
+                                console.setaspettaInvio(true);
                             } else {
-                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                            console.setaspettaInvio(true);
-                            break;
-                        case "/tempo":
+                        } else if (choice.matches("^/tempo")) {
                             if (game != null) {
                                 toPrint = game.mostraTempo();
+                                console.setaspettaInvio(true);
                             } else {
-                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                            console.setaspettaInvio(true);
-                            break;
-                        case "/qualimosse":
+                        } else if (choice.matches("^/qualimosse")) {
                             if (game != null) {
                                 toPrint = game.qualiMosse();
+                                console.setaspettaInvio(true);
                             } else {
-                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                            console.setaspettaInvio(true);
-                            break;
-                        case "/abbandona":
+                        } else if (choice.matches("^/abbandona")) {
                             if (!(game == null)) {
                                 if (console.chiediConferma(List.of("Abbandonando perderesti a tavolino"))) {
                                     toPrint = game.abbandona();
                                     game = null;
+                                    console.setaspettaInvio(true);
                                 }
                             } else {
-                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                            console.setaspettaInvio(true);
-                            break;
-                        case "/help":
-                        case "--help":
-                        case "-h":
+                        } else if (choice.matches("^/help|^--help|^-h")) {
                             toPrint = displayHelp();
                             if (game != null) {
                                 console.setaspettaInvio(true);
                             }
-                            break;
-                        case "/esci":
+                        } else if (choice.matches("^/esci")) {
                             if (exit(console)) {
                                 console.setonExit(true);
                             }
-                            break;
-                        case "/storico":
+                        } else if (choice.matches("^/storico")) {
                             if (game != null) {
                                 toPrint = game.getStorico();
+                                console.setaspettaInvio(true);
                             } else {
-                                toPrint = List.of("Dovresti prima avviare una partita con il comando [ /gioca ].");
+                                throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                            console.setaspettaInvio(true);
-                            break;
-                        default:
-                            if (game != null && choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
+                        } else if (choice.matches("^[a-g][1-7]-[a-g][1-7]$")) {
+                            if (game != null) {
                                 String[] parts = choice.split("-");
-                                try {
-                                    game.eseguiMossa(new Coordinate(parts[0]), new Coordinate(parts[1]));
-                                    toPrint = game.tavoliere();
-                                    if (!game.finePartitaSeTavolierePieno().isEmpty()) {
-                                        Screen.mostraReportFinale(game.finePartitaSeTavolierePieno());
-                                        game = null;
-                                        console.setaspettaInvio(true);
-                                    }
-                                } catch (Throwable e) {
-                                    toPrint = List.of(e.getMessage());
+                                game.eseguiMossa(new Coordinate(parts[0]), new Coordinate(parts[1]));
+                                toPrint = game.tavoliere();
+                                if (!game.finePartitaSeTavolierePieno().isEmpty()) {
+                                    toPrint.addAll(game.finePartitaSeTavolierePieno());
                                     console.setaspettaInvio(true);
+                                    game = null;
                                 }
                             } else {
-                                console.setwrongInput(true);
-                                console.setaspettaInvio(true);
+                                throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
+                        } else if (choice.matches("^/blocca\\s[a-g][1-7]$")) {
+                            if (game == null) {
+                                String[] parts = choice.split("\\s");
+                                Coordinate toblock = new Coordinate(parts[1]);
+                                if (Coordinate.isBloccabile(toblock)) {
+                                    if (dabloccare.size() < Tavoliere.MAXBLOCCABILI) {
+                                        dabloccare.add(toblock);
+                                        String messagio = "Coordinata ";
+                                        messagio += toblock;
+                                        messagio += " bloccata con successo, avvia una partita per verificarlo";
+                                        toPrint.add(messagio);
+                                        console.setaspettaInvio(true);
+                                    } else {
+                                        throw new IllegalArgumentException(EXCEEDBLOCKERROR);
+                                    }
+                                } else {
+                                    throw new IllegalArgumentException(NOTBLOCKABLECOORDERROR);
+                                }
+                            } else {
+                                throw new IllegalArgumentException(COMMANDBLOCKEDERROR);
+                            }
+                        } else if (choice.matches("^/sblocca\\s[a-g][1-7]$")) {
+                            if (game == null) {
+                                String[] parts = choice.split("\\s");
+                                Coordinate toblock = new Coordinate(parts[1]);
+                                if (dabloccare.remove(toblock)) {
+                                    String messagio = "Coordinata ";
+                                    messagio += parts[1] + " sbloccata con successo, avvia una partita per verificarlo";
+                                    toPrint.add(messagio);
+                                    console.setaspettaInvio(true);
+                                } else {
+                                    throw new IllegalArgumentException(NOTBLOCKEDCOORDERROR);
+                                }
+                            } else {
+                                throw new IllegalArgumentException(COMMANDBLOCKEDERROR);
+                            }
+                        } else {
+                            console.setwrongInput(true);
+                            console.setaspettaInvio(true);
+                        }
+                    } catch (Throwable e) {
+                        toPrint.clear();
+                        toPrint.add(e.getMessage());
+                        console.setaspettaInvio(true);
                     }
                 } else {
                     console.setonStart(false);
                     Screen.clear();
                 }
-                if (!console.getonExit()) {
-                    if (console.getaspettaInvio()) {
-                        if (console.getwrongInput()) {
-                            toPrint = List.of("\n Input non valido");
-                            console.setwrongInput(false);
-                        }
-                        console.richiediInvio(toPrint);
-                        Screen.clear();
-                        console.setaspettaInvio(false);
-                        if (game == null) {
-                            toPrint = displayHelp();
-                        } else {
-                            toPrint = game.tavoliere();
-                        }
-                    }
-                    Screen.printLines(toPrint);
-                    if (game != null && game.mosseDisponibili()) {
-                        console.richiediInvio(List.of("Non hai mosse disponibili, il turno passa all'avversario."));
-                        console.setaspettaInvio(false);
-                        Screen.printLines(game.tavoliere());
-                        choice = console.input(richiestaDefault);
-                    } else {
-                        try {
-                            choice = console.input(richiestaDefault);
-                        } catch (IOException ex) {
-                            choice = "";
-                        }
-                    }
-                    Screen.clear();
-                }
+                choice = gestisciIO(console, game, toPrint);
             }
-            // GESTIONE ERRORE CAUSA IDE Su netbeans non è possibile testare questo
-            // programma!
         } catch (IOException ex) {
             System.out.println(ex.getMessage());
         }
     }
+
+
+    private static String gestisciIO(final Screen console, final Partita game, final List<String> toPrint) {
+        String choice = "";
+        if (!console.getonExit()) {
+            if (console.getaspettaInvio()) {
+                if (console.getwrongInput()) {
+                    console.richiediInvio(List.of("\n Input non valido"));
+                    console.setwrongInput(false);
+                } else {
+                    console.richiediInvio(toPrint);
+                }
+                console.setaspettaInvio(false);
+                if (game == null) {
+                    Screen.printLines(displayHelp());
+                } else {
+                    Screen.printLines(game.tavoliere());
+                }
+            } else {
+                Screen.printLines(toPrint);
+            }
+            if (game != null && game.mosseDisponibili()) {
+                console.richiediInvio(List.of("Non hai mosse disponibili, il turno passa all'avversario."));
+                Screen.printLines(game.tavoliere());
+                game.cambiaTurno();
+            } else {
+                try {
+                    choice = console.input(List.of(DEFAULTREQUEST));
+                } catch (IOException ex) {
+                    choice = "";
+                }
+            }
+            Screen.clear();
+        }
+        return choice.toLowerCase();
+    }
+
 }

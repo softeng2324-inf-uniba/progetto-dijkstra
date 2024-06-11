@@ -26,6 +26,7 @@ public class Tavoliere {
      */
     public static final String ANSI_PURPLE = "\u001B[45m";
 
+    public static final int MAXBLOCCABILI = 9;
     public static final int MAX_RIGHE = 7;
     public static final int MAX_COLONNE = 7;
 
@@ -70,12 +71,17 @@ public class Tavoliere {
 
     /**
      * Costruttore per inizializzare il tavoliere.
+     * @param toblock lista di coordinate da considerare bloccate
      */
-    public Tavoliere() {
-
+    public Tavoliere(final List<Coordinate> toblock) {
         for (int i = 0; i < MAX_RIGHE; i++) {
             for (int j = 0; j < MAX_COLONNE; j++) {
-                this.tavolo[i][j] = ' ';
+                Coordinate actual = new Coordinate(i, j);
+                if (toblock.contains(actual)) {
+                    this.tavolo[i][j] = 'X';
+                } else {
+                    this.tavolo[i][j] = ' ';
+                }
             }
         }
         preparaPerIniziare();
