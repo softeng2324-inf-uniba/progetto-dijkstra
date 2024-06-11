@@ -16,7 +16,6 @@ public class Partita {
     private Giocatore[] giocatori;
     private Tavoliere tavolo;
     private List<Mossa> storico;
-    private List<Coordinate> casellebloccate;
 
     /**
      * Inizializza una nuova partita.

@@ -18,7 +18,7 @@ public final class App {
     private static final String GAMENOTSTARTERROR = "Dovresti prima avviare una partita con il comando [ /gioca ].";
     private static final String COMMANDBLOCKEDERROR = "Non puoi utilizzare questo comando durante una partita.";
     private static final String NOTBLOCKABLECOORDERROR = "La coordinata inserita non puo essere bloccata";
-    private static final String NOTBLOCKEDCOORDERROR = "La coordinata inserita non risulta essere bloccata";
+    private static final String NOTBLOCKEDCOORDERROR = "Non risultano esserci coordinate bloccate";
     private static final String EXCEEDBLOCKERROR = "Si può bloccare al massimo " + Tavoliere.MAXBLOCCABILI + " caselle";
     private static final String DEFAULTREQUEST = "\nInserire un comando:";
     // Costruttore privato per impedire l'istanza
@@ -33,14 +33,17 @@ public final class App {
         ArrayList<String> menu = new ArrayList<String>();
         menu.add("Comandi disponibili");
         menu.add("| /gioca |  - Nuova Partita");
+        menu.add("| /abbandona |  - Abbandonare la partita");
         menu.add("| /vuoto |  - Visualizza il tavoliere vuoto con numerazione");
         menu.add("| /tavoliere |  - Visualizza il tavoliere con le pedine e la numerazione");
         menu.add("| /qualimosse |  - Anteprima delle mosse possibili di una pedina");
-        menu.add("| /abbandona |  - Abbandonare la partita");
-        menu.add("| /esci |  - Chiudi il gioco");
-        menu.add("| /help |  - Mostra questa guida");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
+        menu.add("| /esci |  - Chiudi il gioco");
         menu.add("| /storico |  - Mostra lo storico delle mosse ");
+        menu.add("| /blocca [coord] |  - blocca una specifica coordinata(Es: \"/blocca a1\") ");
+        menu.add("| /sblocca |  - Sblocca tutte le caselle bloccate ");
+        menu.add("| /help |  - Mostra questa guida");
+        
         return menu;
     }
 
@@ -77,7 +80,7 @@ public final class App {
                     }
                     choice = choice.toLowerCase();
                     try {
-                        if (choice.matches("^/gioca")) {
+                        if (choice.matches("^/gioca$")) {
                             boolean confermato = true;
                             if (game != null) {
                                 String richiesta1 = "Hai già una partità avviata.\n";
@@ -93,47 +96,48 @@ public final class App {
                         } else if (choice.matches("/vuoto")) {
                             toPrint = Tavoliere.vuoto();
                             console.setaspettaInvio(true);
-                        } else if (choice.matches("^/tavoliere")) {
+                        } else if (choice.matches("^/tavoliere$")) {
                             if (game != null) {
                                 toPrint = game.tavoliere();
                                 console.setaspettaInvio(true);
                             } else {
                                 throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                        } else if (choice.matches("^/tempo")) {
+                        } else if (choice.matches("^/tempo$")) {
                             if (game != null) {
                                 toPrint = game.mostraTempo();
                                 console.setaspettaInvio(true);
                             } else {
                                 throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                        } else if (choice.matches("^/qualimosse")) {
+                        } else if (choice.matches("^/qualimosse$")) {
                             if (game != null) {
                                 toPrint = game.qualiMosse();
                                 console.setaspettaInvio(true);
                             } else {
                                 throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                        } else if (choice.matches("^/abbandona")) {
+                        } else if (choice.matches("^/abbandona$")) {
                             if (!(game == null)) {
                                 if (console.chiediConferma(List.of("Abbandonando perderesti a tavolino"))) {
                                     toPrint = game.abbandona();
                                     game = null;
+                                    dabloccare.clear();
                                     console.setaspettaInvio(true);
                                 }
                             } else {
                                 throw new IllegalArgumentException(GAMENOTSTARTERROR);
                             }
-                        } else if (choice.matches("^/help|^--help|^-h")) {
+                        } else if (choice.matches("^/help$|^--help$|^-h$")) {
                             toPrint = displayHelp();
                             if (game != null) {
                                 console.setaspettaInvio(true);
                             }
-                        } else if (choice.matches("^/esci")) {
+                        } else if (choice.matches("^/esci$")) {
                             if (exit(console)) {
                                 console.setonExit(true);
                             }
-                        } else if (choice.matches("^/storico")) {
+                        } else if (choice.matches("^/storico$")) {
                             if (game != null) {
                                 toPrint = game.getStorico();
                                 console.setaspettaInvio(true);
@@ -149,6 +153,7 @@ public final class App {
                                     toPrint.addAll(game.finePartitaSeTavolierePieno());
                                     console.setaspettaInvio(true);
                                     game = null;
+                                    dabloccare.clear();
                                 }
                             } else {
                                 throw new IllegalArgumentException(GAMENOTSTARTERROR);
@@ -162,7 +167,7 @@ public final class App {
                                         dabloccare.add(toblock);
                                         String messagio = "Coordinata ";
                                         messagio += toblock;
-                                        messagio += " bloccata con successo, avvia una partita per verificarlo";
+                                        messagio += " bloccata con successo,\n avvia una partita per verificarlo";
                                         toPrint.add(messagio);
                                         console.setaspettaInvio(true);
                                     } else {
@@ -174,13 +179,12 @@ public final class App {
                             } else {
                                 throw new IllegalArgumentException(COMMANDBLOCKEDERROR);
                             }
-                        } else if (choice.matches("^/sblocca\\s[a-g][1-7]$")) {
+                        } else if (choice.matches("^/sblocca$")) {
                             if (game == null) {
-                                String[] parts = choice.split("\\s");
-                                Coordinate toblock = new Coordinate(parts[1]);
-                                if (dabloccare.remove(toblock)) {
-                                    String messagio = "Coordinata ";
-                                    messagio += parts[1] + " sbloccata con successo, avvia una partita per verificarlo";
+                                if (!dabloccare.isEmpty()) {
+                                    dabloccare.clear();
+                                    String messagio = "Tutte le caselle sono ora disponibili, ";
+                                    messagio += "\n avvia una partita per verificarlo";
                                     toPrint.add(messagio);
                                     console.setaspettaInvio(true);
                                 } else {
