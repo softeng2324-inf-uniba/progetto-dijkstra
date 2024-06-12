@@ -39,7 +39,7 @@ public final class App {
         menu.add("| /qualimosse |  - Anteprima delle mosse possibili di una pedina");
         menu.add("| /tempo |  - Mostra il tempo trascorso");
         menu.add("| /esci |  - Chiudi il gioco");
-        menu.add("| /storico |  - Mostra lo storico delle mosse ");
+        menu.add("| /mosse |  - Mostra lo storico delle mosse ");
         menu.add("| /blocca [coord] |  - blocca una specifica coordinata(Es: \"/blocca a1\") ");
         menu.add("| /sblocca |  - Sblocca tutte le caselle bloccate ");
         menu.add("| /help |  - Mostra questa guida");
@@ -136,7 +136,7 @@ public final class App {
                             if (exit(console)) {
                                 console.setonExit(true);
                             }
-                        } else if (choice.matches("^/storico$")) {
+                        } else if (choice.matches("^/mosse$")) {
                             if (game != null) {
                                 toPrint = game.getStorico();
                                 console.setaspettaInvio(true);
