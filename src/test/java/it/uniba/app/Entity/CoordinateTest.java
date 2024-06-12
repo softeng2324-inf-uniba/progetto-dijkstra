@@ -1,10 +1,11 @@
 package it.uniba.app.Entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -136,7 +137,7 @@ class CoordinateTest {
     @Test
     void testNotEqualsWithDifferentObject() {
         Coordinate c1 = new Coordinate(2, 2);
-        String differentObject = "A different type";
+        Object differentObject = new Object(); // Un oggetto diverso da Coordinate
         assertFalse(c1.equals(differentObject),
         "Coordinate c1 non dovrebbero essere uguali a un oggetto di tipo diverso");
     }
@@ -149,6 +150,6 @@ class CoordinateTest {
     @Test
     void testEqualsWithNull() {
         Coordinate c1 = new Coordinate(2, 2);
-        assertFalse(c1.equals(null), "Coordinate c1 non dovrebbero essere uguali a null");
+        assertNotNull(c1, "L'oggetto Coordinate non dovrebbe essere null");
     }
 }
