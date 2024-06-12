@@ -153,38 +153,6 @@ public final boolean mosseDisponibili() {
         return this.finita;
     }
     /**
-     * Ritorna il numero di pedine di un giocatore.
-     *
-     * @param g il giocatore di cui contare le pedine
-     * @return il numero di pedine del giocatore
-     */
-    private int getNumPedineGiocatore(final Giocatore g) {
-        return g.getnumPedine(); // Assumendo che getnumPedine sia implementato in Giocatore
-    }
-    /**
-     * Determina il vincitore della partita.
-     *
-     * @return l'indice del vincitore
-     * @throws Exception se c'è un pareggio
-     */
-    private int getVincitore() throws Exception {
-        int iVincitore;
-
-        int pedineG1 = getNumPedineGiocatore(this.giocatori[0]);
-        int pedineG2 = getNumPedineGiocatore(this.giocatori[1]);
-
-        if (pedineG1 > pedineG2) {
-            iVincitore = 0;
-        } else if (pedineG1 < pedineG2) {
-            iVincitore = 1;
-        } else {
-            throw new Exception("pareggio");
-            // da implementare pareggio exception;
-        }
-        this.indexVincitore = iVincitore;
-        return iVincitore;
-    }
-    /**
      * Esegue una mossa sul tavoliere.
      * @param coordIniziali Le coordinate iniziali della pedina.
      * @param coordFinali   Le coordinate finali della pedina.
@@ -268,7 +236,7 @@ public final boolean mosseDisponibili() {
      * @param g
      */
     private void cattura(final Tavoliere tavolo2, final int rigaCorrente, final int colonnaCorrente,
-     final Giocatore g) {
+    final Giocatore g) {
         Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
         tavolo2.posiziona(coordinataCorrente, g.getPedina());
         g.aumentaPedine();
@@ -304,7 +272,7 @@ public final boolean mosseDisponibili() {
         try {
             Coordinate coordinataCorrente = new Coordinate(rigaCorrente, colonnaCorrente);
             return tavolo2.getCasella(coordinataCorrente) != g.getPedina()
-             && tavolo2.getCasella(coordinataCorrente) != ' ' && tavolo2.getCasella(coordinataCorrente) != 'X';
+            && tavolo2.getCasella(coordinataCorrente) != ' ' && tavolo2.getCasella(coordinataCorrente) != 'X';
         } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
             return false;
         }
@@ -394,5 +362,12 @@ public final boolean mosseDisponibili() {
      */
     public void cambiaTurno() {
         turno = (turno + 1) % 2;
+    }
+    /**
+     * Metodo per il ritorno del turno di un giocarore.
+     * @return  ritorna un indice che indica il turno di un giocatore.
+     */
+    public int getTurno() {
+        return this.turno;
     }
 }

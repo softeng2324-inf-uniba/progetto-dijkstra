@@ -65,6 +65,13 @@ run {
 // To run the program via Gradle, invoke the `run` task as follows.
 // ./gradlew run -q --console=plain
 
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask){
+    reports{
+        xml.enabled = true;
+        html.enabled = true
+    }
+}
+
 test {
     // Use JUnit 5
     useJUnitPlatform()

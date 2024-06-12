@@ -188,7 +188,7 @@ public final class Coordinate {
         return Objects.hash(x, y);
     }
 
-     /**
+    /**
      * Metodo per ottenere una rappresentazione testuale delle coordinate.
      *
      * @return Le coordinate nel formato "(x, y)".
