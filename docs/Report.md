@@ -290,7 +290,7 @@ Di seguito si possono notare gli esiti delle fasi di test.
 
 - Esito CheckStyle Test:
 
-![checkstyletest](./img/checkstyletest.jpeg)
+![checkstyletest](./img/CheckStyleTest.jpeg)
 
 - Esito PMD Main :
 
