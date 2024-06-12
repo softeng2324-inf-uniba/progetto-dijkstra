@@ -1,8 +1,6 @@
 # **Report Tecnico**
 
 ## Indice 
-- [**Report Tecnico**](#report-tecnico)
-  - [Indice](#indice)
 - [1. Introduzione](#1-introduzione)
 - [2. Modello Di Dominio](#2-modello-di-dominio)
 - [3. Requisiti specifici](#3-requisiti-specifici)
@@ -10,10 +8,19 @@
   - [3.2 Requisiti non Funzionali](#32-requisiti-non-funzionali)
 - [4. System Design](#4-system-design)
   - [4.1 Diagramma dei Package](#41-diagramma-dei-package)
-  - [4.2 Architettura dell'applicazione](#42-architettura-dellapplicazione)
-  - [4.3 Commenti sulle decisioni prese](#43-commenti-sulle-decisioni-prese)
+  - [4.2 Diagramma delle componenti](#42-diagramma-delle-componenti)
+  - [4.3 Architettura dell'applicazione](#43-architettura-dellapplicazione)
+  - [4.4 Commenti sulle decisioni prese](#44-commenti-sulle-decisioni-prese)
 - [5. OO Design](#5-oo-design)
   - [5.1 Diagramma delle classi e di sequenza](#51-diagramma-delle-classi-e-di-sequenza)
+  - [5.2 Principi di OO Design](#52-principi-di-oo-design)
+    - [5.2.1 Principi Solid](#521-principi-solid)
+  - [5.3 Design Pattern](#53-design-pattern)
+  - [5.4 Commenti sulle decisioni prese](#54-commenti-sulle-decisioni-prese)
+- [6. Riepilogo dei Test](#6-riepilogo-del-test)
+  - [6.1 Strumenti di anlisi/testing del codice utilizzati](#61-strumenti-di-anlisitesting-del-codice-utilizzati)
+  - [6.2 Presentazione esiti test e considerazioni](#62-presentazione-esiti-test-e-considerazioni)
+  - [6.3 Descizione dei test effettuati](#63-descizione-dei-test-effettuati)
 - [7. Manuale utente](#7-manuale-utente)
 - [8. Processo di sviluppo e organizzazione del lavoro](#8-processo-di-sviluppo-e-organizzazione-del-lavoro)
   - [8.1 Introduzione al processo di sviluppo](#81-introduzione-al-processo-di-sviluppo)
@@ -119,11 +126,6 @@ Non è possibile bloccare:
 
 
 
-
-
-
-
-
 ## 3.2 Requisiti non Funzionali
 
 I requisiti non funzionali definiscono le proprietà del sistema, come la affidabilità, efficienza, usabilità, manutenibilità, portabilità.
@@ -139,10 +141,11 @@ Windows:
 * Powershell 
 * Git Bash (in questo caso il comando Docker ha come prefisso winpty; es: winpty docker -it …)
 
+
 # 4. System Design
 
 ## 4.1 Diagramma dei Package
-![Diagramma-dei-package.png](./img/Diagramma%20dei%20package.png)
+![Diagrammadeipackage.png](./img/Diagrammadeipackage.png)
 
 La suddivisione in package è stata effettuata raggruppando le classi in base alle loro responsabilità e ai compiti che svolgono. È stato adottato il pattern architetturale Entity Control Boundary (ECB), che suddivide le classi in tre categorie principali:
 
@@ -154,7 +157,11 @@ La suddivisione in package è stata effettuata raggruppando le classi in base al
 
 Questa suddivisione aiuta a mantenere il codice organizzato, facilitando la manutenzione e l'evoluzione del sistema.
 
-## 4.2 Architettura dell'applicazione
+## 4.2 Diagramma delle componenti
+
+![diagrammacomponenti](./img/diagrammacomponenti.png)
+
+## 4.3 Architettura dell'applicazione
 
 l package **control** contiene la classe **App**, che è responsabile dell'inizializzazione e dell'avvio del software.
 
@@ -179,30 +186,134 @@ Il package boundary include:
 
 - **Screen**: Gestisce l'interfaccia con l'utente, ricevendo comandi e mostrando i risultati delle operazioni.
 Questa struttura organizza le classi in base alle loro responsabilità e ruoli nel sistema, facilitando la manutenzione e l'espansione del software.
-## 4.3 Commenti sulle decisioni prese
+
+## 4.4 Commenti sulle decisioni prese
 Il team di sviluppo ha optato per il pattern architteturale ECB (Entity-Contrl-Boundary) per la sua semplicità ed efficacia. Questo pattern è stato scelto principalmente per due motivi
   1. Separazione delle Responsabilitá: ECB suddivide le classi in base alle loro specifiche responsabilità, garantendo una chiara distinzione tra entità, logica di controllo e interfacce utente. Questo approccio è in linea con i principi della programmazione orientata agli oggetti (OO Deign), favorendo una progettazione pulita e coerente.
   2. Manutenibilità e Testabilità: La modularitá delle componenti che caratterizza il pattern ECB rende il codice più facile da mantenere e testare. La separazione delle preoccupazioni permette di isolare e verificare singolarmente ogni parte del sistema, migliorando l'affidabilitá e la qualità del software sviluppato.
 
-# 5. OO Design 
+# 5. OO Design
 
 ## 5.1 Diagramma delle classi e di sequenza
 
 Qui sono riportati i diagrammi delle classi e sequenza delle user story più importanti.
 
-- [***RF2***](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/16) Il sistema al comando /gioca, se nessuna partita è in corso, mostra il tavoliere con le pedine in posizione iniziale e si predispone a ricevere la prima mossa di gioco del nero o altri comandi.
+-[***RF2***](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/16) Il sistema al comando /gioca, se nessuna partita è in corso, mostra il tavoliere con le pedine in posizione iniziale e si predispone a ricevere la prima mossa di gioco del nero o altri comandi.
+
 - **Diagramma delle classi** 
 - ![DiagrammaClassiGioca](./img/DiagrammaClassiGioca.png)
 
--**Diagramma di sequenza**
+- **Diagramma di sequenza**
  ![sequenzaGioca](./img/sequenzaGioca.png)
 
--[**RF6**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/20): Il sistema al comando /abbandona chiede conferma, se la conferma è positiva, il sistema o l’app comunica che il bianco o il nero ha vinto per abbandono e dichiara per x a 0 dove x è il numero di pedine rimaste all’avversario. Se la conferma è invece negativa, allora l’app o il sistema si predispone a ricevere nuovi tentativi o comandi.*
-- **Diagramma delle classi** 
+-[**RF6**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/20): Il sistema al comando /abbandona chiede conferma, se la conferma è positiva, il sistema o l’app comunica che il bianco o il nero ha vinto per abbandono e dichiara per x a 0 dove x è il numero di pedine rimaste all’avversario. Se la conferma è invece negativa, allora l’app o il sistema si predispone a ricevere nuovi tentativi o comandi.
 
-- 
- -**Diagramma di sequenza**
+- **Diagramma delle Classi**
+![abbandonaC](./img/abbandonaC.png)
+
+ - **Diagramma di sequenza**
  ![sequenzaAbbandona](./img/sequenzaAbbandona.png)
+
+-[**RF10**](https://github.com/softeng2324-inf-uniba/progetto-dijkstra/issues/45):Il sistema deve permette al giocatore di catturare una pedina avversaria come effetto di una mossa. Se al termine di una mossa vi sono pedina avversarie adiacenti alla casella di arrivo, sia per la mossa di espansione che di spostamento, queste vengono catturate cambiando di colore.
+
+- **Diagramma delle Classi**
+![catturaC](./img/catturaC.png)
+
+
+- **Diagramma di sequenza**
+![sequenzaCattura](./img/sequenzaCattura.png)
+
+## 5.2 Principi di OO Design
+Poiché il progetto è stato sviluppato in Java, un linguaggio intrinsecamente orientato agli oggetti, l'architettura dell'applicazione doveva seguire i seguenti principi:
+
+-**Information Hiding** :
+
+Gli attributi di tutte le classi sono privati e sono stati resi accessibili tramite metodi getter e setter per garantire un accesso controllato e corretto. Quando un metodo utilizza un altro metodo di servizio, quest'ultimo è stato reso privato.
+
+-**Alta coesione** :
+
+Le classi hanno una responsabilità ben definita, grazie all'adozione della tassonomia ECB e dei pattern di design utilizzati.
+
+-**Basso accoppiamento** :
+
+Seguendo il principio dell'incapsulamento delle informazioni, il progetto evita dipendenze forti tra i componenti, riducendo la propagazione delle modifiche.
+
+-**Separazione della presentazione** :
+
+Grazie all'uso della tassonomia ECB, le classi Boundary gestiscono esclusivamente la logica di presentazione e l'interazione con l'utente, mentre le classi Control implementano la logica di dominio.
+
+-**Non ripetersi (DRY)** :
+Il principio DRY è stato rispettato, in quanto non ci sono duplicazioni di codice all'interno del progetto, e dove possibile si è sfruttata l'esistenza di classi esistenti o metodi già implementati per realizzare la logica dell'applicazione.
+
+### 5.2.1 Principi Solid
+I principi SOLID sono intesi come linee guida per lo sviluppo di software leggibile, estendibile e manutenibile:
+
+- Single Responsibility: ogni classe ha una sola responsabilità.
+
+- Open-Closed: le classi sono aperte all'estensione e chiuse alle modifiche mediante i modificatori di accesso giusti e alla modularità fornita dall'architettura
+
+- Liskov Substitution: le classi che implementano delle mosse sono le uniche che estendono un'altra classe, e vengono utilizzate al posto del padre correttamente, essendo vitali per il funzionamento dell'intera applicazione. Vedi ad esempio (duplicazione e salto).
+
+- Interface Segregation: non sono state utilizzate interfacce
+
+- Dependency Inversion: Le classi ad alto livello non dipendono dalle classi a bassi livello.
+
+## 5.3 Design Pattern
+
+Come design pattern abbiamo utilizzato il `design pattern decorator`, in particolare abbiamo utilizzato all'interno della classe astratta Mossa. In tal modo siamo riusciti a specializzare i vari tipi di Mossa, come Duplicazione e Salto. Il sistema in tal modo è stato reso estendibile qualora in futuro si vuole aggiungere una nuova mossa, sarà sufficiente estendere la classe Mossa.
+
+## 5.4 Commenti sulle decisioni prese
+
+Abbiamo deliberatamente optato per una progettazione quanto più semplice possibile, che consentisse tuttavia uno sviluppo asincrono delle diverse componenti. Questo approccio mirava a ottimizzare i tempi e a coinvolgere l'intero gruppo di lavoro. Sebbene tale scelta abbia iniziato a mostrare i propri limiti nella fase finale. Quando il numero di comandi è aumentato considerevolmente, ci ha comunque permesso di consegnare un'applicazione completa e funzionante.
+
+
+# 6. Riepilogo del test
+## 6.1 Strumenti di anlisi/testing del codice utilizzati
+- [JUnit 5](https://junit.org/junit5/)
+- [Checkstyle](https://checkstyle.sourceforge.io)
+- [Spotbugs](https://spotbugs.github.io)
+- [PMD](https://pmd.github.io)
+
+## 6.2 Presentazione esiti test e considerazioni
+
+Nello Sprint 2, il team Dijkstra ha lavorato su Verification&Validation (V&V), suddividendola in due fasi: una statica e una dinamica. La fase statia ha coinvolto l'analisi del codice mediante Checkstyle, Spotbugs e PMD. La fase dinamica si è concentrata sulla generazione di casi di test con JUnit 5 e sulla verifica dell'operatività dei metodi.
+
+Di seguito si possono notare gli esiti delle fasi di test.
+
+- Esito test JUnit 5:
+
+![TestSummary](./img/TestSummary.jpeg)
+
+- Esito CheckStyle Main:
+
+![checkstylemain](./img/checkstylemain.jpeg)
+
+- Esito CheckStyle Test:
+
+![checkstyletest](./img/CheckStyleTest.jpeg)
+
+- Esito PMD Main :
+
+![PMD.main.](./img/PMD.main.jpeg)
+
+- Esito PMD Test :
+
+![PMDTest](./img/PMDTest.jpeg)
+
+- Esito Spotbugs Main :
+
+![SpotBugsMain](./img/SpotBugsMain.jpeg)
+
+- Esito Spotbugs Test:
+
+![SpotBugsTest](./img/SpotBugsTest.jpeg)
+
+
+## 6.3 Descizione dei test effettuati 
+È stata redatta una classe di test per ogni classe del software a eccezione delle classi Boundary e quelle private, in quanto è stato applicato il principio di presentazione separata. Tutte le classi di test sono state raggruppate in un unico package denominato "test" separato dal resto del codice e la struttura delle classi nel package test rispecchia la struttura delle classi nel package main. Inoltre tutti i metodi di test hanno la stringa "Test" come sufisso in testa al nome del metodo.
+
+Per favorire la metodologia dello sviluppo agile abbiamo testato singolarmente ogni metodo public di ogni classe. In modo da garantirne il corretto funzionamento. Anche in caso limite.
+
 # 7. Manuale utente
 Il manuale utente fornisce istruzioni dettagliate su come utilizzare il sistema. Ecco di seguito i comandi disponibili con i corrispondenti risultati.
 
@@ -231,20 +342,37 @@ Appena si avvia il gioco, il sistema ti chiedere di digitare il comando /help pe
 ![abbandona](./img/abbandona.jpeg)
 
 Se l’utente digita “s” si abbandona la partita, se digita “n”, si ritorna nella partita.
+
+* /mosse , mostra lo storico delle mosse effettuate. Ovviamente una volta avviata la partita. 
+
+![mosse](./img/mosse.jpeg)
+
+* /blocca `xn`, dove `xn` è la coordinata del tavoliere da blocccare. Questo si fa prima di fare il comando /gioca
+
+![blocca](./img/blocca.jpeg)
+
+![blocca1](./img/blocca1.jpeg)
+
+* /sblocca , mi sblocca tutte le caselle che ho bloccato.
+
+![sblocca](./img/sblocca.jpeg)
+
+
 * /tempo: l'app mostra il tempo trascorso dall’inizio partita nel formato ore:minuti:secondi.
 
 ![tempo](./img/tempo.jpeg)
+
 * /esci: Chiude il gioco
 
 ![esci](./img/esci.jpeg)
+
+
 
 Se l’utente digita “s” il gioco si chiude, se digita “n”, si ritorna nel gioco.
 
 # 8. Processo di sviluppo e organizzazione del lavoro
 ## 8.1 Introduzione al processo di sviluppo
 Durante l'intero periodo di sviluppo del progetto, il gruppo ha impiegato la metodologia *Agile*. Questo metodo prevede una fase iniziale di analisi dei requisiti seguita da continui miglioramenti e aggiornamenti del software, effettuati dai membri del team di sviluppo.
-
-Seguendo i principi cardine dello sviluppo Plan-driven, il team è stato in grafo di pianificare e organzziare i task assegnati in maniera efficiente, con l'obbiettivo di ottenere un prodotto software stabile.
 
 Il processo di sviluppo è stato strutturato seguendo un approccio **simil-scrum**. La metodologia Scrum offre delle iterazioni time-boxed, dette anche **Sprint**. In questo modo si è potuto suddividere l'intero sviluppo del progetto in 3 Sprint, ciascuno dei quali avente durata di 2 settimane.
 
@@ -296,10 +424,7 @@ L'obbiettivo dello *Sprint* era preparare il gioco.
 
 * Nella **fase di implementazione**, ogni assegnatario ha lavorato individualmente, coordinandosi con gli altri membri del team per minimizzare eventuali **Merge Conflicts**.
 
-Durante la **fase di testing**, i componenti coinvolti (assegnatari e revisori) hanno utilizzato sia metodologie sincrone che asincrone:
-
-* Per le *comunicazioni sincrone*, è stato usato un server Discord per testare in tempo reale il software, utilizzando il debugger e avviando l'applicazione per verificare tutti i possibili input, garantendone la robustezza.
-* In modo *asincrono*, quando non era possibile partecipare ai meeting, sono stati utilizzati gli strumenti delle Pull Request di Github. La possibilità per i revisori di proporre suggerimenti direttamente nel codice si è rivelata molto utile, permettendo all'assegnatario di fare commit per apportare le migliorie proposte.
+Durante la **fase di testing**, i componenti coinvolti (assegnatari e revisori) hanno utilizzato sia metodologie sincrone che asincrone. È stato utilizzato un server discord/whatsapp oppure gli strumenti delle Pull Request di Github.
 
 ### Sprint 2
 
@@ -310,12 +435,12 @@ Nel nostro caso , la mancanza dell'indice nel report.md.
 
 * Nella fase di progettazione sono stati sviluppati il diagramma dei package, relativo al System Design, insieme ai diagrammi delle classi e i dragrammi di sequenza delle user story principali, ovvero:
     * /gioca, inizi una nuova partita
-    * /qualimosse, in cui ti mostra le mosse possibili
+    * /abbandona, abbandoni la partita avviata.
     * Effettuare una cattura, in cui "catturi" la pedina dell'avversaio
 
-* Nella fase implementativa ogni assignee ha continuato a lavorare individualmente alla propria user story, ovviamente mantenendosi in contatto con gli altri membri del team. Una volta terminate le user story il team ha eseguito un controllo generale per correggere eventuali sviste e per effettuare manutenzioni evolutive.
+* Nella fase implementativa ogni assegnatario ha continuato a lavorare individualmente alla propria user story, ovviamente mantenendosi in contatto con gli altri membri del team. Una volta terminate le user story il team ha eseguito un controllo generale per correggere eventuali sviste e per effettuare manutenzioni evolutive.
 
-* La fase di testing è stata sviluppata da qualcuno del team, durante questa fase, i membri del team si sono tenuti a contatto tramite chiamate da whatsapp, attraverso un server discord.
+* La fase di testing è stata sviluppata da tutti i componenti del team, assegnando due responsabili. Durante questa fase, i membri del team si sono tenuti a contatto tramite whatsapp e attraverso un server discord.
 
 
 ## 8.4 Software utilizzati
@@ -326,8 +451,10 @@ Nel nostro caso , la mancanza dell'indice nel report.md.
 
 * Ambiente di sviluppo:
     * Visual Studio Code, è stato utilizzato questo IDE poichè era un IDE comune a tutti. In più si è potuto aggiungere facilmente Gradle che ha permesso di verificare il CheckStyle del codice e eventuali errori di SpotBugs.
+
 * Software per la creazione di diagrammi
     * StarUML , utilizzato per creare ad esempio il modello di dominio.
+    * PantUML , utilizzato per creare ad esempio il diagramma delle classi.
 
 ## 8.5 Comunicazione interna al team
 
